@@ -1,6 +1,6 @@
 # Add an itinerary event from a local AI agent
 
-**Status — implemented, 2026-12-04.** Local CLI, Windows connection, RPC, and retry cases pass focused synthetic tests. Browser and release verification follow in the final validation step. The first owner-authorized production itinerary write is pending.
+**Status — implemented and locally verified, 2026-12-04.** Windows build, all 215 tests, and the browser version suite passed. The synthetic browser check covered the daily view, timetable, AI note, version preview, comparison with the preceding version, and the ordinary web save note. Windows PowerShell also verified the DPAPI round trip, credential replacement, and the missing-credential response using synthetic data. The first owner-authorized production itinerary write is pending.
 
 ## Outcome
 
@@ -59,6 +59,6 @@ npm run trip:add -- --date 2027-01-24 --start 18:00 --title '저녁 식사' --re
 | After the first save | Optional visual check: sign into the website, open **버전 관리**, match the `AI · …` note and `#` number to the agent's receipt, then use **미리보기**. The agent performs the DB read-back on every save. |
 | Later | Routine additions only require a natural-language request. Reconnect after changing the editor password or moving to a new PC/Windows account. To stop future local use, follow the credential removal instructions shipped with the CLI. |
 
-## Next-session handoff
+## First production verification
 
-> Implement `docs/AI_ITINERARY_ADD_PLAN.md` for the local Windows workflow. Start with the fixture-backed CLI and version-history checks. Report the checks run, then give me the local credential setup command. Use my first actual itinerary request for production verification.
+Use the [local connection instructions](OPERATIONS.md#ai-itinerary-cli). Verify the first real itinerary addition by recording the returned version ID, note, and published read-back. Release validation uses synthetic data.

@@ -105,7 +105,14 @@ export function createTripApi(settings, { fetcher = fetch, accessToken } = {}) {
     }
 
     let data;
-    try { data = await response.json(); } catch { /* A malformed response cannot confirm success. */ }
+    try {
+      // The CLI only edits HTML. Keep numeric tokens that Node would round or
+      // normalize when it sends the rest of the JSONB document back.
+      data = JSON.parse(await response.text(), (_, value, context) =>
+        typeof value === 'number' && JSON.stringify(value) !== context.source
+          ? JSON.rawJSON(context.source) : value
+      );
+    } catch { /* A malformed response cannot confirm success. */ }
     if (!response.ok) {
       const errorMessage = accessToken && (response.status === 401 || data?.code === 'PGRST301')
         ? '편집자 인증이 만료되었습니다. npm run trip:connect로 다시 연결해 주세요.'

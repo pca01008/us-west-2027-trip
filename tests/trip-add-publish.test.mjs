@@ -255,3 +255,19 @@ test('claim survives a fresh process store and is exclusive for each request ID'
     }
   }
 });
+
+test('preserves unknown JSONB numeric values that a JavaScript number cannot represent', async () => {
+  const stored = '{"content":{"schemaVersion":6,"html":"<section></section>","unknown":[9007199254740993,1.2300,1e999]},"revision":8}';
+  let sent;
+  const api = createTripApi(settings, {
+    accessToken: 'synthetic-session',
+    fetcher: async (_url, options) => {
+      if (options.method === 'GET') return new Response('[' + stored + ']');
+      sent = options.body;
+      return Response.json({version_id: 41, revision: 9, updated_at: timestamp});
+    }
+  });
+  const { content, revision } = await api.readPublished();
+  await api.save({...content, html: '<section>updated</section>'}, revision, 'fixture');
+  assert.match(sent, /"unknown":\[9007199254740993,1\.2300,1e999\]/);
+});

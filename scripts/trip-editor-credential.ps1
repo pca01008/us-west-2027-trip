@@ -32,6 +32,7 @@ if ($Mode -eq 'Connect') {
     } catch { exit 17 }
 } else {
     try {
+        if (-not (Test-Path -LiteralPath $credentialPath -PathType Leaf -ErrorAction Stop)) { exit 11 }
         $credential = Import-Clixml -LiteralPath $credentialPath -ErrorAction Stop
         if ($credential -isnot [Management.Automation.PSCredential] -or $credential.UserName -cne $Email) { exit 12 }
     } catch {
@@ -87,7 +88,7 @@ try {
     $tempFile = Join-Path $directory ([Guid]::NewGuid().ToString('N') + '.tmp')
     Export-Clixml -LiteralPath $tempFile -InputObject $credential
     if ([IO.File]::Exists($credentialPath)) {
-        [IO.File]::Replace($tempFile, $credentialPath, $null)
+        [IO.File]::Replace($tempFile, $credentialPath, [NullString]::Value)
     } else {
         [IO.File]::Move($tempFile, $credentialPath)
     }
