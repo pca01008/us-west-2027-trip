@@ -14,6 +14,16 @@ const [html, configSource, templateSource, sql] = await Promise.all([
   read('supabase_setup.sql')
 ]);
 
+function isValidHttpsUrl(value) {
+  const text = String(value ?? '');
+  try {
+    const parsed = new URL(text);
+    return /^https:\/\//i.test(text) && !/\s/.test(text) && parsed.protocol === 'https:' && Boolean(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
 function loadConfig(source, filename) {
   const context = { window: {} };
   vm.createContext(context);
@@ -66,10 +76,10 @@ for (let dayIndex = 0; dayIndex < config.days.length; dayIndex += 1) {
   for (const event of day.events || []) {
     assert.ok(event.title, `${day.date}: 일정 제목이 없습니다.`);
     assert.ok(!Object.hasOwn(event, 'extraHtml'), `${day.date}: extraHtml 대신 구조화된 reference 또는 tourCosts를 사용하세요.`);
-    if (event.map) assert.match(event.map.url, /^https:\/\//, `${day.date}: 지도 링크는 HTTPS여야 합니다.`);
+    if (event.map) assert.ok(isValidHttpsUrl(event.map.url), `${day.date}: 지도 링크는 올바른 HTTPS 주소여야 합니다.`);
     if (event.reference) {
       assert.ok(event.reference.label, `${day.date}: 참고 링크 이름이 없습니다.`);
-      assert.match(event.reference.url, /^https:\/\//, `${day.date}: 참고 링크는 HTTPS여야 합니다.`);
+      assert.ok(isValidHttpsUrl(event.reference.url), `${day.date}: 참고 링크는 올바른 HTTPS 주소여야 합니다.`);
     }
     if (event.tourCosts) {
       assert.ok(Array.isArray(event.tourCosts.items) && event.tourCosts.items.length, `${day.date}: 현장 비용 항목이 없습니다.`);

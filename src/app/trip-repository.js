@@ -24,7 +24,8 @@ function createTripRepository({client, tripId, offline, publishedReadMs = () => 
 
   function readVersionMetadata(signal) {
     return client.from('trip_document_versions').select('id,note,content_size,created_at')
-      .eq('trip_id', tripId).abortSignal(signal).order('created_at', {ascending:false}).limit(50);
+      .eq('trip_id', tripId).abortSignal(signal)
+      .order('created_at', {ascending:false}).order('id', {ascending:false}).limit(50);
   }
 
   function readVersionContent(id, signal) {

@@ -173,7 +173,7 @@ function bindAuthentication(){
   function checkpointPendingHistory(){if(documentSession.cancelHistory())recordHistory();}
   function initializeHistory(){documentSession.initializeHistory(captureState());updateHistoryControls();}
   function updateHistoryControls(){const {historyIndex,historyLength}=documentSession.flags();$('#undoBtn').disabled=historyIndex<=0;$('#redoBtn').disabled=historyIndex<0||historyIndex>=historyLength-1;}
-  function moveHistory(offset){documentSession.cancelHistory();recordHistory();const next=documentSession.moveHistory(offset);if(!next)return;applyState(next);updateHistoryControls();updateDirtyState();resetInactivityTimer();}
+  function moveHistory(offset){documentSession.cancelHistory();recordHistory();const next=documentSession.moveHistory(offset);if(!next)return;applyStatePreservingInputs(next);updateHistoryControls();updateDirtyState();resetInactivityTimer();}
 
 
 

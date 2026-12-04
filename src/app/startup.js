@@ -24,7 +24,7 @@ showChoice:(...args)=>showChoice(...args),
 updateDirtyState:(...args)=>updateDirtyState(...args)});
 let {writeDraftRecord,clearDraftRecord,currentDraftRecord,flushDraftPersistence,queueDraftPersistence,clearCleanDraft,recoverOnlineDraft,deferRecovery,isRecoveryDeferred,cancelPendingWrites}=draftWorkflow;
 const photoResources=createPhotoResources({SUPABASE_URL,MEDIA_BUCKET,baseUrl:location.href});
-const documentAdapter=createDocumentAdapter({isValidHttpsUrl,photoResources,TIMETABLE_KINDS,$:$,
+const documentAdapter=createDocumentAdapter({isValidHttpsUrl,photoResources,TIMETABLE_KINDS,TRANSIENT_MARKUP_SELECTOR,$:$,
 $$:$$,
 DEFAULT_BUDGET_KRW:DEFAULT_BUDGET_KRW,
 DEFAULT_EXCHANGE_RATE:DEFAULT_EXCHANGE_RATE,
@@ -38,6 +38,7 @@ afterApply:()=>{setEditable(body.classList.contains('editing'));updateContextCon
 assertCurrencyPair:(...args)=>assertCurrencyPair(...args),
 assertSupportedSchema:(...args)=>assertSupportedSchema(...args),
 beforeApply:()=>{$('#timetableDetail').hidden=true;closeScheduleTimeDialog();},
+clearEntryBuffer:()=>restoreExpenseBuffer(emptyExpenseInput()),
 clone:(...args)=>clone(...args),
 currencyMetadata:(...args)=>currencyMetadata(...args),
 drawExpenseInput:(...args)=>drawExpenseInput(...args),
@@ -54,7 +55,7 @@ replaceLedger:state=>restoreLedgerState(state),
 restoreEntryBuffer:value=>restoreExpenseBuffer(value),
 scheduleKindMode:(...args)=>scheduleKindMode(...args),
 sumLedgerAmounts:(...args)=>sumLedgerAmounts(...args)});
-const {stateSummary,mapPlaceName,sanitizeMarkup,checkLabelText,preserveLegacyLedger,migratePublishedState,captureState,applyState,applyStatePreservingInputs,setMoneyTemplate,isApplying,migrationNotice}=documentAdapter;
+const {stateSummary,mapPlaceName,sanitizeMarkup,checkLabelText,preserveLegacyLedger,migratePublishedState,captureState,capturePendingEntry,restorePendingEntry,applyState,applyStatePreservingInputs,setMoneyTemplate,isApplying,migrationNotice}=documentAdapter;
 const normalizeState=(raw,imported=false)=>documentAdapter.normalizeState(raw,{imported,fallback:raw?.html?null:captureState()});
 const tripRepository = createTripRepository({client,tripId:TRIP_ID,offline:OFFLINE_MODE,publishedReadMs:()=>runtimeOptions.publishedReadMs});
 const {fetchPublishedState} = tripRepository;
@@ -283,6 +284,7 @@ applyStatePreservingInputs:(...args)=>applyStatePreservingInputs(...args),
 blockUnsupportedDocument:(...args)=>blockUnsupportedDocument(...args),
 body:body,
 cancelTabScrollRelease:(...args)=>cancelTabScrollRelease(...args),
+capturePendingEntry:(...args)=>capturePendingEntry(...args),
 captureState:(...args)=>captureState(...args),
 disposeTimetable:(...args)=>disposeTimetable(...args),
 disposeTripClocks:(...args)=>disposeTripClocks(...args),
@@ -308,6 +310,7 @@ pendingCheckCount:(...args)=>pendingCheckCount(...args),
 readDraftRecord:(...args)=>readDraftRecord(...args),
 readPublicCache:(...args)=>readPublicCache(...args),
 recoverOnlineDraft:(...args)=>recoverOnlineDraft(...args),
+restorePendingEntry:(...args)=>restorePendingEntry(...args),
 sessionService:sessionService,
 setStatus:(...args)=>setStatus(...args),
 resetInactivityTimer:(...args)=>resetInactivityTimer(...args),
@@ -405,6 +408,7 @@ photoResources,
 $$:$$,
 CONFIG:CONFIG,
 EXPORT_BASE_NAME:EXPORT_BASE_NAME,
+TRANSIENT_MARKUP_SELECTOR:TRANSIENT_MARKUP_SELECTOR,
 blobToDataUrl:(...args)=>blobToDataUrl(...args),
 captureState:(...args)=>captureState(...args),
 clonePageForExport:dialogs.clonePageForExport,

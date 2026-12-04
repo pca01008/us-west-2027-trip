@@ -628,6 +628,44 @@ try {
       assert.equal(row.content.expenses.length,1);
       await diagnostics.close(ctx);console.log(`Save inputs (${mobile?'mobile':'desktop'}): all next-entry fields and focus survive delayed save, then submit normally.`);
     }
+    // Unsubmitted ledger entry stays intact across Undo/Redo and preview round-trips,
+    // while intentional discard clears both DOM fields and the amount buffer.
+    {
+      reset();const ctx=await context(`pending entry lifecycle / ${mobile ? "mobile" : "desktop"}`, options),page=await ctx.newPage();await page.goto(origin);await ready(page);await seed(page);
+      await selectTripTab(page,'money');
+      const pending={expenseDate:'2027-03-16',expenseCategory:'misc',expenseName:'미추가 커피',expenseUsd:'15'};
+      await page.locator('#expenseDate').fill(pending.expenseDate);
+      await page.locator('#expenseCategory').selectOption(pending.expenseCategory);
+      await page.locator('#expenseName').fill(pending.expenseName);
+      await page.locator('#expenseUsd').fill(pending.expenseUsd);
+      assert.equal(await page.locator('#expenseKrw').inputValue(),'21750');
+      await edit(page,'Pending entry undo test');
+      await page.locator('#undoBtn').click();
+      await selectTripTab(page,'money');
+      for(const [id,value] of Object.entries({...pending,expenseKrw:'21750'}))assert.equal(await page.locator('#'+id).inputValue(),value,`undo preserves ${id}`);
+      await page.locator('#redoBtn').click();
+      for(const [id,value] of Object.entries({...pending,expenseKrw:'21750'}))assert.equal(await page.locator('#'+id).inputValue(),value,`redo preserves ${id}`);
+      await page.locator('#editBtn').click();
+      await page.locator('#noticeDialog').getByRole('button',{name:'계속 편집',exact:true}).click();
+      await page.locator('#editBtn').click();
+      await page.locator('#noticeDialog').getByRole('button',{name:'변경사항 폐기',exact:true}).click();
+      await page.waitForFunction(()=>!document.body.classList.contains('editing')&&document.querySelector('#saveBtn').disabled);
+      assert.equal(await page.locator('#expenseName').inputValue(),'');
+      assert.equal(await page.locator('#expenseUsd').inputValue(),'');
+      assert.equal(await page.locator('#expenseKrw').inputValue(),'');
+      assert.equal(await page.locator('#expenseKrwHint').textContent(),'');
+      await page.locator('#expenseDate').fill(pending.expenseDate);
+      await page.locator('#expenseCategory').selectOption(pending.expenseCategory);
+      await page.locator('#expenseName').fill(pending.expenseName);
+      await page.locator('#expenseUsd').fill(pending.expenseUsd);
+      await preview(page);
+      assert.equal(await page.locator('#expenseName').inputValue(),'','preview clears unsubmitted name');
+      assert.equal(await page.locator('#expenseUsd').inputValue(),'','preview clears unsubmitted USD');
+      assert.equal(await page.locator('#expenseKrw').inputValue(),'','preview clears unsubmitted KRW');
+      await page.locator('#closePreviewBtn').click();
+      for(const [id,value] of Object.entries({...pending,expenseKrw:'21750'}))assert.equal(await page.locator('#'+id).inputValue(),value,`closePreview restores ${id}`);
+      await diagnostics.close(ctx);console.log(`Pending entry lifecycle (${mobile?'mobile':'desktop'}): undo/redo, discard clear, and preview round-trip passed.`);
+    }
   }
   // Exercise the actual inactivity timers and warning actions with a virtual clock.
   for(const choice of ['timeout','continue','save','discard','clean','deferred']) {

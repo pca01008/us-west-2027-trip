@@ -45,6 +45,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[c
 .editing .schedule-warning-text[contenteditable="true"]{background:transparent}
 .editing .checklist label span[data-placeholder]:empty:before{color:var(--placeholder)}
 .auth-dialog,.notice-dialog,.version-dialog{background:var(--overlay)}
+.auth-dialog{z-index:1450}
 .auth-cancel,.action-muted,.tt-detail-head button{background:var(--surface-alt);color:var(--ink)}
 .btn,.action-primary,.auth-submit{background:var(--accent);color:var(--on-accent)}
 .btn:hover,.action-primary:hover,.auth-submit:hover{background:var(--accent-hover)}
