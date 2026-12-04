@@ -23,6 +23,8 @@ test('스키마 마이그레이션은 저장된 일정 섹션을 기본값으로
   const migration = html.match(/function migratePublishedState\(raw\) \{([\s\S]*?)\n  \}/)?.[1] || '';
   assert.ok(migration, 'migratePublishedState 함수를 찾을 수 없습니다.');
   assert.doesNotMatch(migration, /replaceWith|BASELINE_MAIN_HTML|PUBLISHED_MIGRATION_SELECTORS/);
+  assert.doesNotMatch(html, /\bBASELINE_MAIN_HTML\b|\bPUBLISHED_MIGRATION_SELECTORS\b|id="addCheckBtn"|\bbindTimetableControls\b|\bbindClocksControls\b/);
+  assert.match(html, /<meta name="mobile-web-app-capable" content="yes">/);
   assert.match(migration, /legacy-row/);
   assert.match(migration, /legacy-check/);
 });

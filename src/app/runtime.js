@@ -63,8 +63,6 @@
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const body = document.body;
-  const BASELINE_MAIN_HTML = $('main').innerHTML;
-  const PUBLISHED_MIGRATION_SELECTORS = ['.prepday',...TRIP_DAYS.map((_,index)=>'.day'+(index+1))];
 
   const runtimeOptions = {saveMs:12000, publishedReadMs:8000, versionReadMs:8000, photoTimeout:value=>value, historyDelay:()=>400};
 

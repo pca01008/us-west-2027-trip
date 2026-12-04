@@ -80,6 +80,7 @@
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="서부여행 2027">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script id="pwaRegistration" src="./pwa.js" defer></script>
@@ -233,7 +234,7 @@ main{max-width:680px;padding:12px}.panel{padding:0;background:var(--paper);borde
 
 @layer session {
 /* editor-session-controls */
-.mode-only{display:none}.viewing .view-only{display:inline-flex}.editing .edit-only{display:inline-flex}.editing #addTimeBtn.hidden,.editing #addCheckBtn.hidden{display:none}.editor-bar button:disabled{cursor:not-allowed;opacity:.38}.editor-bar .danger{border-color:#c94f43;background:#c94f43;color:#fff}.notice-dialog[hidden],.version-dialog[hidden]{display:none}.notice-dialog,.version-dialog{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:rgba(15,27,42,.56)}.notice-dialog{z-index:1200}.version-dialog{z-index:1100}.notice-card,.version-card{width:min(100%,420px);max-height:88vh;overflow:auto;padding:22px;border-radius:15px;background:#fff;box-shadow:0 24px 70px rgba(15,27,42,.28)}.notice-card h2,.version-card h2{margin:0 0 8px;font-size:19px}.notice-card p,.version-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.notice-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}.notice-actions button,.version-card button{border:0;border-radius:8px;padding:10px 12px;font-size:12px;font-weight:900}.action-muted{background:#edf1f5;color:var(--ink)}.action-primary{background:var(--navy);color:#fff}.action-danger{background:#c94f43;color:#fff}.version-card{width:min(100%,560px)}.version-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.version-list{display:grid;gap:8px;margin-top:16px}.version-item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px}.version-item strong{display:block;font-size:13px}.version-item small{display:block;margin-top:3px;color:var(--muted);font-size:11px}.version-empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.session-countdown{margin-top:8px;color:var(--red);font-weight:900}.preview-banner{display:none;max-width:680px;margin:8px auto 0;padding:10px 12px;border-radius:10px;background:#fff3cf;color:#694d00;font-size:12px;font-weight:800}.previewing .preview-banner{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-banner button{border:0;border-radius:7px;padding:7px 9px;background:#694d00;color:#fff;font-size:11px;font-weight:900}.tab-scroll{display:none}.check-delete{display:none;flex:none;border:0;border-radius:7px;padding:5px 7px;background:#fff2f0;color:var(--red);font-size:10px;font-weight:900}.editing .check-delete{display:inline-flex}.money-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.money-totals .money-total{margin:0}.add-expense{grid-template-columns:130px minmax(150px,1fr) minmax(190px,1fr) auto;align-items:end}.add-expense label{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:800}.amount-with-currency{display:grid;grid-template-columns:minmax(90px,1fr) 80px;gap:6px}.amount-with-currency select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}.expense{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.expense .expense-amount{color:var(--navy);font-size:13px;white-space:nowrap}.editing [contenteditable="true"],.editing .time[contenteditable="true"],.editing .checklist label span[contenteditable="true"]{outline:none;background:#fff8f6;box-shadow:inset 0 -2px 0 rgba(216,95,77,.7);border-radius:4px}.editing .timeline-row>.card{overflow:visible}
+.mode-only{display:none}.viewing .view-only{display:inline-flex}.editing .edit-only{display:inline-flex}.editing #addTimeBtn.hidden{display:none}.editor-bar button:disabled{cursor:not-allowed;opacity:.38}.editor-bar .danger{border-color:#c94f43;background:#c94f43;color:#fff}.notice-dialog[hidden],.version-dialog[hidden]{display:none}.notice-dialog,.version-dialog{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:rgba(15,27,42,.56)}.notice-dialog{z-index:1200}.version-dialog{z-index:1100}.notice-card,.version-card{width:min(100%,420px);max-height:88vh;overflow:auto;padding:22px;border-radius:15px;background:#fff;box-shadow:0 24px 70px rgba(15,27,42,.28)}.notice-card h2,.version-card h2{margin:0 0 8px;font-size:19px}.notice-card p,.version-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.notice-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}.notice-actions button,.version-card button{border:0;border-radius:8px;padding:10px 12px;font-size:12px;font-weight:900}.action-muted{background:#edf1f5;color:var(--ink)}.action-primary{background:var(--navy);color:#fff}.action-danger{background:#c94f43;color:#fff}.version-card{width:min(100%,560px)}.version-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.version-list{display:grid;gap:8px;margin-top:16px}.version-item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px}.version-item strong{display:block;font-size:13px}.version-item small{display:block;margin-top:3px;color:var(--muted);font-size:11px}.version-empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.session-countdown{margin-top:8px;color:var(--red);font-weight:900}.preview-banner{display:none;max-width:680px;margin:8px auto 0;padding:10px 12px;border-radius:10px;background:#fff3cf;color:#694d00;font-size:12px;font-weight:800}.previewing .preview-banner{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-banner button{border:0;border-radius:7px;padding:7px 9px;background:#694d00;color:#fff;font-size:11px;font-weight:900}.tab-scroll{display:none}.check-delete{display:none;flex:none;border:0;border-radius:7px;padding:5px 7px;background:#fff2f0;color:var(--red);font-size:10px;font-weight:900}.editing .check-delete{display:inline-flex}.money-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.money-totals .money-total{margin:0}.add-expense{grid-template-columns:130px minmax(150px,1fr) minmax(190px,1fr) auto;align-items:end}.add-expense label{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:800}.amount-with-currency{display:grid;grid-template-columns:minmax(90px,1fr) 80px;gap:6px}.amount-with-currency select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}.expense{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.expense .expense-amount{color:var(--navy);font-size:13px;white-space:nowrap}.editing [contenteditable="true"],.editing .time[contenteditable="true"],.editing .checklist label span[contenteditable="true"]{outline:none;background:#fff8f6;box-shadow:inset 0 -2px 0 rgba(216,95,77,.7);border-radius:4px}.editing .timeline-row>.card{overflow:visible}
 @media(min-width:681px){.tab-scroll{position:sticky;z-index:3;display:grid;place-items:center;flex:none;width:34px;border:0;background:rgba(238,241,245,.96);color:var(--navy);font-size:22px;font-weight:900}.tab-scroll.prev{left:0}.tab-scroll.next{right:0}.tabs{scroll-behavior:smooth}.editing .timeline-row{grid-template-columns:76px minmax(0,1fr)}.editing .timeline-row>.time,.editing .timeline-row>.card{min-width:0}}
 @media(max-width:720px){.add-expense{grid-template-columns:1fr 1fr}.add-expense .expense-name{grid-column:1/-1}.add-expense .btn{grid-column:1/-1}.money-totals{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.notice-actions>*{flex:1}.version-item{grid-template-columns:1fr 1fr}.version-item>div{grid-column:1/-1}.version-item button{width:100%}.money-totals{grid-template-columns:1fr}.add-expense{grid-template-columns:1fr}.add-expense .expense-name,.add-expense .btn{grid-column:auto}.expense{grid-template-columns:1fr auto}.expense [data-remove]{grid-column:1/-1;justify-self:end}}
@@ -943,7 +944,6 @@ input:disabled,select:disabled{opacity:.7}
 }
 /* PREP: completion is independent of list editing. */
 .prepday .checklist label>input:checked+span{text-decoration:line-through;color:var(--muted)}
-.editing .prepday .check-actions,.editing .prepday .check-delete{display:none}
 .check-feedback{display:flex;align-items:center;gap:8px;margin:-4px 0 10px 30px;color:var(--muted);font-size:12px}
 .check-feedback button{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--red);font:inherit}
 .check-feedback[data-error="true"]{color:var(--red)}
@@ -1049,7 +1049,7 @@ input:disabled,select:disabled{opacity:.7}
 <button type="button" id="tab-prep" data-section="prep" data-icon="check" aria-controls="panel-prep">준비</button>
 <button type="button" id="tab-money" data-section="money" data-icon="wallet" aria-controls="panel-money">가계부</button>
 </div></nav>
-<div class="editor-bar"><button class="primary" data-icon="edit" id="editBtn">편집 시작</button><button class="mode-only edit-only" data-icon="undo" id="undoBtn" disabled>실행 취소</button><button class="mode-only edit-only" data-icon="redo" id="redoBtn" disabled>다시 실행</button><button class="mode-only edit-only" data-icon="plus" id="addTimeBtn">일정 시간 추가</button><button class="mode-only edit-only" data-icon="check" id="addCheckBtn">체크 항목 추가</button><button class="mode-only edit-only danger" data-icon="reset" id="resetBtn">초기화</button><button class="mode-only view-only" data-icon="save" id="saveBtn" disabled>변경사항 저장</button><button class="mode-only view-only online-only" data-icon="upload" id="importBtn" title="오프라인 작업본을 최신 저장본과 비교해 초안으로 불러옵니다.">편집본 불러오기</button><button class="mode-only view-only" data-icon="export" id="exportMenuBtn">내보내기</button><button class="mode-only view-only online-only" data-icon="history" id="versionsBtn">버전 관리</button><button class="session-only" data-icon="logout" id="logoutBtn" type="button">로그아웃</button><button class="operation-only danger" data-icon="reset" id="cancelOperationBtn" type="button">작업 취소</button><span id="status" class="chip" role="status" aria-live="polite">보기 모드</span><input accept="text/html,.html" id="importFileInput" type="file" hidden></div>
+<div class="editor-bar"><button class="primary" data-icon="edit" id="editBtn">편집 시작</button><button class="mode-only edit-only" data-icon="undo" id="undoBtn" disabled>실행 취소</button><button class="mode-only edit-only" data-icon="redo" id="redoBtn" disabled>다시 실행</button><button class="mode-only edit-only" data-icon="plus" id="addTimeBtn">일정 시간 추가</button><button class="mode-only edit-only danger" data-icon="reset" id="resetBtn">초기화</button><button class="mode-only view-only" data-icon="save" id="saveBtn" disabled>변경사항 저장</button><button class="mode-only view-only online-only" data-icon="upload" id="importBtn" title="오프라인 작업본을 최신 저장본과 비교해 초안으로 불러옵니다.">편집본 불러오기</button><button class="mode-only view-only" data-icon="export" id="exportMenuBtn">내보내기</button><button class="mode-only view-only online-only" data-icon="history" id="versionsBtn">버전 관리</button><button class="session-only" data-icon="logout" id="logoutBtn" type="button">로그아웃</button><button class="operation-only danger" data-icon="reset" id="cancelOperationBtn" type="button">작업 취소</button><span id="status" class="chip" role="status" aria-live="polite">보기 모드</span><input accept="text/html,.html" id="importFileInput" type="file" hidden></div>
 <div class="preview-banner" id="previewBanner"><span id="previewLabel">저장 버전 미리보기</span><button id="closePreviewBtn" type="button">미리보기 종료</button></div>
 <section class="app-loading" id="appLoading" role="status" aria-live="polite"><div class="app-loading-card"><span class="app-loading-spinner" aria-hidden="true"></span><div class="app-loading-copy"><strong>최신 여행 일정을 불러오는 중</strong></div></div></section>
 <section class="auth-dialog" id="authDialog" hidden aria-modal="true" aria-labelledby="authTitle" role="dialog"><form class="auth-card" id="authForm"><h2 id="authTitle">편집자 확인</h2><label for="editorPassword">편집 비밀번호</label><input autocomplete="current-password" id="editorPassword" required type="password"><div class="auth-actions"><button class="auth-cancel" id="authCancel" type="button">취소</button><button class="auth-submit" id="authSubmit" type="submit">확인</button></div><div aria-live="polite" class="auth-error" id="authError"></div></form></section>
@@ -1285,8 +1285,6 @@ const {createLedgerCurrencies,currencyMetadata,assertCurrencyPair,currencyLabel,
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const body = document.body;
-  const BASELINE_MAIN_HTML = $('main').innerHTML;
-  const PUBLISHED_MIGRATION_SELECTORS = ['.prepday',...TRIP_DAYS.map((_,index)=>'.day'+(index+1))];
 
   const runtimeOptions = {saveMs:12000, publishedReadMs:8000, versionReadMs:8000, photoTimeout:value=>value, historyDelay:()=>400};
 
@@ -1556,12 +1554,8 @@ let timetableDayScrollTop = 0;
 
 function isTimetableActive(){return timetableActive;}
 
-function bindTimetableControls(){
-
-}
-
 function disposeTimetable(){listenerController?.abort();cancelAnimationFrame(timetableOverviewResizeFrame);}
-return Object.freeze({disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive,bindTimetableControls});
+return Object.freeze({disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive});
 }
   function todayLocal() { const now=new Date(); return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10); }
   function formatKrw(value) { return formatCurrencyAmount(value,'krw'); }
@@ -2068,11 +2062,7 @@ let progressTimer=null,worldTimer=null;
 function startTripClocks(){progressTimer=setInterval(updateTripProgress,60*60*1000);worldTimer=setInterval(updateWorldClocks,60*1000);}
 function disposeTripClocks(){clearInterval(progressTimer);clearInterval(worldTimer);}
 
-function bindClocksControls(){
-
-}
-
-return Object.freeze({dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks,bindClocksControls});
+return Object.freeze({dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks});
 }
 
   function safeDataId(value,fallback){const cleaned=String(value||'').trim().slice(0,96).replace(/[^a-zA-Z0-9_-]/g,'-').replace(/^-+|-+$/g,'');return cleaned||fallback;}
@@ -2297,7 +2287,7 @@ function configureCurrencyLabels(){
     $('#exchangeRate').value=String(exchangeRate);$('#exchangeRateUpdated').textContent=exchangeRateUpdated?'수정 '+new Date(exchangeRateUpdated).toLocaleDateString('ko-KR'):'수동 환율';
     const select=$('#expenseCategory'),previous=select.value;setExpenseCategoryOptions(select,previous);
     $('#categorySummary').innerHTML=categories.map(category=>{const items=expenses.filter(item=>item.categoryId===category.id);if(!items.length)return '';return '<div class="category-total"><span>'+escapeHtml(category.icon+' '+category.name)+'</span><b class="ledger-amount">'+renderLedgerAmounts(formatLedgerSum(items,'krw'),formatLedgerSum(items,'usd'))+'</b></div>';}).join('')||'<div class="diff-empty">아직 카테고리별 내역이 없습니다.</div>';
-    const categoryChips=categories.map(category=>'<span class="category-chip'+(category.system?' system':'')+'"><b>'+escapeHtml(category.icon)+'</b>'+escapeHtml(category.name)+(category.system?'':'<button data-category-edit="'+escapeHtml(category.id)+'" type="button">수정</button><button data-category-delete="'+escapeHtml(category.id)+'" type="button">삭제</button>')+'</span>').join('');$('#categoryManagerList').innerHTML=categoryChips;if($('#settingsCategoryList'))$('#settingsCategoryList').innerHTML=categoryChips;
+    if($('#settingsCategoryList'))$('#settingsCategoryList').innerHTML=categories.map(category=>'<span class="category-chip'+(category.system?' system':'')+'"><b>'+escapeHtml(category.icon)+'</b>'+escapeHtml(category.name)+(category.system?'':'<button data-category-edit="'+escapeHtml(category.id)+'" type="button">수정</button><button data-category-delete="'+escapeHtml(category.id)+'" type="button">삭제</button>')+'</span>').join('');
     if($('#ledgerSettingsDialog')&&!$('#ledgerSettingsDialog').hidden&&!settingsRateTouched){$('#settingsExchangeRate').value=String(exchangeRate);}
     $('#expenses').innerHTML=expenses.length?expenses.map(item=>{const category=getCategory(item.categoryId),id=escapeHtml(item.id),name=escapeHtml(item.name),index=expenses.findIndex(entry=>entry.id===item.id);return '<div class="expense" data-expense-id="'+id+'"><div class="expense-copy"><div class="expense-primary"><time class="expense-date" datetime="'+escapeHtml(item.date||'')+'">'+escapeHtml(formatExpenseDate(item.date))+'</time><b>'+name+'</b></div><span class="expense-category-badge">'+escapeHtml(category.icon+' '+category.name)+'</span></div><div class="expense-side"><strong class="expense-amount ledger-amount">'+renderLedgerAmounts(formatKrw(item.amountKrw),formatUsd(item.amountUsd),item.amountSource)+'</strong><div class="expense-actions"><button class="expense-action" data-icon="up" data-move-expense="'+id+'" data-move-direction="-1" type="button" aria-label="'+name+' 위로 이동" title="위로 이동"'+(index===0?' disabled':'')+'></button><button class="expense-action" data-icon="down" data-move-expense="'+id+'" data-move-direction="1" type="button" aria-label="'+name+' 아래로 이동" title="아래로 이동"'+(index===expenses.length-1?' disabled':'')+'></button><button class="expense-action" data-edit-expense="'+id+'" data-icon="edit" type="button">수정</button><button class="expense-action delete" data-remove-expense="'+id+'" type="button">삭제</button></div></div></div>';}).join(''):'<div class="remark">'+'아직 기록된 경비가 없습니다.'+'</div>';
     if(documentAdapter.migrationNotice()){let notice=$('#ledgerMigrationNotice');if(!notice){notice=document.createElement('p');notice.id='ledgerMigrationNotice';notice.className='remark';$('.expense-entry').before(notice);}notice.textContent=documentAdapter.migrationNotice();}
@@ -2406,7 +2396,7 @@ document.addEventListener('keydown',event=>{if(isOperationBusy()||event.key!=='E
 document.addEventListener('click',event=>{if(isOperationBusy())return;
 if(event.target.closest('#addExpense')){addExpense();return;}
 if(event.target.closest('#expenseCsvExport')){exportExpensesCsv();return;}
-if(event.target.closest('#addCategoryBtn,#settingsAddCategory')){requireEditor('ledger',()=>openCategoryDialog());return;}
+if(event.target.closest('#settingsAddCategory')){requireEditor('ledger',()=>openCategoryDialog());return;}
 const expenseId=event.target.dataset.removeExpense;if(expenseId){deleteExpense(expenseId);return;}
 const editExpenseId=event.target.closest('[data-edit-expense]')?.dataset.editExpense;if(editExpenseId){requestExpenseEdit(editExpenseId);return;}
 const moveButton=event.target.closest('[data-move-expense]');if(moveButton&&!moveButton.disabled){moveExpense(moveButton.dataset.moveExpense,Number(moveButton.dataset.moveDirection));return;}
@@ -2416,7 +2406,7 @@ const icon=event.target.dataset.categoryIcon;if(icon){selectedCategoryIcon=icon;
 });
 document.addEventListener('input',handleExpenseInput);
 document.addEventListener('compositionend',handleExpenseInput);
-document.addEventListener('change',async event=>{if(event.target.id==='settingsExchangeRate'){validateExchangeRate(event.target);return;}if(event.target.id==='exchangeRate'){const input=event.target,before=String(exchangeRate);await requireEditor('ledger',()=>updateExchangeRate(input),()=>{input.value=before;});return;}});
+document.addEventListener('change',event=>{if(event.target.id==='settingsExchangeRate')validateExchangeRate(event.target);});
 }
 
 return Object.freeze({drawExpenseInput,handleExpenseInput,configureCurrencyLabels,getCategory,setExpenseCategoryOptions,formatExpenseDate,renderLedgerAmounts,renderLedger,addExpense,requestExpenseEdit,openExpenseDialog,saveExpenseChanges,moveExpense,deleteExpense,renderIconPicker,openLedgerSettings,openCategoryDialog,saveCategory,deleteCategory,updateExchangeRate,csvCell,exportExpensesCsv,readLedgerState,restoreLedgerState,captureExpenseBuffer,restoreExpenseBuffer,expenseEntryPending,resetLedgerSelection,bindLedgerControls});
@@ -4079,7 +4069,7 @@ function updateEditButton(){const button=$('#editBtn'),money=$('.day-radio:check
 
 function syncSelectedPanel(){const id=$('.day-radio:checked')?.id||'prep',selector=id==='prep'?'.prepday':id==='money'?'.moneyday':/^d\d+$/.test(id)?'.day'+id.slice(1):'.prepday';$$('main .panel.day').forEach(panel=>{const active=panel.matches(selector),panelId=panel.classList.contains('prepday')?'prep':panel.classList.contains('moneyday')?'money':'d'+(Array.from(panel.classList).find(name=>/^day\d+$/.test(name))||'day1').slice(3);panel.id='panel-'+panelId;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','tab-'+panelId);panel.setAttribute('aria-hidden',String(!active));panel.classList.toggle('is-active',active);});$$('.tabs label[for]').forEach(label=>{const active=label.htmlFor===id;label.id='tab-'+label.htmlFor;label.setAttribute('role','tab');label.setAttribute('aria-controls','panel-'+label.htmlFor);label.setAttribute('aria-selected',String(active));label.tabIndex=active?0:-1;label.classList.toggle('is-active',active);});}
 
-function updateContextControls(){const id=$('.day-radio:checked')?.id||'';if(/^d\d+$/.test(id))lastScheduleDay=id;syncSelectedPanel();$$('.bottom-nav button').forEach(button=>{const active=button.dataset.section===(/^d\d+$/.test(id)?'schedule':id);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});$('#addTimeBtn').classList.toggle('hidden',!/^d\d+$/.test(id));$('#addCheckBtn').classList.add('hidden');updateEditButton();syncScheduleView();}
+function updateContextControls(){const id=$('.day-radio:checked')?.id||'';if(/^d\d+$/.test(id))lastScheduleDay=id;syncSelectedPanel();$$('.bottom-nav button').forEach(button=>{const active=button.dataset.section===(/^d\d+$/.test(id)?'schedule':id);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});$('#addTimeBtn').classList.toggle('hidden',!/^d\d+$/.test(id));updateEditButton();syncScheduleView();}
 function bindNavigationControls(){
 $('#tabsPrev').onclick=()=>scrollTabs(-1);
 $('#tabsNext').onclick=()=>scrollTabs(1);
@@ -4107,7 +4097,7 @@ function rememberScheduleDay(id){lastScheduleDay=id;}
 return Object.freeze({rememberScheduleDay,prefersReducedMotion,tabAnchorTop,tabsArePinned,cancelTabScrollRelease,holdMainHeight,releaseMainHeight,alignPageToTabs,scrollTabs,revealSelectedTab,updateEditButton,syncSelectedPanel,updateContextControls,bindNavigationControls});
 }
 
-function createChecklistController({$,$$,OFFLINE_MODE,SCHEMA_VERSION,TRIP_ID,applyStatePreservingInputs,body,captureState,checkLabelText,clearDraftRecord,clone,decorateButtonIcons,documentSession,draftWorkflow,escapeHtml,fetchPublishedState,fingerprint,isOperationBusy,isRevisionConflict,isSaveInFlight,migratePublishedState,normalizeState,recordHistory,requireEditor,resetInactivityTimer,runtimeOptions,setStatus,showDialog,tripRepository,uid,updateDirtyState,updateEditableEmpty,writeDraftRecord,writePublicCache}) {
+function createChecklistController({$,$$,OFFLINE_MODE,SCHEMA_VERSION,TRIP_ID,applyStatePreservingInputs,body,captureState,checkLabelText,clearDraftRecord,clone,documentSession,draftWorkflow,escapeHtml,fetchPublishedState,fingerprint,isOperationBusy,isRevisionConflict,isSaveInFlight,migratePublishedState,normalizeState,requireEditor,resetInactivityTimer,runtimeOptions,setStatus,showDialog,tripRepository,uid,updateDirtyState,updateEditableEmpty,writeDraftRecord,writePublicCache}) {
 const pendingChecks = new Map();
 const checkFeedback = new Map();
 let checklistQueue = Promise.resolve();
@@ -4319,27 +4309,10 @@ let checklistEditorSaving = false;
       if(!label.dataset.checkId||seenCheckIds.has(label.dataset.checkId))label.dataset.checkId=uid('check');seenCheckIds.add(label.dataset.checkId);
       let span=label.querySelector('span');
       if(!span){ span=document.createElement('span'); span.textContent=Array.from(label.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim(); Array.from(label.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).forEach(n=>n.remove()); label.appendChild(span); }
-      if(!label.querySelector('.check-delete')){ const b=document.createElement('button'); b.type='button'; b.className='check-delete'; b.textContent='삭제'; label.appendChild(b); }
-      if(!label.querySelector('.check-actions')){const actions=document.createElement('span');actions.className='check-actions';actions.contentEditable='false';actions.innerHTML='<button class="check-move" data-icon="up" data-move-check="'+escapeHtml(label.dataset.checkId)+'" data-move-direction="-1" type="button" aria-label="위로 이동"></button><button class="check-move" data-icon="down" data-move-check="'+escapeHtml(label.dataset.checkId)+'" data-move-direction="1" type="button" aria-label="아래로 이동"></button>';label.insertBefore(actions,label.querySelector('.check-delete'));decorateButtonIcons(actions);}
     });
     $$('.checklist label>span[data-placeholder]').forEach(updateEditableEmpty);
-    updateChecklistMoveButtons();
   }
-  function updateChecklistMoveButtons(){const labels=$$('.prepday .checklist label');labels.forEach((label,index)=>{const buttons=label.querySelectorAll('[data-move-check]');if(buttons[0])buttons[0].disabled=index===0;if(buttons[1])buttons[1].disabled=index===labels.length-1;});}
 
-
-
-
-
-
-
-
-
-
-
-async function addCheckRow(){if($('.day-radio:checked')?.id!=='prep')return;await requireEditor('checklist',async isCurrent=>{if(await openChecklistEditor(isCurrent))addChecklistItem();});}
-
-function moveCheck(id,direction){if(!body.classList.contains('editing'))return;const labels=$$('.prepday .checklist label'),index=labels.findIndex(label=>label.dataset.checkId===id),next=index+direction;if(index<0||next<0||next>=labels.length)return;const label=labels[index],target=labels[next];if(direction<0)target.before(label);else target.after(label);updateChecklistMoveButtons();recordHistory();}
 function pendingCheckCount(){return pendingChecks.size;}
 function pendingCheckBefore(id){return pendingChecks.get(id)?.before;}
 function isChecklistSaving(){return checklistSaving;}
@@ -4347,11 +4320,6 @@ function isChecklistEditorSaving(){return checklistEditorSaving;}
 function checklistEditorSnapshot(){return clone(checklistEditorItems);}
 
 function bindChecklistControls(){
-$('#addCheckBtn').onclick=addCheckRow;
-document.addEventListener('click',event=>{if(isOperationBusy())return;
-if(event.target.classList.contains('check-delete')&&body.classList.contains('editing')){event.target.closest('label')?.remove();updateChecklistMoveButtons();recordHistory();return;}
-const checkMove=event.target.closest('[data-move-check]');if(checkMove&&!checkMove.disabled){moveCheck(checkMove.dataset.moveCheck,Number(checkMove.dataset.moveDirection));return;}
-});
 document.addEventListener('change',async event=>{if(event.target.matches('.prepday .checklist input[type="checkbox"]')){await requestCheckToggle(event.target);return;}});
 document.addEventListener('click',event=>{if((pendingChecks.size||checklistSaving)&&event.target.closest('.editor-bar')){event.preventDefault();event.stopImmediatePropagation();}},true);
 $('#checklistAdd').onclick=addChecklistItem;
@@ -4362,7 +4330,7 @@ $('#checklistEditorRows').addEventListener('click',event=>{const button=event.ta
 document.addEventListener('click',event=>{const retry=event.target.closest('[data-retry-check]');if(!retry)return;const item=checkFeedback.get(retry.dataset.retryCheck);if(item)void authorizeCheck(retry.dataset.retryCheck,item.value);});
 }
 
-return Object.freeze({checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,updateChecklistMoveButtons,addCheckRow,moveCheck,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls});
+return Object.freeze({checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls});
 }
 const {parseTimetableTime,scheduleTimeValue,scheduleClockMask,scheduleClockValue,editScheduleClock,scheduleKindMode,timetableKind,layoutTimetableEvents,timetableWindow} = createTimetableCore();
 const cloneSnapshot=typeof structuredClone==='function'?structuredClone:clone;
@@ -4477,7 +4445,6 @@ captureState:(...args)=>captureState(...args),
 checkLabelText:(...args)=>checkLabelText(...args),
 clearDraftRecord:(...args)=>clearDraftRecord(...args),
 clone:(...args)=>clone(...args),
-decorateButtonIcons:(...args)=>decorateButtonIcons(...args),
 documentSession:documentSession,
 draftWorkflow:draftWorkflow,
 escapeHtml:(...args)=>escapeHtml(...args),
@@ -4488,7 +4455,6 @@ isRevisionConflict:(...args)=>isRevisionConflict(...args),
 isSaveInFlight:(...args)=>isSaveInFlight(...args),
 migratePublishedState:(...args)=>migratePublishedState(...args),
 normalizeState:(...args)=>normalizeState(...args),
-recordHistory:(...args)=>recordHistory(...args),
 requireEditor:(...args)=>requireEditor(...args),
 resetInactivityTimer:(...args)=>resetInactivityTimer(...args),
 runtimeOptions:runtimeOptions,
@@ -4500,7 +4466,7 @@ updateDirtyState:(...args)=>updateDirtyState(...args),
 updateEditableEmpty:(...args)=>updateEditableEmpty(...args),
 writeDraftRecord:(...args)=>writeDraftRecord(...args),
 writePublicCache:(...args)=>writePublicCache(...args)});
-let {checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,updateChecklistMoveButtons,addCheckRow,moveCheck,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls}=checklistController;
+let {checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls}=checklistController;
 
 const scheduleController=createScheduleController({$:$,
 $$:$$,
@@ -4624,7 +4590,7 @@ showDialog:(...args)=>showDialog(...args),
 stripTransient:(...args)=>stripTransient(...args),
 timetableKind:(...args)=>timetableKind(...args),
 timetableWindow:(...args)=>timetableWindow(...args)});
-let {disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive,bindTimetableControls}=timetableController;
+let {disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive}=timetableController;
 
 const clocksController=createClocksController({$:$,
 CONFIG:CONFIG,
@@ -4641,7 +4607,7 @@ TRIP_START:TRIP_START,
 VISITOR_TIME_ZONE:VISITOR_TIME_ZONE,
 configEscape:(...args)=>configEscape(...args),
 rememberScheduleDay:(...args)=>rememberScheduleDay(...args)});
-let {dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks,bindClocksControls}=clocksController;
+let {dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks}=clocksController;
 
 const documentController=createDocumentController({$:$,
 OFFLINE_MODE:OFFLINE_MODE,

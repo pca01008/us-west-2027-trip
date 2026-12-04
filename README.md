@@ -8,35 +8,32 @@ Work now focuses on the existing app. Further Daylight development and productio
 
 | Task | Reference |
 |---|---|
-| Latest functionality, UI, and test audit | [2026-11-14 project review](docs/archive/2026-11-14-project-review.md) · [Implementation checkpoint](docs/REVIEW_2026-11-14_PROGRESS.md) |
-| November 6 audit and fixes | [Project review](docs/archive/2026-11-06-project-review.md) · [Fixes and verification](docs/archive/2026-11-06-review-fixes.md) · [Checkpoint](docs/REVIEW_2026-11-06_PROGRESS.md) |
-| October 28 audit and fixes | [Project review](docs/archive/2026-10-28-project-review.md) · [Fixes and verification](docs/archive/2026-10-28-review-fixes.md) · [Audit checkpoint](docs/REVIEW_2026-10-28_PROGRESS.md) |
-| October 26 functionality, UI, and test audit | [Project review](docs/archive/2026-10-26-project-review.md) — seven reproduced defects, one measured UI improvement, and regression priorities |
-| Functionality, UI, and test findings | [2026-10-25 comprehensive review](docs/archive/2026-10-25-comprehensive-review.md) — reproduced issues, priorities, and proposed regression coverage |
 | Itinerary, timetable, PREP, ledger, draft recovery, installation, exports | [User guide](docs/USER_GUIDE.md) |
-| Architecture, data, saving, permissions, SQL | [Project guide](docs/PROJECT_GUIDE.md) |
-| Modular sources and reusable currencies | [Source map](docs/PROJECT_GUIDE.md#source-modules) · [Completed extraction plan](docs/MODULARIZATION_PLAN.md) · [New trips](docs/OPERATIONS.md#new-trip) |
-| Ownership refactor for development | [October 26 plan](docs/MODULARIZATION_REVIEW_PLAN.md) · [Staged implementation and checks](docs/archive/2026-10-26-modularization-implementation.md) |
-| Current color palette and change workflow | [Color roles](docs/PROJECT_GUIDE.md#color-palette) · [Maintenance](docs/OPERATIONS.md#palette-maintenance) |
-| Pretendard font loading, offline copies, validation limits | [Typography](docs/PROJECT_GUIDE.md#typography) · [October 24 checks](docs/archive/2026-10-24-pretendard.md) |
-| Setup, new trips, testing, deployment, DB checks, troubleshooting | [Operations guide](docs/OPERATIONS.md) |
-| Codex Cloud setup, local handoff, and PR review | [Cloud workflow guide (Korean)](docs/CODEX_CLOUD_GUIDE.ko.md) |
-| Required checks and gated publication | [Operations](docs/OPERATIONS.md#validation) · [Remaining validation work](docs/VALIDATION_TODO.md) |
+| Architecture, data, saving, permissions, SQL, source map, palette, typography | [Project guide](docs/PROJECT_GUIDE.md) · [Source map](docs/PROJECT_GUIDE.md#source-modules) · [Color roles](docs/PROJECT_GUIDE.md#color-palette) · [Typography](docs/PROJECT_GUIDE.md#typography) |
+| Setup, new trips, testing, deployment, local AI itinerary CLI, DB checks | [Operations guide](docs/OPERATIONS.md) · [New trips](docs/OPERATIONS.md#new-trip) · [Validation](docs/OPERATIONS.md#validation) · [AI itinerary CLI](docs/OPERATIONS.md#ai-itinerary-cli) |
+| Latest project review and resolution status | [2026-12-04 project review](docs/archive/2026-12-04-project-review.md) |
+| Remaining manual and environment validation items | [Validation TODO](docs/VALIDATION_TODO.md) |
 | Separate research from website files | [Directory guide](docs/DIRECTORY_PLAN.md) |
-| Dual KRW/USD entry and automatic conversion | [Plan](docs/LEDGER_DUAL_CURRENCY_PLAN.md) — deployed; see the [implementation record](docs/archive/2026-10-24-ledger-dual-currency.md) |
-| Historical DB health deployment and notification evidence | [2026-10-05 verification](docs/archive/2026-10-05-db-health-verification.md) |
-| Draft and restore bugs, fixes, and validation | [2026-10-16 review](docs/archive/2026-10-16-review.md) |
-| Findings and handoff as of October 18 | [2026-10-18 review and handoff](docs/archive/2026-10-18-review-handoff.md) |
-| Test results and proposed coverage | [2026-10-19 test review](docs/archive/2026-10-19-test-review.md) |
+| Codex Cloud setup, local handoff, and PR review | [Cloud workflow guide (Korean)](docs/CODEX_CLOUD_GUIDE.ko.md) |
 | Agent rules | [AGENTS.md](AGENTS.md) |
-| Compare three UI concepts | [Online comparison](https://pca01008.github.io/us-west-2027-trip/ui-preview/) · [Local source](docs/ui-concepts/index.html) · [Review](docs/archive/2026-10-21-ui-concepts.md) · [Run and publish](docs/OPERATIONS.md#ui-concepts) |
-| Compare three color palettes for the current app | [Local comparison](docs/ui-concepts/palettes-2026-10-24/index.html) · [Preview record](docs/archive/2026-10-24-color-palettes.md) |
-| Review selected concept A (Daylight) | [Latest handoff](docs/archive/2026-10-22-daylight-handoff.md) · [Refined prototype](docs/ui-concepts/a.html) · [First refinement](docs/archive/2026-10-21-daylight-refinement.md) · [Usability changes](docs/archive/2026-10-22-daylight-usability.md) |
-| Daylight scope, implementation sequence, acceptance criteria | [Implementation plan](docs/DAYLIGHT_IMPLEMENTATION_PLAN.md) · [Candidate implementation](docs/archive/2026-10-23-daylight-implementation.md) — paused candidate history |
-| Compare existing and Daylight versions equally | [Side-by-side comparison](https://pca01008.github.io/us-west-2027-trip/ui-preview/daylight-compare.html) · [Environment record](docs/archive/2026-10-23-daylight-comparison.md) |
-| Open each preview as a standalone site | [Existing version](https://pca01008.github.io/us-west-2027-trip/ui-preview/daylight-before.html) · [Daylight](https://pca01008.github.io/us-west-2027-trip/ui-preview/daylight-after.html) · [Publication record](docs/archive/2026-10-23-daylight-standalone.md) |
-| Use both apps with actual trip data | [Existing app](https://pca01008.github.io/us-west-2027-trip/) · [Daylight](https://pca01008.github.io/us-west-2027-trip/daylight/) · [Shared-data instructions](docs/USER_GUIDE.md#shared-daylight) |
-| Daylight readiness and follow-up fixes | [Readiness review](docs/archive/2026-10-23-daylight-readiness.md) · [Rollout sequence](docs/OPERATIONS.md#daylight-rollout) — distinguish local fixes from published files |
+
+<details>
+<summary>Historical plans, earlier audits, and paused Daylight records</summary>
+
+| Topic | Reference |
+|---|---|
+| November 14 audit and fixes | [Project review](docs/archive/2026-11-14-project-review.md) · [Checkpoint](docs/REVIEW_2026-11-14_PROGRESS.md) |
+| November 6 audit and fixes | [Project review](docs/archive/2026-11-06-project-review.md) · [Fixes and verification](docs/archive/2026-11-06-review-fixes.md) · [Checkpoint](docs/REVIEW_2026-11-06_PROGRESS.md) |
+| October 28 audit and fixes | [Project review](docs/archive/2026-10-28-project-review.md) · [Fixes and verification](docs/archive/2026-10-28-review-fixes.md) · [Checkpoint](docs/REVIEW_2026-10-28_PROGRESS.md) |
+| Earlier October audits | [2026-10-26 review](docs/archive/2026-10-26-project-review.md) · [2026-10-25 review](docs/archive/2026-10-25-comprehensive-review.md) · [2026-10-19 test review](docs/archive/2026-10-19-test-review.md) · [2026-10-18 handoff](docs/archive/2026-10-18-review-handoff.md) · [2026-10-16 review](docs/archive/2026-10-16-review.md) |
+| Completed modularization and refactor plans | [Extraction plan](docs/MODULARIZATION_PLAN.md) · [Ownership refactor plan](docs/MODULARIZATION_REVIEW_PLAN.md) · [Implementation record](docs/archive/2026-10-26-modularization-implementation.md) |
+| Deployed dual-currency ledger & typography | [Ledger plan](docs/LEDGER_DUAL_CURRENCY_PLAN.md) · [Implementation record](docs/archive/2026-10-24-ledger-dual-currency.md) · [Pretendard checks](docs/archive/2026-10-24-pretendard.md) |
+| Historical DB health verification | [2026-10-05 verification](docs/archive/2026-10-05-db-health-verification.md) |
+| UI concept & palette comparisons | [Online comparison](https://pca01008.github.io/us-west-2027-trip/ui-preview/) · [Local source](docs/ui-concepts/index.html) · [Review](docs/archive/2026-10-21-ui-concepts.md) · [Run and publish](docs/OPERATIONS.md#ui-concepts) · [Palette comparison](docs/ui-concepts/palettes-2026-10-24/index.html) · [Preview record](docs/archive/2026-10-24-color-palettes.md) |
+| Paused Daylight candidate history | [Implementation plan](docs/DAYLIGHT_IMPLEMENTATION_PLAN.md) · [Candidate record](docs/archive/2026-10-23-daylight-implementation.md) · [Latest handoff](docs/archive/2026-10-22-daylight-handoff.md) · [Refined prototype](docs/ui-concepts/a.html) · [First refinement](docs/archive/2026-10-21-daylight-refinement.md) · [Usability changes](docs/archive/2026-10-22-daylight-usability.md) |
+| Daylight previews and shared-data links | [Side-by-side](https://pca01008.github.io/us-west-2027-trip/ui-preview/daylight-compare.html) ([record](docs/archive/2026-10-23-daylight-comparison.md)) · [Before](https://pca01008.github.io/us-west-2027-trip/ui-preview/daylight-before.html) · [After](https://pca01008.github.io/us-west-2027-trip/ui-preview/daylight-after.html) ([record](docs/archive/2026-10-23-daylight-standalone.md)) · [Existing app](https://pca01008.github.io/us-west-2027-trip/) · [Daylight](https://pca01008.github.io/us-west-2027-trip/daylight/) ([shared guide](docs/USER_GUIDE.md#shared-daylight)) · [Readiness](docs/archive/2026-10-23-daylight-readiness.md) ([rollout](docs/OPERATIONS.md#daylight-rollout)) |
+
+</details>
 
 The user guide owns usage, the project guide owns implementation details, and the operations guide owns procedures. Archived records describe observations on their stated dates; they do not certify the current production state.
 

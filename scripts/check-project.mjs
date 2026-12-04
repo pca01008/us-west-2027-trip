@@ -7,11 +7,12 @@ import vm from 'node:vm';
 const root = path.resolve(import.meta.dirname, '..');
 const read = file => readFile(path.join(root, file), 'utf8');
 
-const [html, configSource, templateSource, sql] = await Promise.all([
+const [html, configSource, templateSource, sql, swSource] = await Promise.all([
   read('index.html'),
   read('trip-config.js'),
   read('trip-config.template.js'),
-  read('supabase_setup.sql')
+  read('supabase_setup.sql'),
+  read('sw.js')
 ]);
 
 function isValidHttpsUrl(value) {
@@ -65,6 +66,7 @@ assert.equal(config.ledger.categories.find(item => item.id === 'misc')?.system, 
 assert.equal(config.ledger.categories.find(item => item.id === 'deleted')?.system, true, 'deleted 카테고리는 system이어야 합니다.');
 assert.ok(Number.isFinite(Number(config.ledger.defaultBudgetKrw)) && Number(config.ledger.defaultBudgetKrw) >= 0, '기본 예산은 0 이상이어야 합니다.');
 
+const localPhotoAssets = new Set();
 for (let dayIndex = 0; dayIndex < config.days.length; dayIndex += 1) {
   const day = config.days[dayIndex];
   assert.match(day.date, /^\d{4}-\d{2}-\d{2}$/);
@@ -90,10 +92,29 @@ for (let dayIndex = 0; dayIndex < config.days.length; dayIndex += 1) {
     for (const photo of event.photos || []) {
       for (const source of [photo.src, photo.fullUrl].filter(Boolean)) {
         if (/^(?:https?:|data:)/.test(source)) continue;
-        await access(path.join(root, source), constants.R_OK);
+        const normalized = path.posix.normalize(source.replace(/^\.\//, ''));
+        assert.ok(!normalized.startsWith('..'), `${day.date}: 잘못된 로컬 사진 경로입니다: ${source}`);
+        await access(path.join(root, normalized), constants.R_OK);
+        if (normalized.startsWith('assets/')) localPhotoAssets.add(normalized);
       }
     }
   }
+}
+
+const shellMatch = swSource.match(/const\s+SHELL_PATHS\s*=\s*(\[[\s\S]*?\]);/);
+assert.ok(shellMatch, 'sw.js: SHELL_PATHS 배열을 찾지 못했습니다.');
+const shellPaths = vm.runInNewContext(`(${shellMatch[1]})`, {}, { filename: 'sw.js' });
+assert.ok(Array.isArray(shellPaths) && shellPaths.length > 0, 'sw.js: SHELL_PATHS가 비어 있습니다.');
+const precached = new Set();
+for (const entry of shellPaths) {
+  assert.equal(typeof entry, 'string', 'sw.js: SHELL_PATHS 항목은 문자열이어야 합니다.');
+  const normalized = path.posix.normalize(entry.replace(/^\.\//, ''));
+  assert.ok(!normalized.startsWith('..') && !path.posix.isAbsolute(normalized), `sw.js: 잘못된 로컬 경로입니다: ${entry}`);
+  await access(path.join(root, normalized), constants.R_OK);
+  precached.add(normalized);
+}
+for (const asset of localPhotoAssets) {
+  assert.ok(precached.has(asset), `sw.js: trip-config.js 사진 자산이 SHELL_PATHS에 없습니다: ./${asset}`);
 }
 
 assert.match(sql, /save_trip_document/i, '저장 RPC가 없습니다.');

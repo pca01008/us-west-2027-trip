@@ -111,7 +111,6 @@ captureState:(...args)=>captureState(...args),
 checkLabelText:(...args)=>checkLabelText(...args),
 clearDraftRecord:(...args)=>clearDraftRecord(...args),
 clone:(...args)=>clone(...args),
-decorateButtonIcons:(...args)=>decorateButtonIcons(...args),
 documentSession:documentSession,
 draftWorkflow:draftWorkflow,
 escapeHtml:(...args)=>escapeHtml(...args),
@@ -122,7 +121,6 @@ isRevisionConflict:(...args)=>isRevisionConflict(...args),
 isSaveInFlight:(...args)=>isSaveInFlight(...args),
 migratePublishedState:(...args)=>migratePublishedState(...args),
 normalizeState:(...args)=>normalizeState(...args),
-recordHistory:(...args)=>recordHistory(...args),
 requireEditor:(...args)=>requireEditor(...args),
 resetInactivityTimer:(...args)=>resetInactivityTimer(...args),
 runtimeOptions:runtimeOptions,
@@ -134,7 +132,7 @@ updateDirtyState:(...args)=>updateDirtyState(...args),
 updateEditableEmpty:(...args)=>updateEditableEmpty(...args),
 writeDraftRecord:(...args)=>writeDraftRecord(...args),
 writePublicCache:(...args)=>writePublicCache(...args)});
-let {checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,updateChecklistMoveButtons,addCheckRow,moveCheck,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls}=checklistController;
+let {checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls}=checklistController;
 
 const scheduleController=createScheduleController({$:$,
 $$:$$,
@@ -258,7 +256,7 @@ showDialog:(...args)=>showDialog(...args),
 stripTransient:(...args)=>stripTransient(...args),
 timetableKind:(...args)=>timetableKind(...args),
 timetableWindow:(...args)=>timetableWindow(...args)});
-let {disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive,bindTimetableControls}=timetableController;
+let {disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive}=timetableController;
 
 const clocksController=createClocksController({$:$,
 CONFIG:CONFIG,
@@ -275,7 +273,7 @@ TRIP_START:TRIP_START,
 VISITOR_TIME_ZONE:VISITOR_TIME_ZONE,
 configEscape:(...args)=>configEscape(...args),
 rememberScheduleDay:(...args)=>rememberScheduleDay(...args)});
-let {dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks,bindClocksControls}=clocksController;
+let {dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks}=clocksController;
 
 const documentController=createDocumentController({$:$,
 OFFLINE_MODE:OFFLINE_MODE,
