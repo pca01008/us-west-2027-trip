@@ -59,7 +59,7 @@ let activePhotoFigure = null;
         }
       }
       updatePhotoMoveButtons(gallery);if(attached)finishMutation();
-    }finally{const cancelled=isOperationCancelled();setOperationBusy(false);setStatus(cancelled?'사진 작업 취소 · '+attached+'개 초안 유지':'사진 '+attached+'개 저장 대기');}
+    }finally{const cancelled=isOperationCancelled();setOperationBusy(false);if(cancelled)setStatus('사진 작업 취소 · '+attached+'개 초안 유지');else if(attached)setStatus('사진 '+attached+'개 저장 대기');}
     if(failures.length)await showChoice({title:'일부 사진을 준비하지 못했습니다.',message:failures.slice(0,5).join('\n')+(failures.length>5?'\n외 '+(failures.length-5)+'개':''),choices:[{label:'확인',value:'ok',className:'action-primary'}]});
   }
   function movePhoto(figure,direction){if(!body.classList.contains('editing')||!figure)return;const gallery=figure.parentElement,figures=Array.from(gallery.querySelectorAll(':scope > .schedule-photo')),index=figures.indexOf(figure),next=index+direction;if(index<0||next<0||next>=figures.length)return;checkpointPendingHistory();if(direction<0)figures[next].before(figure);else figures[next].after(figure);updatePhotoMoveButtons(gallery);recordHistory();}
@@ -75,9 +75,12 @@ function bindPhotosControls(){
 ['mapName','mapUrl','photoCaption','photoAlt'].forEach(id=>$('#'+id).addEventListener('input',()=>setFieldError(id)));
 $('#mapCancel').onclick=()=>$('#mapDialog').hidden=true;
 $('#mapSave').onclick=saveMap;
+$('#mapDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();saveMap();}});
 $('#photoEditCancel').onclick=()=>{$('#photoEditDialog').hidden=true;activePhotoFigure=null;};
 $('#photoEditSave').onclick=savePhotoMetadata;
+$('#photoEditDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();savePhotoMetadata();}});
 $('#photoViewerClose').onclick=()=>$('#photoViewer').hidden=true;
+$('#photoViewer').addEventListener('click',event=>{if(event.target===event.currentTarget)$('#photoViewer').hidden=true;});
 $('#photoInput').onchange=e=>{void attachPhotos(Array.from(e.target.files||[]));e.target.value='';};
 document.addEventListener('click',event=>{if(isOperationBusy())return;
 const photoMove=event.target.closest('[data-move-photo]');if(photoMove&&!photoMove.disabled){movePhoto(photoMove.closest('.schedule-photo'),Number(photoMove.dataset.movePhoto));return;}

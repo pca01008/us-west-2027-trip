@@ -85,7 +85,7 @@ Generated `index.html` uses `trip-config.js`; edit the source configuration and 
 2. Copy `trip-config.template.js` to `src/trip/config.js`; fill title/dates/zones/checklist/ledger/events. Its inline days replace the current include. For larger trips, move the `days` property into `src/trip/days.js` and include it with `// @include trip/days.js`.
 3. Assign unique identifiers and connection/editor settings.
 4. Follow [setup](#setup) for a new project, or register another trip on the existing project.
-5. Update manifest name/description and `src/index.html` Apple title. Set palette roles in `src/styles/palette.css` when needed. Run `npm run build`; see [deployment](#deployment).
+5. Update manifest name/description and `src/index.html` Apple title. Update `sw.js` `SHELL_PATHS` to match all local `assets/` photos referenced in `src/trip/` and bump `sw.js` `VERSION`. Set palette roles in `src/styles/palette.css` when needed. Run `npm run build` and `npm run check`; see [deployment](#deployment).
 6. Complete validation and the checklist below.
 
 | Unique setting | Purpose | Example |
@@ -122,7 +122,7 @@ Zone/warnings/chip/map/reference/tourCosts/photos are optional. URLs require HTT
 
 Shared setup creates public documents, private editors, revision RPC, history, and bucket. Upgrade old projects first, then run configured registration per trip. Unique IDs isolate current data/50 versions/photos. Registration currently assigns one editor per trip and never silently replaces ownership. Multiple editors need explicit key/registration changes.
 
-Before launch check title/dates/route, tab count/order, PREP/day/ledger initial rules, clocks/offset, login/save/restore, photo prefix, offline reimport, `npm test`/Actions. Keeping US West configuration leaves that trip unchanged. One project can share health checks; another needs fresh SQL/function/token/schedule.
+Before launch check title/dates/route, tab count/order, PREP/day/ledger initial rules, clocks/offset, login/save/restore, photo prefix, `sw.js` `SHELL_PATHS`/`VERSION`, offline reimport, `npm test`/Actions. Keeping US West configuration leaves that trip unchanged. One project can share health checks; another needs fresh SQL/function/token/schedule.
 
 <a id="validation"></a>
 
@@ -163,7 +163,7 @@ Gmail label **GitHub/작업 브랜치 CI** classifies failed workflow mail for t
 
 Edit `src/` using the [source map](PROJECT_GUIDE.md#source-modules), then run `npm run build`. Commit source and generated `index.html`/`trip-config.js` together. `npm run build:check`, `npm run check`, and `npm test` reject stale output. Pages packages the committed output through Jekyll and excludes `src/`; it does not regenerate app sources. No watch server or new dependencies are required. Keep include order unless changing initialization intentionally.
 
-`trip-config.template.js` is the reusable template, not the current generated configuration. The historical `styles:consolidate` shortcut was removed because it targets generated HTML. Edit `src/styles/` and rebuild; do not run the old one-time utility.
+`trip-config.template.js` is the reusable template, not the current generated configuration. Edit `src/styles/` and rebuild; the historical one-time `consolidate-styles.mjs` script and `styles:consolidate` shortcut have been removed.
 
 ### Save/permission SQL execution
 

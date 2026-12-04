@@ -155,6 +155,24 @@ try {
       }
     }
   });
+  await page.evaluate(async () => {
+    const check=(value,message)=>{if(!value)throw Error(message);};
+    let status='편집 모드',notice=null;
+    const photos=window.photoTest.makePhotos({
+      compressImage:async()=>{throw new Error('지원하지 않는 형식');},
+      setOperationBusy:value=>{operationBusy=value;if(!value)status='편집 모드';},
+      setStatus:value=>{status=value;},
+      showChoice:async info=>{notice=info;}
+    });
+    const row=document.createElement('div');
+    row.innerHTML='<article class="card"><div class="schedule-media-tools"></div></article>';
+    document.body.replaceChildren(row);photos.selectActiveScheduleRow(row);
+    operationCancelled=false;
+    await photos.attachPhotos([new File(['bad'],'broken.bin',{type:'application/octet-stream'})]);
+    check(status==='편집 모드','All-failed photo attach must restore non-busy status, got: '+status);
+    check(Boolean(notice)&&notice.message.includes('broken.bin'),'All-failed photo attach must still report failures');
+    check(!row.querySelector('.schedule-gallery'),'All-failed photo attach must not create an empty gallery');
+  });
   await diagnostics.close(context);
   console.log(JSON.stringify(results, null, 2));
   console.log('Photo cancellation: each preparation boundary stops before attachment, retains completed photos and allows retry.');

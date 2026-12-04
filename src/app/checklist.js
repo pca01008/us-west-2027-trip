@@ -1,4 +1,4 @@
-function createChecklistController({$,$$,OFFLINE_MODE,SCHEMA_VERSION,TRIP_ID,applyStatePreservingInputs,body,captureState,checkLabelText,clearDraftRecord,clone,decorateButtonIcons,documentSession,draftWorkflow,escapeHtml,fetchPublishedState,fingerprint,isOperationBusy,isRevisionConflict,isSaveInFlight,migratePublishedState,normalizeState,recordHistory,requireEditor,resetInactivityTimer,runtimeOptions,setStatus,showDialog,tripRepository,uid,updateDirtyState,updateEditableEmpty,writeDraftRecord,writePublicCache}) {
+function createChecklistController({$,$$,OFFLINE_MODE,SCHEMA_VERSION,TRIP_ID,applyStatePreservingInputs,body,captureState,checkLabelText,clearDraftRecord,clone,documentSession,draftWorkflow,escapeHtml,fetchPublishedState,fingerprint,isOperationBusy,isRevisionConflict,isSaveInFlight,migratePublishedState,normalizeState,requireEditor,resetInactivityTimer,runtimeOptions,setStatus,showDialog,tripRepository,uid,updateDirtyState,updateEditableEmpty,writeDraftRecord,writePublicCache}) {
 const pendingChecks = new Map();
 const checkFeedback = new Map();
 let checklistQueue = Promise.resolve();
@@ -210,27 +210,10 @@ let checklistEditorSaving = false;
       if(!label.dataset.checkId||seenCheckIds.has(label.dataset.checkId))label.dataset.checkId=uid('check');seenCheckIds.add(label.dataset.checkId);
       let span=label.querySelector('span');
       if(!span){ span=document.createElement('span'); span.textContent=Array.from(label.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim(); Array.from(label.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).forEach(n=>n.remove()); label.appendChild(span); }
-      if(!label.querySelector('.check-delete')){ const b=document.createElement('button'); b.type='button'; b.className='check-delete'; b.textContent='삭제'; label.appendChild(b); }
-      if(!label.querySelector('.check-actions')){const actions=document.createElement('span');actions.className='check-actions';actions.contentEditable='false';actions.innerHTML='<button class="check-move" data-icon="up" data-move-check="'+escapeHtml(label.dataset.checkId)+'" data-move-direction="-1" type="button" aria-label="위로 이동"></button><button class="check-move" data-icon="down" data-move-check="'+escapeHtml(label.dataset.checkId)+'" data-move-direction="1" type="button" aria-label="아래로 이동"></button>';label.insertBefore(actions,label.querySelector('.check-delete'));decorateButtonIcons(actions);}
     });
     $$('.checklist label>span[data-placeholder]').forEach(updateEditableEmpty);
-    updateChecklistMoveButtons();
   }
-  function updateChecklistMoveButtons(){const labels=$$('.prepday .checklist label');labels.forEach((label,index)=>{const buttons=label.querySelectorAll('[data-move-check]');if(buttons[0])buttons[0].disabled=index===0;if(buttons[1])buttons[1].disabled=index===labels.length-1;});}
 
-
-
-
-
-
-
-
-
-
-
-async function addCheckRow(){if($('.day-radio:checked')?.id!=='prep')return;await requireEditor('checklist',async isCurrent=>{if(await openChecklistEditor(isCurrent))addChecklistItem();});}
-
-function moveCheck(id,direction){if(!body.classList.contains('editing'))return;const labels=$$('.prepday .checklist label'),index=labels.findIndex(label=>label.dataset.checkId===id),next=index+direction;if(index<0||next<0||next>=labels.length)return;const label=labels[index],target=labels[next];if(direction<0)target.before(label);else target.after(label);updateChecklistMoveButtons();recordHistory();}
 function pendingCheckCount(){return pendingChecks.size;}
 function pendingCheckBefore(id){return pendingChecks.get(id)?.before;}
 function isChecklistSaving(){return checklistSaving;}
@@ -238,11 +221,6 @@ function isChecklistEditorSaving(){return checklistEditorSaving;}
 function checklistEditorSnapshot(){return clone(checklistEditorItems);}
 
 function bindChecklistControls(){
-$('#addCheckBtn').onclick=addCheckRow;
-document.addEventListener('click',event=>{if(isOperationBusy())return;
-if(event.target.classList.contains('check-delete')&&body.classList.contains('editing')){event.target.closest('label')?.remove();updateChecklistMoveButtons();recordHistory();return;}
-const checkMove=event.target.closest('[data-move-check]');if(checkMove&&!checkMove.disabled){moveCheck(checkMove.dataset.moveCheck,Number(checkMove.dataset.moveDirection));return;}
-});
 document.addEventListener('change',async event=>{if(event.target.matches('.prepday .checklist input[type="checkbox"]')){await requestCheckToggle(event.target);return;}});
 document.addEventListener('click',event=>{if((pendingChecks.size||checklistSaving)&&event.target.closest('.editor-bar')){event.preventDefault();event.stopImmediatePropagation();}},true);
 $('#checklistAdd').onclick=addChecklistItem;
@@ -253,5 +231,5 @@ $('#checklistEditorRows').addEventListener('click',event=>{const button=event.ta
 document.addEventListener('click',event=>{const retry=event.target.closest('[data-retry-check]');if(!retry)return;const item=checkFeedback.get(retry.dataset.retryCheck);if(item)void authorizeCheck(retry.dataset.retryCheck,item.value);});
 }
 
-return Object.freeze({checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,updateChecklistMoveButtons,addCheckRow,moveCheck,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls});
+return Object.freeze({checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls});
 }

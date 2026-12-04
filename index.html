@@ -80,6 +80,7 @@
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="서부여행 2027">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script id="pwaRegistration" src="./pwa.js" defer></script>
@@ -233,7 +234,7 @@ main{max-width:680px;padding:12px}.panel{padding:0;background:var(--paper);borde
 
 @layer session {
 /* editor-session-controls */
-.mode-only{display:none}.viewing .view-only{display:inline-flex}.editing .edit-only{display:inline-flex}.editing #addTimeBtn.hidden,.editing #addCheckBtn.hidden{display:none}.editor-bar button:disabled{cursor:not-allowed;opacity:.38}.editor-bar .danger{border-color:#c94f43;background:#c94f43;color:#fff}.notice-dialog[hidden],.version-dialog[hidden]{display:none}.notice-dialog,.version-dialog{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:rgba(15,27,42,.56)}.notice-dialog{z-index:1200}.version-dialog{z-index:1100}.notice-card,.version-card{width:min(100%,420px);max-height:88vh;overflow:auto;padding:22px;border-radius:15px;background:#fff;box-shadow:0 24px 70px rgba(15,27,42,.28)}.notice-card h2,.version-card h2{margin:0 0 8px;font-size:19px}.notice-card p,.version-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.notice-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}.notice-actions button,.version-card button{border:0;border-radius:8px;padding:10px 12px;font-size:12px;font-weight:900}.action-muted{background:#edf1f5;color:var(--ink)}.action-primary{background:var(--navy);color:#fff}.action-danger{background:#c94f43;color:#fff}.version-card{width:min(100%,560px)}.version-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.version-list{display:grid;gap:8px;margin-top:16px}.version-item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px}.version-item strong{display:block;font-size:13px}.version-item small{display:block;margin-top:3px;color:var(--muted);font-size:11px}.version-empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.session-countdown{margin-top:8px;color:var(--red);font-weight:900}.preview-banner{display:none;max-width:680px;margin:8px auto 0;padding:10px 12px;border-radius:10px;background:#fff3cf;color:#694d00;font-size:12px;font-weight:800}.previewing .preview-banner{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-banner button{border:0;border-radius:7px;padding:7px 9px;background:#694d00;color:#fff;font-size:11px;font-weight:900}.tab-scroll{display:none}.check-delete{display:none;flex:none;border:0;border-radius:7px;padding:5px 7px;background:#fff2f0;color:var(--red);font-size:10px;font-weight:900}.editing .check-delete{display:inline-flex}.money-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.money-totals .money-total{margin:0}.add-expense{grid-template-columns:130px minmax(150px,1fr) minmax(190px,1fr) auto;align-items:end}.add-expense label{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:800}.amount-with-currency{display:grid;grid-template-columns:minmax(90px,1fr) 80px;gap:6px}.amount-with-currency select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}.expense{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.expense .expense-amount{color:var(--navy);font-size:13px;white-space:nowrap}.editing [contenteditable="true"],.editing .time[contenteditable="true"],.editing .checklist label span[contenteditable="true"]{outline:none;background:#fff8f6;box-shadow:inset 0 -2px 0 rgba(216,95,77,.7);border-radius:4px}.editing .timeline-row>.card{overflow:visible}
+.mode-only{display:none}.viewing .view-only{display:inline-flex}.editing .edit-only{display:inline-flex}.editing #addTimeBtn.hidden{display:none}.editor-bar button:disabled{cursor:not-allowed;opacity:.38}.editor-bar .danger{border-color:#c94f43;background:#c94f43;color:#fff}.notice-dialog[hidden],.version-dialog[hidden]{display:none}.notice-dialog,.version-dialog{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:rgba(15,27,42,.56)}.notice-dialog{z-index:1200}.version-dialog{z-index:1100}.notice-card,.version-card{width:min(100%,420px);max-height:88vh;overflow:auto;padding:22px;border-radius:15px;background:#fff;box-shadow:0 24px 70px rgba(15,27,42,.28)}.notice-card h2,.version-card h2{margin:0 0 8px;font-size:19px}.notice-card p,.version-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.notice-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:18px}.notice-actions button,.version-card button{border:0;border-radius:8px;padding:10px 12px;font-size:12px;font-weight:900}.action-muted{background:#edf1f5;color:var(--ink)}.action-primary{background:var(--navy);color:#fff}.action-danger{background:#c94f43;color:#fff}.version-card{width:min(100%,560px)}.version-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.version-list{display:grid;gap:8px;margin-top:16px}.version-item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px}.version-item strong{display:block;font-size:13px}.version-item small{display:block;margin-top:3px;color:var(--muted);font-size:11px}.version-empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.session-countdown{margin-top:8px;color:var(--red);font-weight:900}.preview-banner{display:none;max-width:680px;margin:8px auto 0;padding:10px 12px;border-radius:10px;background:#fff3cf;color:#694d00;font-size:12px;font-weight:800}.previewing .preview-banner{display:flex;align-items:center;justify-content:space-between;gap:10px}.preview-banner button{border:0;border-radius:7px;padding:7px 9px;background:#694d00;color:#fff;font-size:11px;font-weight:900}.tab-scroll{display:none}.check-delete{display:none;flex:none;border:0;border-radius:7px;padding:5px 7px;background:#fff2f0;color:var(--red);font-size:10px;font-weight:900}.editing .check-delete{display:inline-flex}.money-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.money-totals .money-total{margin:0}.add-expense{grid-template-columns:130px minmax(150px,1fr) minmax(190px,1fr) auto;align-items:end}.add-expense label{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:800}.amount-with-currency{display:grid;grid-template-columns:minmax(90px,1fr) 80px;gap:6px}.amount-with-currency select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}.expense{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.expense .expense-amount{color:var(--navy);font-size:13px;white-space:nowrap}.editing [contenteditable="true"],.editing .time[contenteditable="true"],.editing .checklist label span[contenteditable="true"]{outline:none;background:#fff8f6;box-shadow:inset 0 -2px 0 rgba(216,95,77,.7);border-radius:4px}.editing .timeline-row>.card{overflow:visible}
 @media(min-width:681px){.tab-scroll{position:sticky;z-index:3;display:grid;place-items:center;flex:none;width:34px;border:0;background:rgba(238,241,245,.96);color:var(--navy);font-size:22px;font-weight:900}.tab-scroll.prev{left:0}.tab-scroll.next{right:0}.tabs{scroll-behavior:smooth}.editing .timeline-row{grid-template-columns:76px minmax(0,1fr)}.editing .timeline-row>.time,.editing .timeline-row>.card{min-width:0}}
 @media(max-width:720px){.add-expense{grid-template-columns:1fr 1fr}.add-expense .expense-name{grid-column:1/-1}.add-expense .btn{grid-column:1/-1}.money-totals{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.notice-actions>*{flex:1}.version-item{grid-template-columns:1fr 1fr}.version-item>div{grid-column:1/-1}.version-item button{width:100%}.money-totals{grid-template-columns:1fr}.add-expense{grid-template-columns:1fr}.add-expense .expense-name,.add-expense .btn{grid-column:auto}.expense{grid-template-columns:1fr auto}.expense [data-remove]{grid-column:1/-1;justify-self:end}}
@@ -649,11 +650,11 @@ main{max-width:860px;min-height:calc(100dvh - 120px);padding:16px 0}
 .schedule-media-tools{display:none;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:10px;border-top:1px dashed #dbe3ec}.editing .schedule-media-tools{display:flex}.schedule-media-tools button{display:inline-flex;align-items:center;gap:5px;border:1px solid #d8e2ed;border-radius:9px;padding:7px 9px;background:#fff;color:var(--navy);font-size:10px;font-weight:850}.schedule-map{display:flex;align-items:center;margin-top:10px;overflow:hidden;border:1px solid #b9cfe2;border-radius:11px;background:#f8fbff;box-shadow:0 2px 8px rgba(38,85,121,.06);transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}.schedule-map:hover{border-color:#729bb9;background:#f1f7fc;box-shadow:0 5px 14px rgba(38,85,121,.11)}.schedule-map:focus-within{border-color:#3d759d;outline:3px solid rgba(61,117,157,.2);outline-offset:2px}.schedule-map a{display:flex;flex:1;align-items:center;gap:9px;min-width:0;min-height:44px;padding:8px 11px;color:#245a7d;font-size:11px;font-weight:900;text-decoration:none}.schedule-map a>.button-icon{width:28px;height:28px;flex-basis:28px;border-radius:8px;background:#e1edf7;color:#245a7d}.schedule-map a>.button-icon svg{width:16px;height:16px}.schedule-map .map-link-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.schedule-map .map-link-arrow{flex:none;margin-left:auto;font-size:15px;line-height:1;transition:transform .18s ease}.schedule-map a:hover .map-link-arrow{transform:translate(2px,-2px)}.schedule-map a:active{background:#e8f2f9}.schedule-map-delete{display:none;flex:none;margin-right:8px;border:0;border-radius:7px;padding:6px 8px;background:#fff0ee;color:var(--red);font-size:10px;font-weight:850}.editing .schedule-map-delete{display:block}
 .schedule-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.schedule-photo{position:relative;min-width:0;margin:0;overflow:hidden;border:1px solid #dfe6ee;border-radius:11px;background:#eef2f6;aspect-ratio:4/3}.schedule-photo img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}.photo-delete{display:none;position:absolute;top:6px;right:6px;border:0;border-radius:8px;padding:5px 7px;background:rgba(144,39,34,.88);color:#fff;font-size:9px;font-weight:900;box-shadow:0 3px 10px rgba(0,0,0,.16)}.editing .photo-delete{display:block}.photo-uploading{display:grid;min-height:110px;place-items:center;color:var(--muted);font-size:11px}
 .schedule-photo figcaption{position:absolute;right:7px;bottom:7px;left:7px;padding:5px 7px;border-radius:7px;background:rgba(11,27,45,.72);color:#fff;font-size:9px;font-weight:850;line-height:1.3}.schedule-gallery.single-media{grid-template-columns:1fr}.schedule-gallery.lodging-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.schedule-photo.map-capture{aspect-ratio:16/10}.schedule-photo.map-capture img{cursor:default}.schedule-warning{display:flex;gap:7px;margin-top:10px;padding:9px 10px;border:1px solid #f2d6a8;border-radius:10px;background:#fff8e9;color:#725323;font-size:11px;font-weight:750;line-height:1.5}.schedule-warning:before{content:"!";display:grid;flex:none;width:17px;height:17px;place-items:center;border-radius:50%;background:#d99027;color:#fff;font-size:10px;font-weight:950}.editing .schedule-warning[contenteditable="true"]{background:#fff8e9;box-shadow:inset 0 0 0 2px rgba(217,144,39,.42)}.reference-link{display:inline-flex;align-items:center;gap:5px;margin-top:9px;color:#315d77;font-size:11px;font-weight:850;text-decoration:none}.reference-link:after{content:"↗"}.tour-costs{margin-top:11px;padding:12px;border:1px solid #dfe6ee;border-radius:12px;background:#f7f9fc}.tour-costs strong{display:block;color:var(--navy);font-size:12px}.tour-costs ul{display:grid;gap:5px;margin:9px 0 0;padding:0;list-style:none}.tour-costs li{display:flex;justify-content:space-between;gap:10px;color:#58677a;font-size:10px;line-height:1.4}.tour-costs li b{flex:none;color:var(--ink)}.tour-costs .tour-total{margin-top:10px;padding-top:9px;border-top:1px solid #dce4ed;color:var(--navy);font-size:12px;font-weight:950}.tour-costs small{display:block;margin-top:6px;color:var(--muted);font-size:9px;line-height:1.45}
-.photo-viewer[hidden]{display:none}.photo-viewer{position:fixed;inset:0;z-index:1400;display:grid;place-items:center;padding:52px 18px 18px;background:rgba(7,18,31,.91);backdrop-filter:blur(10px)}.photo-viewer img{max-width:min(100%,1200px);max-height:calc(100vh - 80px);border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.5)}.photo-viewer button{position:absolute;top:14px;right:16px;width:38px;height:38px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:25px}
+.photo-viewer[hidden]{display:none}.photo-viewer{position:fixed;inset:0;z-index:1400;display:grid;place-items:center;padding:64px 18px 18px;background:rgba(7,18,31,.91);backdrop-filter:blur(10px)}.photo-viewer img{max-width:min(100%,1200px);max-height:calc(100vh - 88px);border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.5)}.photo-viewer button{position:absolute;top:12px;right:14px;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:25px;line-height:1}
 .dialog-field{display:grid;gap:6px;margin-top:14px;color:var(--muted);font-size:11px;font-weight:850}.dialog-field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px}.category-card{width:min(100%,460px)}.icon-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:14px}.icon-picker button{display:grid;min-height:38px;place-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:19px}.icon-picker button.active{border-color:var(--blue);background:#fff1ee;box-shadow:0 0 0 2px rgba(226,96,79,.14)}
 .import-card{width:min(100%,680px)}.import-card #importDraftWarning{margin-top:8px;color:var(--ink);font-weight:800}.import-diff{display:grid;gap:8px;max-height:52vh;margin-top:14px;overflow:auto}.diff-group{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#f8fafc}.diff-group strong{display:block;margin-bottom:5px;font-size:12px}.diff-group ul{margin:0;padding-left:18px;color:var(--muted);font-size:11px;line-height:1.55}.diff-empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}
 .export-card{width:min(100%,620px)}.export-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.export-option{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:11px;min-height:116px;padding:16px;border:1px solid #dce4ed;border-radius:14px;background:#fbfcfe;color:var(--ink);text-align:left;box-shadow:none}.export-option:hover{border-color:#aebfd1;background:#f7faff;box-shadow:0 8px 20px rgba(23,43,77,.08)}.export-option>.button-icon{width:38px;height:38px;flex-basis:38px;border-radius:11px;background:#e9f0f7;color:var(--navy)}.export-option>.button-icon svg{width:20px;height:20px}.export-option strong{display:block;color:var(--navy);font-size:13px;line-height:1.3}.export-option small{display:block;margin-top:7px;color:var(--muted);font-size:10px;font-weight:750;line-height:1.55}.artifact-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:860px;margin:12px auto 0;padding:11px 14px;border:1px solid #d7e1ec;border-radius:13px;background:#f7faff;color:#53647a;font-size:10px;font-weight:750}.artifact-banner strong{flex:none;color:var(--navy);font-size:12px}.artifact-banner.readonly{border-color:#dddfe5;background:#f8f8fa}.artifact-banner.readonly strong{color:#545b68}
-.exchange-rate{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px;padding:14px 16px;border:1px solid #dfe6ee;border-radius:14px;background:#f6f8fb}.exchange-rate small{display:block;margin-bottom:4px;color:var(--muted);font-size:10px;font-weight:800}.exchange-rate strong{color:var(--navy);font-size:13px}.exchange-rate input{width:82px;padding:6px 7px;border:1px solid #d5dfeb;border-radius:8px;background:#fff;color:var(--navy);font-weight:900;text-align:right}.viewing .exchange-rate input{pointer-events:none;border-color:transparent;background:transparent}.exchange-rate>span{color:var(--muted);font-size:9px;text-align:right}.money-totals{grid-template-columns:repeat(3,minmax(0,1fr))}.combined-total{background:linear-gradient(135deg,#614861,#885d75)}.category-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 18px 18px}.category-total{padding:12px 13px;border:1px solid #e1e7ee;border-radius:13px;background:#fbfcfe}.category-total>span{display:flex;align-items:center;gap:6px;color:#546277;font-size:11px;font-weight:850}.category-total b{display:block;margin-top:6px;color:var(--navy);font-size:14px}.category-total small{display:block;margin-top:3px;color:var(--muted);font-size:9px}.category-manager{margin:0 18px 18px;padding:14px;border:1px solid #dfe6ee;border-radius:14px;background:#f7f9fc}.category-manager-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.category-manager-head strong{font-size:12px}.category-manager-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.category-chip{display:inline-flex;align-items:center;gap:5px;padding:7px 8px;border:1px solid #dce4ed;border-radius:999px;background:#fff;color:#3d4c61;font-size:10px;font-weight:800}.category-chip button{border:0;background:transparent;color:inherit;font-size:10px}.category-chip.system{opacity:.62}.add-expense{grid-template-columns:130px 150px minmax(160px,1fr) minmax(190px,1fr) auto}.expense-category select{width:100%}.expense-category-badge{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:var(--muted);font-size:10px}.offline-mode .online-only{display:none}.offline-mode #saveBtn{display:inline-flex}.offline-mode #saveBtn:disabled{display:inline-flex}.offline-mode #status:before{content:"OFFLINE · ";font-weight:950}.offline-mode .auth-dialog{display:none}
+.exchange-rate{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px;padding:14px 16px;border:1px solid #dfe6ee;border-radius:14px;background:#f6f8fb}.exchange-rate small{display:block;margin-bottom:4px;color:var(--muted);font-size:10px;font-weight:800}.exchange-rate strong{color:var(--navy);font-size:13px}.exchange-rate input{width:82px;padding:6px 7px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--navy);font-weight:900;text-align:right;pointer-events:none}.exchange-rate>span{color:var(--muted);font-size:9px;text-align:right}.money-totals{grid-template-columns:repeat(3,minmax(0,1fr))}.combined-total{background:linear-gradient(135deg,#614861,#885d75)}.category-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 18px 18px}.category-total{padding:12px 13px;border:1px solid #e1e7ee;border-radius:13px;background:#fbfcfe}.category-total>span{display:flex;align-items:center;gap:6px;color:#546277;font-size:11px;font-weight:850}.category-total b{display:block;margin-top:6px;color:var(--navy);font-size:14px}.category-total small{display:block;margin-top:3px;color:var(--muted);font-size:9px}.category-manager{margin:0 18px 18px;padding:14px;border:1px solid #dfe6ee;border-radius:14px;background:#f7f9fc}.category-manager-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.category-manager-head strong{font-size:12px}.category-manager-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.category-chip{display:inline-flex;align-items:center;gap:5px;padding:7px 8px;border:1px solid #dce4ed;border-radius:999px;background:#fff;color:#3d4c61;font-size:10px;font-weight:800}.category-chip button{border:0;background:transparent;color:inherit;font-size:10px}.category-chip.system{opacity:.62}.add-expense{grid-template-columns:130px 150px minmax(160px,1fr) minmax(190px,1fr) auto}.expense-category select{width:100%}.expense-category-badge{display:inline-flex;align-items:center;gap:5px;margin-top:5px;color:var(--muted);font-size:10px}.offline-mode .online-only{display:none}.offline-mode #saveBtn{display:inline-flex}.offline-mode #saveBtn:disabled{display:inline-flex}.offline-mode #status:before{content:"OFFLINE · ";font-weight:950}.offline-mode .auth-dialog{display:none}
 @media(min-width:700px){.category-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.schedule-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.add-expense{grid-template-columns:1fr 1fr}.add-expense .expense-name{grid-column:1/-1}.add-expense>.btn{grid-column:1/-1}.money-totals{grid-template-columns:1fr 1fr}.combined-total{grid-column:1/-1}.icon-picker{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:520px){.trip-progress{margin-top:15px;padding:11px 12px}.trip-progress-head{align-items:flex-start;flex-direction:column;gap:3px}.trip-progress-head span{text-align:left}.timeline-row,.editing .timeline-row{grid-template-columns:55px 18px minmax(0,1fr);column-gap:6px;margin:10px 6px}.timeline-row>.time{padding-top:17px;font-size:11px}.timeline-row .dot{width:9px;height:9px;margin-top:20px}.timeline-row>.card{padding:13px 12px}.editing .timeline-row>.card{padding-right:52px}.schedule-gallery{grid-template-columns:1fr 1fr}.schedule-gallery.lodging-gallery{grid-template-columns:1fr}.schedule-map a{min-height:50px}.schedule-map .map-link-label{overflow:visible;text-overflow:clip;white-space:normal;line-height:1.3}.exchange-rate{align-items:flex-start;flex-direction:column;margin:12px}.money-totals{margin:12px}.category-summary{grid-template-columns:1fr 1fr;margin:0 12px 12px}.category-manager{margin:0 12px 12px}.add-expense{grid-template-columns:1fr}.add-expense .expense-name,.add-expense>.btn{grid-column:auto}.icon-picker{grid-template-columns:repeat(5,1fr)}.export-options{grid-template-columns:1fr}.export-option{min-height:0}.artifact-banner{align-items:flex-start;flex-direction:column;gap:3px;margin:9px 11px 0}}
@@ -678,7 +679,7 @@ header:before{content:"";position:absolute;top:-120px;right:-100px;width:360px;h
 .day.is-active{display:block}.tabs label.is-active{position:relative;background:linear-gradient(135deg,#ff806c,#e85f55);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(216,95,77,.24)}.tabs label.is-active .tab-label-icon{background:rgba(255,255,255,.19)}
 .session-only{display:none}.authenticated .session-only{display:inline-flex}
 .operation-only{display:none}.operation-busy .operation-only{display:inline-flex}.operation-busy .editor-bar button:not(.operation-only){pointer-events:none;opacity:.5}
-.row-actions{display:none;position:absolute;z-index:4;top:8px;right:8px;align-items:center;gap:4px}.editing .row-actions{display:flex}.row-action,.photo-action{display:grid;width:34px;height:34px;place-items:center;border:1px solid #d9e2eb;border-radius:9px;background:#fff;color:#526176}.row-action:disabled,.photo-action:disabled{opacity:.3}.row-action.delete,.photo-action.delete{border-color:#f0d5d1;background:#fff7f5;color:var(--red)}.row-action .button-icon,.photo-action .button-icon{width:14px;height:14px;flex-basis:14px}.row-action .button-icon svg,.photo-action .button-icon svg{width:14px;height:14px}.editing .timeline-row>.card{padding-right:132px}.version-item{grid-template-columns:minmax(0,1fr) auto auto auto}#noticeMessage{white-space:pre-line}
+.row-actions{display:none;position:absolute;z-index:4;top:8px;right:8px;align-items:center;gap:4px}.editing .row-actions{display:flex}.row-action,.photo-action{display:grid;width:34px;height:34px;place-items:center;border:1px solid #d9e2eb;border-radius:9px;background:#fff;color:#526176}.row-action:disabled,.photo-action:disabled{opacity:.3}.row-action.delete,.photo-action.delete{border-color:#f0d5d1;background:#fff7f5;color:var(--red)}.row-action .button-icon,.photo-action .button-icon{width:14px;height:14px;flex-basis:14px}.row-action .button-icon svg,.photo-action .button-icon svg{width:14px;height:14px}.editing .timeline-row>.card{padding-right:132px}.version-item{grid-template-columns:minmax(0,1fr) auto auto}#noticeMessage{white-space:pre-line}
 .photo-actions{display:none;position:absolute;z-index:3;top:6px;right:6px;left:6px;align-items:center;justify-content:flex-end;gap:4px}.editing .photo-actions{display:flex}.photo-action{width:32px;height:32px;background:rgba(255,255,255,.94)}.photo-action.delete{background:rgba(255,244,242,.96)}.schedule-photo[data-staged="true"]:after{content:"저장 대기";position:absolute;left:7px;top:7px;padding:4px 6px;border-radius:6px;background:rgba(23,43,77,.82);color:#fff;font-size:8px;font-weight:900}.editing .schedule-photo figcaption{padding-bottom:6px}
 .modal-open{overflow:hidden}.tabs [role="tab"]{display:grid;min-height:44px;align-content:center;cursor:pointer}.tabs [role="tab"]:focus-visible{outline:3px solid rgba(169,63,53,.28);outline-offset:-2px}.tabs label.is-active{background:#a93f35;color:#fff;box-shadow:0 8px 18px rgba(134,43,36,.28)}.btn,.action-primary,.auth-submit{background:#a93f35;color:#fff}.btn:hover,.action-primary:hover,.auth-submit:hover{background:#91342c}.reference-link{color:#24546f}.checklist label input{width:22px;height:22px}.notice-actions button,.version-card button,.auth-actions button{min-height:40px}.schedule-media-tools button,.schedule-map a{min-height:44px}.schedule-map-delete,.warning-delete,.check-delete{min-width:40px;min-height:40px}a:focus-visible,.schedule-photo img[role="button"]:focus-visible{outline:3px solid rgba(169,63,53,.32);outline-offset:3px}
 @media(max-width:520px){.row-action{width:44px;height:44px}.editing .timeline-row>.card{padding-right:10px;padding-top:64px}.row-actions{left:98px;right:auto}.photo-action{width:44px;height:44px}.version-item{grid-template-columns:1fr 1fr}.version-item>div{grid-column:1/-1}.editor-bar button,.notice-actions button,.version-card button,.auth-actions button{min-height:44px}.check-delete,.warning-delete,.schedule-map-delete{min-width:44px;min-height:44px}}
@@ -873,6 +874,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[c
 .editing .schedule-warning-text[contenteditable="true"]{background:transparent}
 .editing .checklist label span[data-placeholder]:empty:before{color:var(--placeholder)}
 .auth-dialog,.notice-dialog,.version-dialog{background:var(--overlay)}
+.auth-dialog{z-index:1450}
 .auth-cancel,.action-muted,.tt-detail-head button{background:var(--surface-alt);color:var(--ink)}
 .btn,.action-primary,.auth-submit{background:var(--accent);color:var(--on-accent)}
 .btn:hover,.action-primary:hover,.auth-submit:hover{background:var(--accent-hover)}
@@ -892,7 +894,7 @@ input:disabled,select:disabled{opacity:.7}
 .exchange-rate-control{background:var(--paper);color:var(--muted);border-color:var(--line)}
 .exchange-rate-control b{color:var(--muted)}
 .exchange-rate{box-shadow:inset 0 1px 0 var(--line)}
-.viewing .exchange-rate input{background:transparent;border-color:transparent}
+.exchange-rate input{background:transparent;border-color:transparent}
 .expenses-section,.expense{background:var(--paper);border-color:var(--line)}
 .expenses-head{background:var(--surface-alt);border-color:var(--line)}
 .expense-action:hover{background:var(--surface-hover);border-color:var(--line-strong)}
@@ -942,7 +944,6 @@ input:disabled,select:disabled{opacity:.7}
 }
 /* PREP: completion is independent of list editing. */
 .prepday .checklist label>input:checked+span{text-decoration:line-through;color:var(--muted)}
-.editing .prepday .check-actions,.editing .prepday .check-delete{display:none}
 .check-feedback{display:flex;align-items:center;gap:8px;margin:-4px 0 10px 30px;color:var(--muted);font-size:12px}
 .check-feedback button{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--red);font:inherit}
 .check-feedback[data-error="true"]{color:var(--red)}
@@ -1048,7 +1049,7 @@ input:disabled,select:disabled{opacity:.7}
 <button type="button" id="tab-prep" data-section="prep" data-icon="check" aria-controls="panel-prep">준비</button>
 <button type="button" id="tab-money" data-section="money" data-icon="wallet" aria-controls="panel-money">가계부</button>
 </div></nav>
-<div class="editor-bar"><button class="primary" data-icon="edit" id="editBtn">편집 시작</button><button class="mode-only edit-only" data-icon="undo" id="undoBtn" disabled>실행 취소</button><button class="mode-only edit-only" data-icon="redo" id="redoBtn" disabled>다시 실행</button><button class="mode-only edit-only" data-icon="plus" id="addTimeBtn">일정 시간 추가</button><button class="mode-only edit-only" data-icon="check" id="addCheckBtn">체크 항목 추가</button><button class="mode-only edit-only danger" data-icon="reset" id="resetBtn">초기화</button><button class="mode-only view-only" data-icon="save" id="saveBtn" disabled>변경사항 저장</button><button class="mode-only view-only online-only" data-icon="upload" id="importBtn" title="오프라인 작업본을 최신 저장본과 비교해 초안으로 불러옵니다.">편집본 불러오기</button><button class="mode-only view-only" data-icon="export" id="exportMenuBtn">내보내기</button><button class="mode-only view-only online-only" data-icon="history" id="versionsBtn">버전 관리</button><button class="session-only" data-icon="logout" id="logoutBtn" type="button">로그아웃</button><button class="operation-only danger" data-icon="reset" id="cancelOperationBtn" type="button">작업 취소</button><span id="status" class="chip" role="status" aria-live="polite">보기 모드</span><input accept="text/html,.html" id="importFileInput" type="file" hidden></div>
+<div class="editor-bar"><button class="primary" data-icon="edit" id="editBtn">편집 시작</button><button class="mode-only edit-only" data-icon="undo" id="undoBtn" disabled>실행 취소</button><button class="mode-only edit-only" data-icon="redo" id="redoBtn" disabled>다시 실행</button><button class="mode-only edit-only" data-icon="plus" id="addTimeBtn">일정 시간 추가</button><button class="mode-only edit-only danger" data-icon="reset" id="resetBtn">초기화</button><button class="mode-only view-only" data-icon="save" id="saveBtn" disabled>변경사항 저장</button><button class="mode-only view-only online-only" data-icon="upload" id="importBtn" title="오프라인 작업본을 최신 저장본과 비교해 초안으로 불러옵니다.">편집본 불러오기</button><button class="mode-only view-only" data-icon="export" id="exportMenuBtn">내보내기</button><button class="mode-only view-only online-only" data-icon="history" id="versionsBtn">버전 관리</button><button class="session-only" data-icon="logout" id="logoutBtn" type="button">로그아웃</button><button class="operation-only danger" data-icon="reset" id="cancelOperationBtn" type="button">작업 취소</button><span id="status" class="chip" role="status" aria-live="polite">보기 모드</span><input accept="text/html,.html" id="importFileInput" type="file" hidden></div>
 <div class="preview-banner" id="previewBanner"><span id="previewLabel">저장 버전 미리보기</span><button id="closePreviewBtn" type="button">미리보기 종료</button></div>
 <section class="app-loading" id="appLoading" role="status" aria-live="polite"><div class="app-loading-card"><span class="app-loading-spinner" aria-hidden="true"></span><div class="app-loading-copy"><strong>최신 여행 일정을 불러오는 중</strong></div></div></section>
 <section class="auth-dialog" id="authDialog" hidden aria-modal="true" aria-labelledby="authTitle" role="dialog"><form class="auth-card" id="authForm"><h2 id="authTitle">편집자 확인</h2><label for="editorPassword">편집 비밀번호</label><input autocomplete="current-password" id="editorPassword" required type="password"><div class="auth-actions"><button class="auth-cancel" id="authCancel" type="button">취소</button><button class="auth-submit" id="authSubmit" type="submit">확인</button></div><div aria-live="polite" class="auth-error" id="authError"></div></form></section>
@@ -1145,10 +1146,11 @@ input:disabled,select:disabled{opacity:.7}
   if(!Number.isFinite(Number(CONFIG.ledger?.defaultExchangeRate))||Number(CONFIG.ledger.defaultExchangeRate)<=0)throw new Error('가계부 defaultExchangeRate는 0보다 큰 숫자여야 합니다.');
   if(!Number.isFinite(Number(CONFIG.ledger?.defaultBudgetKrw??0))||Number(CONFIG.ledger.defaultBudgetKrw??0)<0)throw new Error('가계부 defaultBudgetKrw는 0 이상의 숫자여야 합니다.');
   if(new Set(CONFIG.ledger.categories.map(item=>item.id)).size!==CONFIG.ledger.categories.length||CONFIG.ledger.categories.some(item=>!item.id))throw new Error('가계부 카테고리 id는 비어 있지 않고 서로 달라야 합니다.');
+  function isValidHttpsUrl(value){const text=String(value??'');try{const url=new URL(text);return /^https:\/\//i.test(text)&&!/\s/.test(text)&&url.protocol==='https:'&&Boolean(url.hostname);}catch(_){return false;}}
   const CONFIG_EVENTS=CONFIG.days.flatMap(day=>day.events||[]);
   if(CONFIG_EVENTS.some(event=>Object.hasOwn(event,'extraHtml')))throw new Error('일정에는 extraHtml 대신 reference 또는 tourCosts를 사용해야 합니다.');
-  if(CONFIG_EVENTS.some(event=>event.map&&!/^https:\/\//i.test(event.map.url||'')))throw new Error('일정 지도 링크는 HTTPS 주소여야 합니다.');
-  if(CONFIG_EVENTS.some(event=>event.reference&&!/^https:\/\//i.test(event.reference.url||'')))throw new Error('일정 참고 링크는 HTTPS 주소여야 합니다.');
+  if(CONFIG_EVENTS.some(event=>event.map&&!isValidHttpsUrl(event.map.url||'')))throw new Error('일정 지도 링크는 HTTPS 주소여야 합니다.');
+  if(CONFIG_EVENTS.some(event=>event.reference&&!isValidHttpsUrl(event.reference.url||'')))throw new Error('일정 참고 링크는 HTTPS 주소여야 합니다.');
   if(CONFIG_EVENTS.some(event=>event.tourCosts&&(!Array.isArray(event.tourCosts.items)||event.tourCosts.items.some(item=>!String(item?.label||'').trim()||!String(item?.amount||'').trim()))))throw new Error('tourCosts에는 label과 amount가 있는 items 배열이 필요합니다.');
   const configuredTimeZones=[CONFIG.clocks?.home?.timeZone,CONFIG.clocks?.destination?.timeZone];
   if(configuredTimeZones.some(zone=>{if(typeof zone!=='string'||!zone.trim())return true;try{new Intl.DateTimeFormat('en-US',{timeZone:zone}).format();return false;}catch(_){return true;}}))throw new Error('clocks의 timeZone은 올바른 IANA 시간대여야 합니다.');
@@ -1200,7 +1202,7 @@ const {createLedgerCurrencies,currencyMetadata,assertCurrencyPair,currencyLabel,
   if(!MONEY_PANEL_HTML)throw new Error('가계부 화면 템플릿을 찾을 수 없습니다.');
   function configDateParts(date){const parsed=new Date(date+'T12:00:00Z'),parts=new Intl.DateTimeFormat(CONFIG.locale||'ko-KR',{timeZone:'UTC',month:'numeric',day:'numeric',weekday:'long'}).formatToParts(parsed);return Object.fromEntries(parts.filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));}
   function renderConfigPhoto(photo){const className=['schedule-photo',photo.className||''].filter(Boolean).join(' '),full=photo.fullUrl||photo.src;return '<figure class="'+configEscape(className)+'" data-photo-id="'+configEscape(photo.id||'photo')+'"><img src="'+configEscape(photo.src||'')+'" data-full-url="'+configEscape(full||'')+'" alt="'+configEscape(photo.alt||photo.caption||'일정 사진')+'" loading="lazy" decoding="async"><figcaption>'+configEscape(photo.caption||'일정 사진')+'</figcaption></figure>';}
-  function renderConfigReference(reference){return reference&&/^https:\/\//i.test(reference.url||'')?'<a class="reference-link" href="'+configEscape(reference.url)+'" target="_blank" rel="noopener noreferrer">'+configEscape(reference.label||'상세 정보 보기')+'</a>':'';}
+  function renderConfigReference(reference){return reference&&isValidHttpsUrl(reference.url||'')?'<a class="reference-link" href="'+configEscape(reference.url)+'" target="_blank" rel="noopener noreferrer">'+configEscape(reference.label||'상세 정보 보기')+'</a>':'';}
   function renderConfigTourCosts(costs){if(!costs||!Array.isArray(costs.items)||!costs.items.length)return'';const items=costs.items.map(item=>'<li><span>'+configEscape(item.label||'비용')+'</span><b>'+configEscape(item.amount||'')+'</b></li>').join('');return '<div class="tour-costs"><strong>'+configEscape(costs.title||'현장 비용')+'</strong><ul>'+items+'</ul>'+(costs.total?'<div class="tour-total">'+configEscape(costs.total)+'</div>':'')+(costs.note?'<small>'+configEscape(costs.note)+'</small>':'')+'</div>';}
   function renderConfigEvent(event,dayIndex,eventIndex){const warnings=(event.warnings||[]).map(text=>'<div class="schedule-warning">'+configEscape(text)+'</div>').join(''),reference=renderConfigReference(event.reference),costs=renderConfigTourCosts(event.tourCosts),map=event.map?'<div class="schedule-map"><a href="'+configEscape(event.map.url)+'" target="_blank" rel="noopener noreferrer" data-place-name="'+configEscape(event.map.name)+'"><span>Google Maps · '+configEscape(event.map.name)+'</span></a></div>':'',photos=(event.photos||[]).length?'<div class="schedule-gallery '+configEscape(event.galleryClass||'')+'">'+event.photos.map(renderConfigPhoto).join('')+'</div>':'',chip=event.chip?'<span class="chip">'+configEscape(event.chip)+'</span>':'';return '<div class="timeline-row" data-row-id="default-'+(dayIndex+1)+'-'+(eventIndex+1)+'"><div class="time">'+configEscape(event.time||'미정')+(event.zone?'<small>'+configEscape(event.zone)+'</small>':'')+'</div><div class="rail"><i class="dot"></i></div><article class="card"><h3 contenteditable="true">'+configEscape(event.title||'새 일정')+'</h3><div class="remark" contenteditable="true">'+configEscape(event.detail||'')+'</div>'+warnings+reference+costs+map+photos+chip+'</article></div>';}
   function renderTripScaffold(){
@@ -1255,6 +1257,7 @@ const {createLedgerCurrencies,currencyMetadata,assertCurrencyPair,currencyLabel,
   const DELETED_CATEGORY_ID = 'deleted';
   const REQUIRED_CATEGORY_IDS = new Set(['misc',DELETED_CATEGORY_ID]);
   const IMPORT_ALLOWED_MONEY_IDS = new Set(['expenseDate','expenseCategory','expenseName','expenseKrw','expenseUsd','expenseKrwHint','expenseUsdHint','addExpense','exchangeRate','exchangeRateUpdated','totalKrw','totalUsd','categorySummary','addCategoryBtn','categoryManagerList','expenseCsvExport','expenses']);
+  const TRANSIENT_MARKUP_SELECTOR = '.schedule-media-tools,.photo-actions,.row-actions,.photo-delete,.schedule-map-delete,.row-delete,.check-delete,.check-actions,.check-feedback,.warning-delete';
   const ICON_CANDIDATES = ['✈️','🏨','🍽️','☕','🚗','🚕','⛽','🅿️','🎟️','🎭','🏞️','🛍️','💆','🍸','🎁','💊','📱','💵','📦','🗑️'];
   const DEFAULT_CATEGORIES = (CONFIG.ledger?.categories||[]).map(item=>({...item}));
   const ICONS = {
@@ -1282,8 +1285,6 @@ const {createLedgerCurrencies,currencyMetadata,assertCurrencyPair,currencyLabel,
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
   const body = document.body;
-  const BASELINE_MAIN_HTML = $('main').innerHTML;
-  const PUBLISHED_MIGRATION_SELECTORS = ['.prepday',...TRIP_DAYS.map((_,index)=>'.day'+(index+1))];
 
   const runtimeOptions = {saveMs:12000, publishedReadMs:8000, versionReadMs:8000, photoTimeout:value=>value, historyDelay:()=>400};
 
@@ -1293,7 +1294,6 @@ const TIMETABLE_KINDS={activity:'관광',food:'식사',transit:'이동',stay:'�
     return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,9);
   }
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
-  function isValidHttpsUrl(value){try{const url=new URL(value);return /^https:\/\//i.test(value)&&url.protocol==='https:'&&Boolean(url.hostname);}catch(_){return false;}}
   function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function hashText(value) { let hash=2166136261; for (const c of String(value)) { hash^=c.charCodeAt(0); hash=Math.imul(hash,16777619); } return (hash>>>0).toString(36); }
   function assertSupportedSchema(raw){
@@ -1554,12 +1554,8 @@ let timetableDayScrollTop = 0;
 
 function isTimetableActive(){return timetableActive;}
 
-function bindTimetableControls(){
-
-}
-
 function disposeTimetable(){listenerController?.abort();cancelAnimationFrame(timetableOverviewResizeFrame);}
-return Object.freeze({disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive,bindTimetableControls});
+return Object.freeze({disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive});
 }
   function todayLocal() { const now=new Date(); return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10); }
   function formatKrw(value) { return formatCurrencyAmount(value,'krw'); }
@@ -1919,8 +1915,8 @@ function cancelPendingWrites(){clearTimeout(draftWriteTimer);draftWriteTimer=nul
 
 return Object.freeze({writeDraftRecord,clearDraftRecord,currentDraftRecord,flushDraftPersistence,queueDraftPersistence,clearCleanDraft,recoverOnlineDraft,deferRecovery,isRecoveryDeferred,cancelPendingWrites});
 }
-function createDocumentController({$,OFFLINE_MODE,applyState,applyStatePreservingInputs,blockUnsupportedDocument,body,cancelTabScrollRelease,captureState,disposeTimetable,disposeTripClocks,checklistEditorDirty,client,clone,dialogs,documentSession,draftStorage,fetchPublishedState,fingerprint,finishHydration,flushDraftPersistence,getEditorSession,initializeHistory,isChecklistEditorSaving,isChecklistSaving,isDirty,isSaveInFlight,migratePublishedState,normalizeState,pendingCheckCount,readDraftRecord,readPublicCache,recoverOnlineDraft,sessionService,setStatus,resetInactivityTimer,setEditingUI,tripRepository,updateDirtyState}) {
-let refreshGeneration=0;
+function createDocumentController({$,OFFLINE_MODE,applyState,applyStatePreservingInputs,blockUnsupportedDocument,body,cancelTabScrollRelease,capturePendingEntry=()=>null,captureState,disposeTimetable,disposeTripClocks,checklistEditorDirty,client,clone,dialogs,documentSession,draftStorage,fetchPublishedState,fingerprint,finishHydration,flushDraftPersistence,getEditorSession,initializeHistory,isChecklistEditorSaving,isChecklistSaving,isDirty,isSaveInFlight,migratePublishedState,normalizeState,pendingCheckCount,readDraftRecord,readPublicCache,recoverOnlineDraft,restorePendingEntry=()=>{},sessionService,setStatus,resetInactivityTimer,setEditingUI,tripRepository,updateDirtyState}) {
+let refreshGeneration=0,previewExpenseEntry=null;
 
 function writePublicCache(state,metadata={}){
   const baseline=documentSession.snapshot();
@@ -1998,8 +1994,8 @@ window.addEventListener('pagehide',event=>{void flushDraftPersistence();if(!even
 window.addEventListener('beforeunload',event=>{if(!isDirty()&&!isSaveInFlight()&&!pendingCheckCount()&&!isChecklistEditorSaving()&&!checklistEditorDirty())return;void flushDraftPersistence();event.preventDefault();event.returnValue='';});
 }
 
-function closePreview(){const previous=documentSession.snapshot().previewReturnState;if(previous)applyState(previous);documentSession.leavePreview();body.classList.remove('previewing');updateDirtyState();setStatus(documentSession.snapshot().pendingDraft?'저장 대기 중':'보기 모드');resetInactivityTimer();}
-function enterHistoricalPreview(state){documentSession.enterPreview(captureState());body.classList.add('previewing');setEditingUI(false);applyState(state);}
+function closePreview(){const previous=documentSession.snapshot().previewReturnState,savedEntry=previewExpenseEntry;if(previous)applyState(previous);previewExpenseEntry=null;if(savedEntry)restorePendingEntry(savedEntry);documentSession.leavePreview();body.classList.remove('previewing');updateDirtyState();setStatus(documentSession.snapshot().pendingDraft?'저장 대기 중':'보기 모드');resetInactivityTimer();}
+function enterHistoricalPreview(state){if(!documentSession.snapshot().previewReturnState)previewExpenseEntry=capturePendingEntry();documentSession.enterPreview(captureState());body.classList.add('previewing');setEditingUI(false);applyState(state);}
 function applyImportSnapshot(incoming,baseline,revision,updatedAt){applyState(incoming);documentSession.adoptImportBaseline(baseline,revision,updatedAt);initializeHistory();updateDirtyState();}
 return Object.freeze({closePreview,enterHistoricalPreview,applyImportSnapshot,writePublicCache,setPublishedBaseline,receivePublishedState,refreshPublishedState,hydrate,bindDocumentControls});
 }
@@ -2066,11 +2062,7 @@ let progressTimer=null,worldTimer=null;
 function startTripClocks(){progressTimer=setInterval(updateTripProgress,60*60*1000);worldTimer=setInterval(updateWorldClocks,60*1000);}
 function disposeTripClocks(){clearInterval(progressTimer);clearInterval(worldTimer);}
 
-function bindClocksControls(){
-
-}
-
-return Object.freeze({dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks,bindClocksControls});
+return Object.freeze({dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks});
 }
 
   function safeDataId(value,fallback){const cleaned=String(value||'').trim().slice(0,96).replace(/[^a-zA-Z0-9_-]/g,'-').replace(/^-+|-+$/g,'');return cleaned||fallback;}
@@ -2295,7 +2287,7 @@ function configureCurrencyLabels(){
     $('#exchangeRate').value=String(exchangeRate);$('#exchangeRateUpdated').textContent=exchangeRateUpdated?'수정 '+new Date(exchangeRateUpdated).toLocaleDateString('ko-KR'):'수동 환율';
     const select=$('#expenseCategory'),previous=select.value;setExpenseCategoryOptions(select,previous);
     $('#categorySummary').innerHTML=categories.map(category=>{const items=expenses.filter(item=>item.categoryId===category.id);if(!items.length)return '';return '<div class="category-total"><span>'+escapeHtml(category.icon+' '+category.name)+'</span><b class="ledger-amount">'+renderLedgerAmounts(formatLedgerSum(items,'krw'),formatLedgerSum(items,'usd'))+'</b></div>';}).join('')||'<div class="diff-empty">아직 카테고리별 내역이 없습니다.</div>';
-    const categoryChips=categories.map(category=>'<span class="category-chip'+(category.system?' system':'')+'"><b>'+escapeHtml(category.icon)+'</b>'+escapeHtml(category.name)+(category.system?'':'<button data-category-edit="'+escapeHtml(category.id)+'" type="button">수정</button><button data-category-delete="'+escapeHtml(category.id)+'" type="button">삭제</button>')+'</span>').join('');$('#categoryManagerList').innerHTML=categoryChips;if($('#settingsCategoryList'))$('#settingsCategoryList').innerHTML=categoryChips;
+    if($('#settingsCategoryList'))$('#settingsCategoryList').innerHTML=categories.map(category=>'<span class="category-chip'+(category.system?' system':'')+'"><b>'+escapeHtml(category.icon)+'</b>'+escapeHtml(category.name)+(category.system?'':'<button data-category-edit="'+escapeHtml(category.id)+'" type="button">수정</button><button data-category-delete="'+escapeHtml(category.id)+'" type="button">삭제</button>')+'</span>').join('');
     if($('#ledgerSettingsDialog')&&!$('#ledgerSettingsDialog').hidden&&!settingsRateTouched){$('#settingsExchangeRate').value=String(exchangeRate);}
     $('#expenses').innerHTML=expenses.length?expenses.map(item=>{const category=getCategory(item.categoryId),id=escapeHtml(item.id),name=escapeHtml(item.name),index=expenses.findIndex(entry=>entry.id===item.id);return '<div class="expense" data-expense-id="'+id+'"><div class="expense-copy"><div class="expense-primary"><time class="expense-date" datetime="'+escapeHtml(item.date||'')+'">'+escapeHtml(formatExpenseDate(item.date))+'</time><b>'+name+'</b></div><span class="expense-category-badge">'+escapeHtml(category.icon+' '+category.name)+'</span></div><div class="expense-side"><strong class="expense-amount ledger-amount">'+renderLedgerAmounts(formatKrw(item.amountKrw),formatUsd(item.amountUsd),item.amountSource)+'</strong><div class="expense-actions"><button class="expense-action" data-icon="up" data-move-expense="'+id+'" data-move-direction="-1" type="button" aria-label="'+name+' 위로 이동" title="위로 이동"'+(index===0?' disabled':'')+'></button><button class="expense-action" data-icon="down" data-move-expense="'+id+'" data-move-direction="1" type="button" aria-label="'+name+' 아래로 이동" title="아래로 이동"'+(index===expenses.length-1?' disabled':'')+'></button><button class="expense-action" data-edit-expense="'+id+'" data-icon="edit" type="button">수정</button><button class="expense-action delete" data-remove-expense="'+id+'" type="button">삭제</button></div></div></div>';}).join(''):'<div class="remark">'+'아직 기록된 경비가 없습니다.'+'</div>';
     if(documentAdapter.migrationNotice()){let notice=$('#ledgerMigrationNotice');if(!notice){notice=document.createElement('p');notice.id='ledgerMigrationNotice';notice.className='remark';$('.expense-entry').before(notice);}notice.textContent=documentAdapter.migrationNotice();}
@@ -2391,6 +2383,7 @@ function resetLedgerSelection(){editingCategoryId=null;editingExpenseId=null;}
 function bindLedgerControls(){
 $('#categoryCancel').onclick=()=>$('#categoryDialog').hidden=true;
 $('#categorySave').onclick=saveCategory;
+$('#categoryDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();saveCategory();}});
 ['categoryName','expenseEditName'].forEach(id=>$('#'+id).addEventListener('input',()=>setFieldError(id)));
 $('#settingsExchangeRate').addEventListener('input',()=>{settingsRateTouched=true;setFieldError('settingsExchangeRate');});
 $('#settingsExchangeRate').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();$('#ledgerSettingsClose').click();}});
@@ -2398,10 +2391,12 @@ $('#ledgerSettingsRateRevert').onclick=()=>{revertSettingsRate();$('#settingsExc
 $('#ledgerSettingsClose').onclick=()=>{if(isOperationBusy())return;requireEditor('ledger',()=>{const before=exchangeRate;if(!updateExchangeRate())return;$('#ledgerSettingsDialog').hidden=true;if(before===exchangeRate)updateDirtyState();resetInactivityTimer();});};
 $('#expenseEditCancel').onclick=()=>{$('#expenseDialog').hidden=true;editingExpenseId=null;expenseEditInput=emptyExpenseInput();};
 $('#expenseEditSave').onclick=saveExpenseChanges;
+$('#expenseDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();saveExpenseChanges();}});
+document.addEventListener('keydown',event=>{if(isOperationBusy()||event.key!=='Enter'||event.isComposing)return;if(event.target.closest?.('.add-expense')&&event.target.matches('input')){event.preventDefault();addExpense();}});
 document.addEventListener('click',event=>{if(isOperationBusy())return;
 if(event.target.closest('#addExpense')){addExpense();return;}
 if(event.target.closest('#expenseCsvExport')){exportExpensesCsv();return;}
-if(event.target.closest('#addCategoryBtn,#settingsAddCategory')){requireEditor('ledger',()=>openCategoryDialog());return;}
+if(event.target.closest('#settingsAddCategory')){requireEditor('ledger',()=>openCategoryDialog());return;}
 const expenseId=event.target.dataset.removeExpense;if(expenseId){deleteExpense(expenseId);return;}
 const editExpenseId=event.target.closest('[data-edit-expense]')?.dataset.editExpense;if(editExpenseId){requestExpenseEdit(editExpenseId);return;}
 const moveButton=event.target.closest('[data-move-expense]');if(moveButton&&!moveButton.disabled){moveExpense(moveButton.dataset.moveExpense,Number(moveButton.dataset.moveDirection));return;}
@@ -2411,7 +2406,7 @@ const icon=event.target.dataset.categoryIcon;if(icon){selectedCategoryIcon=icon;
 });
 document.addEventListener('input',handleExpenseInput);
 document.addEventListener('compositionend',handleExpenseInput);
-document.addEventListener('change',async event=>{if(event.target.id==='settingsExchangeRate'){validateExchangeRate(event.target);return;}if(event.target.id==='exchangeRate'){const input=event.target,before=String(exchangeRate);await requireEditor('ledger',()=>updateExchangeRate(input),()=>{input.value=before;});return;}});
+document.addEventListener('change',event=>{if(event.target.id==='settingsExchangeRate')validateExchangeRate(event.target);});
 }
 
 return Object.freeze({drawExpenseInput,handleExpenseInput,configureCurrencyLabels,getCategory,setExpenseCategoryOptions,formatExpenseDate,renderLedgerAmounts,renderLedger,addExpense,requestExpenseEdit,openExpenseDialog,saveExpenseChanges,moveExpense,deleteExpense,renderIconPicker,openLedgerSettings,openCategoryDialog,saveCategory,deleteCategory,updateExchangeRate,csvCell,exportExpensesCsv,readLedgerState,restoreLedgerState,captureExpenseBuffer,restoreExpenseBuffer,expenseEntryPending,resetLedgerSelection,bindLedgerControls});
@@ -2561,7 +2556,7 @@ function createPhotoResources({SUPABASE_URL,MEDIA_BUCKET,baseUrl}){
 }
 
 /** DOM serialization/repair boundary. Normalization needs an explicit fallback. */
-function createDocumentAdapter({isValidHttpsUrl,$,$$,DEFAULT_BUDGET_KRW,DEFAULT_EXCHANGE_RATE,IMPORT_ALLOWED_MONEY_IDS,MEDIA_PATH_PATTERN,SCHEMA_VERSION,TIMETABLE_KINDS,SUPABASE_URL,TRIP_ID,TRIP_DAYS,afterApply,assertCurrencyPair,assertSupportedSchema,beforeApply,clone,currencyMetadata,drawExpenseInput,entryPending,hashText,normalizeCategories,normalizeExpenses,pendingCheckBefore,photoResources,readEntryBuffer,readLedger,renderCheckFeedback,renderDocument,replaceLedger,restoreEntryBuffer,scheduleKindMode,sumLedgerAmounts}) {
+function createDocumentAdapter({isValidHttpsUrl,$,$$,DEFAULT_BUDGET_KRW,DEFAULT_EXCHANGE_RATE,IMPORT_ALLOWED_MONEY_IDS,MEDIA_PATH_PATTERN,SCHEMA_VERSION,TIMETABLE_KINDS,TRANSIENT_MARKUP_SELECTOR,SUPABASE_URL,TRIP_ID,TRIP_DAYS,afterApply,assertCurrencyPair,assertSupportedSchema,beforeApply,clearEntryBuffer,clone,currencyMetadata,drawExpenseInput,entryPending,hashText,normalizeCategories,normalizeExpenses,pendingCheckBefore,photoResources,readEntryBuffer,readLedger,renderCheckFeedback,renderDocument,replaceLedger,restoreEntryBuffer,scheduleKindMode,sumLedgerAmounts}) {
 let applyingHistory=false,moneyTemplateHtml="";
   function validateDocumentMarkup(markup,{legacy=false,ledger=false}={}) {
     const template=document.createElement('template');template.innerHTML=markup;
@@ -2599,7 +2594,7 @@ let applyingHistory=false,moneyTemplateHtml="";
   }
   function sanitizeMarkup(markup, imported=false) {
     const template=document.createElement('template'); template.innerHTML=markup||'';
-    template.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form,.memo,.map,.schedule-media-tools,.photo-actions,.row-actions,.photo-delete,.row-delete,.check-delete,.check-actions,.check-feedback,.warning-delete').forEach(el=>el.remove());
+    template.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form,.memo,.map,'+TRANSIENT_MARKUP_SELECTOR).forEach(el=>el.remove());
     template.content.querySelectorAll('.is-active').forEach(el=>el.classList.remove('is-active'));
     template.content.querySelectorAll('.panel.day').forEach(el=>el.removeAttribute('aria-hidden'));
     stripScheduleFieldEditing(template.content);
@@ -2719,7 +2714,7 @@ function captureState() {
     const main=$('main').cloneNode(true);
     stripScheduleFieldEditing(main);
     main.querySelectorAll('[contenteditable]').forEach(el=>el.setAttribute('contenteditable','false'));
-    main.querySelectorAll('.schedule-media-tools,.photo-actions,.row-actions,.photo-delete,.schedule-map-delete,.row-delete,.check-delete,.check-actions,.check-feedback,.warning-delete').forEach(el=>el.remove());
+    main.querySelectorAll(TRANSIENT_MARKUP_SELECTOR).forEach(el=>el.remove());
     main.querySelector('#ledgerMigrationNotice')?.remove();
     main.querySelectorAll('.add-expense .amount-hint').forEach(el=>{el.textContent='';el.classList.remove('amount-error');});
     main.querySelectorAll('.add-expense input').forEach(el=>{el.removeAttribute('value');el.removeAttribute('aria-invalid');});
@@ -2730,17 +2725,34 @@ function captureState() {
     return {schemaVersion:SCHEMA_VERSION,...currencyMetadata(),html:main.innerHTML,expenses:clone(expenses),categories:clone(categories),exchangeRate,exchangeRateUpdated,budgetKrw,checks:$$('main input[type="checkbox"]').map(input=>pendingCheckBefore(input.closest('[data-check-id]')?.dataset.checkId)??input.checked)};
   }
 
+function captureEntryFields(){
+    return $$('.add-expense input,.add-expense select').map(input=>({id:input.id,value:input.value}));
+  }
+function restoreEntryFields(fields){
+    fields.forEach(({id,value})=>{const input=document.getElementById(id);if(input&&(input.tagName!=='SELECT'||Array.from(input.options).some(option=>option.value===value)))input.value=value;});
+  }
+function capturePendingEntry(){
+    return {buffer:readEntryBuffer(),fields:captureEntryFields()};
+  }
+function restorePendingEntry(entry){
+    if(!entry)return;
+    restoreEntryFields(entry.fields||[]);
+    restoreEntryBuffer(entry.buffer);
+    drawExpenseInput();
+  }
 function applyState(raw) {
     if(!raw?.html)return; const state=normalizeState(raw);state.html=validateDocumentMarkup(state.html,{ledger:true});
     const main=$('main'),previousNodes=Array.from(main.childNodes),previousLedger=clone(readLedger()),previousBuffer=readEntryBuffer();
     const active=document.activeElement,selection=active instanceof HTMLInputElement?[active.selectionStart,active.selectionEnd]:null;
-    const pendingEntry=entryPending()?$$('.add-expense input,.add-expense select').map(input=>({id:input.id,value:input.value})):[];
+    const keepEntry=entryPending(),pendingEntry=keepEntry?captureEntryFields():[];
     applyingHistory=true;
     try{
       beforeApply();
+      if(!keepEntry)clearEntryBuffer();
       main.innerHTML=state.html;replaceLedger(state);
       renderDocument();
-      pendingEntry.forEach(({id,value})=>{const input=$('#'+id);if(input&&(input.tagName!=='SELECT'||Array.from(input.options).some(option=>option.value===value)))input.value=value;});drawExpenseInput();
+      if(keepEntry)restoreEntryFields(pendingEntry);
+      drawExpenseInput();
       if(Array.isArray(state.checks))$$('main input[type="checkbox"]').forEach((input,index)=>input.checked=Boolean(state.checks[index]));
       afterApply();renderCheckFeedback();
     }catch(error){
@@ -2752,13 +2764,11 @@ function applyState(raw) {
   }
 function applyStatePreservingInputs(state) {
     // Preserve unsubmitted expense entry and keyboard focus across rendering.
-    const preservedExpenseInput=readEntryBuffer();
-    const fields=$$('.add-expense input,.add-expense select').map(input=>({id:input.id,value:input.value}));
+    const preservedEntry=capturePendingEntry();
     const active=document.activeElement,wasInMain=Boolean(active?.closest('main')),focusId=active?.id,checkId=active?.closest('.prepday [data-check-id]')?.dataset.checkId;
     const selection=active instanceof HTMLInputElement?[active.selectionStart,active.selectionEnd]:null;
     applyState(state);
-    fields.forEach(({id,value})=>{const input=document.getElementById(id);if(input&&(input.tagName!=='SELECT'||Array.from(input.options).some(option=>option.value===value)))input.value=value;});
-    restoreEntryBuffer(preservedExpenseInput);drawExpenseInput();
+    restorePendingEntry(preservedEntry);
     const focus=checkId?$$('.prepday [data-check-id]').find(label=>label.dataset.checkId===checkId)?.querySelector('input'):focusId?document.getElementById(focusId):null;
     if(focus&&wasInMain&&!focus.disabled){focus.focus({preventScroll:true});if(selection&&selection[0]!==null)focus.setSelectionRange(...selection);}
   }
@@ -2774,7 +2784,7 @@ function mapPlaceName(anchor) {
     const raw=(anchor?.querySelector('.map-link-label')?.textContent||anchor?.textContent||'').replace(/↗/g,'').trim();
     return raw.replace(/^Google Maps\s*[·-]\s*/i,'').replace(/\s*[·-]\s*Google Maps$/i,'').trim()||'위치';
   }
-return Object.freeze({stateSummary,mapPlaceName,sanitizeMarkup,normalizeState,checkLabelText,preserveLegacyLedger,migratePublishedState,captureState,applyState,applyStatePreservingInputs,setMoneyTemplate,isApplying,migrationNotice});
+return Object.freeze({stateSummary,mapPlaceName,sanitizeMarkup,normalizeState,checkLabelText,preserveLegacyLedger,migratePublishedState,captureState,capturePendingEntry,restorePendingEntry,applyState,applyStatePreservingInputs,setMoneyTemplate,isApplying,migrationNotice});
 }
 
 /** Raw SDK results and errors; callers own normalization and conflict policy. */
@@ -2803,7 +2813,8 @@ function createTripRepository({client, tripId, offline, publishedReadMs = () => 
 
   function readVersionMetadata(signal) {
     return client.from('trip_document_versions').select('id,note,content_size,created_at')
-      .eq('trip_id', tripId).abortSignal(signal).order('created_at', {ascending:false}).limit(50);
+      .eq('trip_id', tripId).abortSignal(signal)
+      .order('created_at', {ascending:false}).order('id', {ascending:false}).limit(50);
   }
 
   function readVersionContent(id, signal) {
@@ -2935,6 +2946,9 @@ function guardDialogFocus(event){
 function handleDialogKey(event){
     const dialog=activeDialog();if(!dialog)return;
     if(event.key==='Escape'){event.preventDefault();closeTopDialog(dialog);return;}
+    if(dialog.id==='noticeDialog'&&event.key==='Enter'&&!event.isComposing&&event.target?.id==='noticeInput'&&!$('#noticeField').hidden){
+      event.preventDefault();$('#noticeActions .action-primary')?.click();return;
+    }
     if(event.key!=='Tab')return;
     const focusable=focusableIn(dialog),first=focusable[0],last=focusable.at(-1),active=document.activeElement;
     if(!focusable.includes(active)||(event.shiftKey?active===first:active===last)){
@@ -3118,6 +3132,9 @@ function bindAuthentication(){
     const choice=await showChoice({title:'다른 저장본이 먼저 반영되었습니다.',message:'자동 저장을 중단했습니다.\n\n'+compactDiffMessage(groups),choices:[{label:'계속 편집',value:'continue'},{label:'최신본으로 전환',value:'remote',className:'action-danger'},{label:'내 초안으로 덮어쓰기',value:'overwrite',className:'action-primary'}]});
     if(choice==='remote'){
       if(!await clearDraftRecord())return false;
+      invalidateVersionRequest();
+      ['versionCompareDialog','versionDialog'].forEach(id=>{const dialog=$('#'+id);if(dialog)dialog.hidden=true;});
+      resetVersionSelection();
       applyState(remoteState);setPublishedBaseline(remoteRow,remoteState);initializeHistory();updateDirtyState();setStatus('최신 저장본으로 전환했습니다.');return false;
     }
     if(choice==='overwrite'){
@@ -3226,7 +3243,7 @@ function bindAuthentication(){
   function checkpointPendingHistory(){if(documentSession.cancelHistory())recordHistory();}
   function initializeHistory(){documentSession.initializeHistory(captureState());updateHistoryControls();}
   function updateHistoryControls(){const {historyIndex,historyLength}=documentSession.flags();$('#undoBtn').disabled=historyIndex<=0;$('#redoBtn').disabled=historyIndex<0||historyIndex>=historyLength-1;}
-  function moveHistory(offset){documentSession.cancelHistory();recordHistory();const next=documentSession.moveHistory(offset);if(!next)return;applyState(next);updateHistoryControls();updateDirtyState();resetInactivityTimer();}
+  function moveHistory(offset){documentSession.cancelHistory();recordHistory();const next=documentSession.moveHistory(offset);if(!next)return;applyStatePreservingInputs(next);updateHistoryControls();updateDirtyState();resetInactivityTimer();}
 
 
 
@@ -3650,7 +3667,7 @@ let activePhotoFigure = null;
         }
       }
       updatePhotoMoveButtons(gallery);if(attached)finishMutation();
-    }finally{const cancelled=isOperationCancelled();setOperationBusy(false);setStatus(cancelled?'사진 작업 취소 · '+attached+'개 초안 유지':'사진 '+attached+'개 저장 대기');}
+    }finally{const cancelled=isOperationCancelled();setOperationBusy(false);if(cancelled)setStatus('사진 작업 취소 · '+attached+'개 초안 유지');else if(attached)setStatus('사진 '+attached+'개 저장 대기');}
     if(failures.length)await showChoice({title:'일부 사진을 준비하지 못했습니다.',message:failures.slice(0,5).join('\n')+(failures.length>5?'\n외 '+(failures.length-5)+'개':''),choices:[{label:'확인',value:'ok',className:'action-primary'}]});
   }
   function movePhoto(figure,direction){if(!body.classList.contains('editing')||!figure)return;const gallery=figure.parentElement,figures=Array.from(gallery.querySelectorAll(':scope > .schedule-photo')),index=figures.indexOf(figure),next=index+direction;if(index<0||next<0||next>=figures.length)return;checkpointPendingHistory();if(direction<0)figures[next].before(figure);else figures[next].after(figure);updatePhotoMoveButtons(gallery);recordHistory();}
@@ -3666,9 +3683,12 @@ function bindPhotosControls(){
 ['mapName','mapUrl','photoCaption','photoAlt'].forEach(id=>$('#'+id).addEventListener('input',()=>setFieldError(id)));
 $('#mapCancel').onclick=()=>$('#mapDialog').hidden=true;
 $('#mapSave').onclick=saveMap;
+$('#mapDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();saveMap();}});
 $('#photoEditCancel').onclick=()=>{$('#photoEditDialog').hidden=true;activePhotoFigure=null;};
 $('#photoEditSave').onclick=savePhotoMetadata;
+$('#photoEditDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();savePhotoMetadata();}});
 $('#photoViewerClose').onclick=()=>$('#photoViewer').hidden=true;
+$('#photoViewer').addEventListener('click',event=>{if(event.target===event.currentTarget)$('#photoViewer').hidden=true;});
 $('#photoInput').onchange=e=>{void attachPhotos(Array.from(e.target.files||[]));e.target.value='';};
 document.addEventListener('click',event=>{if(isOperationBusy())return;
 const photoMove=event.target.closest('[data-move-photo]');if(photoMove&&!photoMove.disabled){movePhoto(photoMove.closest('.schedule-photo'),Number(photoMove.dataset.movePhoto));return;}
@@ -3683,8 +3703,8 @@ document.addEventListener('keydown',event=>{const photo=event.target.closest?.('
 return Object.freeze({materializeStagedPhotos,photoLabelFromName,createPhotoFigure,attachPhotos,movePhoto,openPhotoEditDialog,savePhotoMetadata,openMapDialog,saveMap,selectActiveScheduleRow,resetPhotoSelection,bindPhotosControls});
 }
 
-function createExportsController({$,$$,CONFIG,EXPORT_BASE_NAME,blobToDataUrl,captureState,clonePageForExport,currentOperationSignal,fetchAsDataUrl,isOperationBusy,isOperationCancelled,normalizeState,photoResources,setOperationBusy,setStatus,showChoice,showDialog,todayLocal}) {
-  function stripTransient(root){stripScheduleFieldEditing(root);root.querySelectorAll('#draftStorageWarning,.schedule-media-tools,.photo-actions,.row-actions,.photo-delete,.schedule-map-delete,.row-delete,.check-delete,.check-actions,.check-feedback,.warning-delete').forEach(el=>el.remove());root.querySelectorAll('[contenteditable]').forEach(el=>el.setAttribute('contenteditable','false'));}
+function createExportsController({$,$$,CONFIG,EXPORT_BASE_NAME,TRANSIENT_MARKUP_SELECTOR,blobToDataUrl,captureState,clonePageForExport,currentOperationSignal,fetchAsDataUrl,isOperationBusy,isOperationCancelled,normalizeState,photoResources,setOperationBusy,setStatus,showChoice,showDialog,todayLocal}) {
+  function stripTransient(root){stripScheduleFieldEditing(root);root.querySelectorAll('#draftStorageWarning,'+TRANSIENT_MARKUP_SELECTOR).forEach(el=>el.remove());root.querySelectorAll('[contenteditable]').forEach(el=>el.setAttribute('contenteditable','false'));}
 
   async function embedPhotos(state,{strict=true}={}){
     const normalized=normalizeState(state),template=document.createElement('template');template.innerHTML=normalized.html;const failures=[],photos=Array.from(template.content.querySelectorAll('.schedule-photo'));
@@ -3767,7 +3787,7 @@ function createExportsController({$,$$,CONFIG,EXPORT_BASE_NAME,blobToDataUrl,cap
       document.addEventListener('click',event=>{
         const img=event.target.closest?.('.schedule-photo:not(.map-capture) img');
         if(img)openViewer(img);
-        if(event.target.closest?.('#photoViewerClose'))closeViewer();
+        if(event.target.closest?.('#photoViewerClose')||event.target===q('#photoViewer'))closeViewer();
       });
       document.addEventListener('keydown',event=>{
         const viewer=q('#photoViewer');
@@ -4001,7 +4021,7 @@ const versionContentCache = new Map();
       const data=await readVersionRequest(signal=>tripRepository.readVersionMetadata(signal),request);
       if(!isCurrentVersionRequest(request))return;
       list.innerHTML=data.length?'':'<div class="version-empty">아직 저장된 버전이 없습니다.</div>';
-      data.forEach(version=>{const item=document.createElement('div');item.className='version-item';item.innerHTML='<div><strong>'+escapeHtml(version.note||'버전 #'+version.id)+'</strong><small>#'+version.id+' · '+escapeHtml(new Date(version.created_at).toLocaleString('ko-KR'))+' · '+escapeHtml(formatBytes(version.content_size))+'</small></div><button class="action-muted" type="button">비교</button><button class="action-muted" type="button">미리보기</button><button class="action-primary" type="button">복원</button>';const buttons=item.querySelectorAll('button');buttons[0].onclick=()=>compareVersion(version);buttons[1].onclick=()=>previewVersion(version);buttons[2].onclick=()=>compareVersion(version);list.appendChild(item);});
+      data.forEach(version=>{const item=document.createElement('div');item.className='version-item';item.innerHTML='<div><strong>'+escapeHtml(version.note||'버전 #'+version.id)+'</strong><small>#'+version.id+' · '+escapeHtml(new Date(version.created_at).toLocaleString('ko-KR'))+' · '+escapeHtml(formatBytes(version.content_size))+'</small></div><button class="action-muted" type="button">미리보기</button><button class="action-primary" type="button">비교·복원</button>';const buttons=item.querySelectorAll('button');buttons[0].onclick=()=>previewVersion(version);buttons[1].onclick=()=>compareVersion(version);list.appendChild(item);});
     }catch(error){if(!isCurrentVersionRequest(request))return;list.innerHTML='<div class="version-empty">닫고 다시 열어 주세요.</div>';showVersionLoadError(error,request);}
   }
 
@@ -4049,7 +4069,7 @@ function updateEditButton(){const button=$('#editBtn'),money=$('.day-radio:check
 
 function syncSelectedPanel(){const id=$('.day-radio:checked')?.id||'prep',selector=id==='prep'?'.prepday':id==='money'?'.moneyday':/^d\d+$/.test(id)?'.day'+id.slice(1):'.prepday';$$('main .panel.day').forEach(panel=>{const active=panel.matches(selector),panelId=panel.classList.contains('prepday')?'prep':panel.classList.contains('moneyday')?'money':'d'+(Array.from(panel.classList).find(name=>/^day\d+$/.test(name))||'day1').slice(3);panel.id='panel-'+panelId;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','tab-'+panelId);panel.setAttribute('aria-hidden',String(!active));panel.classList.toggle('is-active',active);});$$('.tabs label[for]').forEach(label=>{const active=label.htmlFor===id;label.id='tab-'+label.htmlFor;label.setAttribute('role','tab');label.setAttribute('aria-controls','panel-'+label.htmlFor);label.setAttribute('aria-selected',String(active));label.tabIndex=active?0:-1;label.classList.toggle('is-active',active);});}
 
-function updateContextControls(){const id=$('.day-radio:checked')?.id||'';if(/^d\d+$/.test(id))lastScheduleDay=id;syncSelectedPanel();$$('.bottom-nav button').forEach(button=>{const active=button.dataset.section===(/^d\d+$/.test(id)?'schedule':id);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});$('#addTimeBtn').classList.toggle('hidden',!/^d\d+$/.test(id));$('#addCheckBtn').classList.add('hidden');updateEditButton();syncScheduleView();}
+function updateContextControls(){const id=$('.day-radio:checked')?.id||'';if(/^d\d+$/.test(id))lastScheduleDay=id;syncSelectedPanel();$$('.bottom-nav button').forEach(button=>{const active=button.dataset.section===(/^d\d+$/.test(id)?'schedule':id);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});$('#addTimeBtn').classList.toggle('hidden',!/^d\d+$/.test(id));updateEditButton();syncScheduleView();}
 function bindNavigationControls(){
 $('#tabsPrev').onclick=()=>scrollTabs(-1);
 $('#tabsNext').onclick=()=>scrollTabs(1);
@@ -4077,7 +4097,7 @@ function rememberScheduleDay(id){lastScheduleDay=id;}
 return Object.freeze({rememberScheduleDay,prefersReducedMotion,tabAnchorTop,tabsArePinned,cancelTabScrollRelease,holdMainHeight,releaseMainHeight,alignPageToTabs,scrollTabs,revealSelectedTab,updateEditButton,syncSelectedPanel,updateContextControls,bindNavigationControls});
 }
 
-function createChecklistController({$,$$,OFFLINE_MODE,SCHEMA_VERSION,TRIP_ID,applyStatePreservingInputs,body,captureState,checkLabelText,clearDraftRecord,clone,decorateButtonIcons,documentSession,draftWorkflow,escapeHtml,fetchPublishedState,fingerprint,isOperationBusy,isRevisionConflict,isSaveInFlight,migratePublishedState,normalizeState,recordHistory,requireEditor,resetInactivityTimer,runtimeOptions,setStatus,showDialog,tripRepository,uid,updateDirtyState,updateEditableEmpty,writeDraftRecord,writePublicCache}) {
+function createChecklistController({$,$$,OFFLINE_MODE,SCHEMA_VERSION,TRIP_ID,applyStatePreservingInputs,body,captureState,checkLabelText,clearDraftRecord,clone,documentSession,draftWorkflow,escapeHtml,fetchPublishedState,fingerprint,isOperationBusy,isRevisionConflict,isSaveInFlight,migratePublishedState,normalizeState,requireEditor,resetInactivityTimer,runtimeOptions,setStatus,showDialog,tripRepository,uid,updateDirtyState,updateEditableEmpty,writeDraftRecord,writePublicCache}) {
 const pendingChecks = new Map();
 const checkFeedback = new Map();
 let checklistQueue = Promise.resolve();
@@ -4289,27 +4309,10 @@ let checklistEditorSaving = false;
       if(!label.dataset.checkId||seenCheckIds.has(label.dataset.checkId))label.dataset.checkId=uid('check');seenCheckIds.add(label.dataset.checkId);
       let span=label.querySelector('span');
       if(!span){ span=document.createElement('span'); span.textContent=Array.from(label.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim(); Array.from(label.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).forEach(n=>n.remove()); label.appendChild(span); }
-      if(!label.querySelector('.check-delete')){ const b=document.createElement('button'); b.type='button'; b.className='check-delete'; b.textContent='삭제'; label.appendChild(b); }
-      if(!label.querySelector('.check-actions')){const actions=document.createElement('span');actions.className='check-actions';actions.contentEditable='false';actions.innerHTML='<button class="check-move" data-icon="up" data-move-check="'+escapeHtml(label.dataset.checkId)+'" data-move-direction="-1" type="button" aria-label="위로 이동"></button><button class="check-move" data-icon="down" data-move-check="'+escapeHtml(label.dataset.checkId)+'" data-move-direction="1" type="button" aria-label="아래로 이동"></button>';label.insertBefore(actions,label.querySelector('.check-delete'));decorateButtonIcons(actions);}
     });
     $$('.checklist label>span[data-placeholder]').forEach(updateEditableEmpty);
-    updateChecklistMoveButtons();
   }
-  function updateChecklistMoveButtons(){const labels=$$('.prepday .checklist label');labels.forEach((label,index)=>{const buttons=label.querySelectorAll('[data-move-check]');if(buttons[0])buttons[0].disabled=index===0;if(buttons[1])buttons[1].disabled=index===labels.length-1;});}
 
-
-
-
-
-
-
-
-
-
-
-async function addCheckRow(){if($('.day-radio:checked')?.id!=='prep')return;await requireEditor('checklist',async isCurrent=>{if(await openChecklistEditor(isCurrent))addChecklistItem();});}
-
-function moveCheck(id,direction){if(!body.classList.contains('editing'))return;const labels=$$('.prepday .checklist label'),index=labels.findIndex(label=>label.dataset.checkId===id),next=index+direction;if(index<0||next<0||next>=labels.length)return;const label=labels[index],target=labels[next];if(direction<0)target.before(label);else target.after(label);updateChecklistMoveButtons();recordHistory();}
 function pendingCheckCount(){return pendingChecks.size;}
 function pendingCheckBefore(id){return pendingChecks.get(id)?.before;}
 function isChecklistSaving(){return checklistSaving;}
@@ -4317,11 +4320,6 @@ function isChecklistEditorSaving(){return checklistEditorSaving;}
 function checklistEditorSnapshot(){return clone(checklistEditorItems);}
 
 function bindChecklistControls(){
-$('#addCheckBtn').onclick=addCheckRow;
-document.addEventListener('click',event=>{if(isOperationBusy())return;
-if(event.target.classList.contains('check-delete')&&body.classList.contains('editing')){event.target.closest('label')?.remove();updateChecklistMoveButtons();recordHistory();return;}
-const checkMove=event.target.closest('[data-move-check]');if(checkMove&&!checkMove.disabled){moveCheck(checkMove.dataset.moveCheck,Number(checkMove.dataset.moveDirection));return;}
-});
 document.addEventListener('change',async event=>{if(event.target.matches('.prepday .checklist input[type="checkbox"]')){await requestCheckToggle(event.target);return;}});
 document.addEventListener('click',event=>{if((pendingChecks.size||checklistSaving)&&event.target.closest('.editor-bar')){event.preventDefault();event.stopImmediatePropagation();}},true);
 $('#checklistAdd').onclick=addChecklistItem;
@@ -4332,7 +4330,7 @@ $('#checklistEditorRows').addEventListener('click',event=>{const button=event.ta
 document.addEventListener('click',event=>{const retry=event.target.closest('[data-retry-check]');if(!retry)return;const item=checkFeedback.get(retry.dataset.retryCheck);if(item)void authorizeCheck(retry.dataset.retryCheck,item.value);});
 }
 
-return Object.freeze({checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,updateChecklistMoveButtons,addCheckRow,moveCheck,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls});
+return Object.freeze({checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls});
 }
 const {parseTimetableTime,scheduleTimeValue,scheduleClockMask,scheduleClockValue,editScheduleClock,scheduleKindMode,timetableKind,layoutTimetableEvents,timetableWindow} = createTimetableCore();
 const cloneSnapshot=typeof structuredClone==='function'?structuredClone:clone;
@@ -4360,7 +4358,7 @@ showChoice:(...args)=>showChoice(...args),
 updateDirtyState:(...args)=>updateDirtyState(...args)});
 let {writeDraftRecord,clearDraftRecord,currentDraftRecord,flushDraftPersistence,queueDraftPersistence,clearCleanDraft,recoverOnlineDraft,deferRecovery,isRecoveryDeferred,cancelPendingWrites}=draftWorkflow;
 const photoResources=createPhotoResources({SUPABASE_URL,MEDIA_BUCKET,baseUrl:location.href});
-const documentAdapter=createDocumentAdapter({isValidHttpsUrl,photoResources,TIMETABLE_KINDS,$:$,
+const documentAdapter=createDocumentAdapter({isValidHttpsUrl,photoResources,TIMETABLE_KINDS,TRANSIENT_MARKUP_SELECTOR,$:$,
 $$:$$,
 DEFAULT_BUDGET_KRW:DEFAULT_BUDGET_KRW,
 DEFAULT_EXCHANGE_RATE:DEFAULT_EXCHANGE_RATE,
@@ -4374,6 +4372,7 @@ afterApply:()=>{setEditable(body.classList.contains('editing'));updateContextCon
 assertCurrencyPair:(...args)=>assertCurrencyPair(...args),
 assertSupportedSchema:(...args)=>assertSupportedSchema(...args),
 beforeApply:()=>{$('#timetableDetail').hidden=true;closeScheduleTimeDialog();},
+clearEntryBuffer:()=>restoreExpenseBuffer(emptyExpenseInput()),
 clone:(...args)=>clone(...args),
 currencyMetadata:(...args)=>currencyMetadata(...args),
 drawExpenseInput:(...args)=>drawExpenseInput(...args),
@@ -4390,7 +4389,7 @@ replaceLedger:state=>restoreLedgerState(state),
 restoreEntryBuffer:value=>restoreExpenseBuffer(value),
 scheduleKindMode:(...args)=>scheduleKindMode(...args),
 sumLedgerAmounts:(...args)=>sumLedgerAmounts(...args)});
-const {stateSummary,mapPlaceName,sanitizeMarkup,checkLabelText,preserveLegacyLedger,migratePublishedState,captureState,applyState,applyStatePreservingInputs,setMoneyTemplate,isApplying,migrationNotice}=documentAdapter;
+const {stateSummary,mapPlaceName,sanitizeMarkup,checkLabelText,preserveLegacyLedger,migratePublishedState,captureState,capturePendingEntry,restorePendingEntry,applyState,applyStatePreservingInputs,setMoneyTemplate,isApplying,migrationNotice}=documentAdapter;
 const normalizeState=(raw,imported=false)=>documentAdapter.normalizeState(raw,{imported,fallback:raw?.html?null:captureState()});
 const tripRepository = createTripRepository({client,tripId:TRIP_ID,offline:OFFLINE_MODE,publishedReadMs:()=>runtimeOptions.publishedReadMs});
 const {fetchPublishedState} = tripRepository;
@@ -4446,7 +4445,6 @@ captureState:(...args)=>captureState(...args),
 checkLabelText:(...args)=>checkLabelText(...args),
 clearDraftRecord:(...args)=>clearDraftRecord(...args),
 clone:(...args)=>clone(...args),
-decorateButtonIcons:(...args)=>decorateButtonIcons(...args),
 documentSession:documentSession,
 draftWorkflow:draftWorkflow,
 escapeHtml:(...args)=>escapeHtml(...args),
@@ -4457,7 +4455,6 @@ isRevisionConflict:(...args)=>isRevisionConflict(...args),
 isSaveInFlight:(...args)=>isSaveInFlight(...args),
 migratePublishedState:(...args)=>migratePublishedState(...args),
 normalizeState:(...args)=>normalizeState(...args),
-recordHistory:(...args)=>recordHistory(...args),
 requireEditor:(...args)=>requireEditor(...args),
 resetInactivityTimer:(...args)=>resetInactivityTimer(...args),
 runtimeOptions:runtimeOptions,
@@ -4469,7 +4466,7 @@ updateDirtyState:(...args)=>updateDirtyState(...args),
 updateEditableEmpty:(...args)=>updateEditableEmpty(...args),
 writeDraftRecord:(...args)=>writeDraftRecord(...args),
 writePublicCache:(...args)=>writePublicCache(...args)});
-let {checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,updateChecklistMoveButtons,addCheckRow,moveCheck,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls}=checklistController;
+let {checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls}=checklistController;
 
 const scheduleController=createScheduleController({$:$,
 $$:$$,
@@ -4593,7 +4590,7 @@ showDialog:(...args)=>showDialog(...args),
 stripTransient:(...args)=>stripTransient(...args),
 timetableKind:(...args)=>timetableKind(...args),
 timetableWindow:(...args)=>timetableWindow(...args)});
-let {disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive,bindTimetableControls}=timetableController;
+let {disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive}=timetableController;
 
 const clocksController=createClocksController({$:$,
 CONFIG:CONFIG,
@@ -4610,7 +4607,7 @@ TRIP_START:TRIP_START,
 VISITOR_TIME_ZONE:VISITOR_TIME_ZONE,
 configEscape:(...args)=>configEscape(...args),
 rememberScheduleDay:(...args)=>rememberScheduleDay(...args)});
-let {dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks,bindClocksControls}=clocksController;
+let {dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks}=clocksController;
 
 const documentController=createDocumentController({$:$,
 OFFLINE_MODE:OFFLINE_MODE,
@@ -4619,6 +4616,7 @@ applyStatePreservingInputs:(...args)=>applyStatePreservingInputs(...args),
 blockUnsupportedDocument:(...args)=>blockUnsupportedDocument(...args),
 body:body,
 cancelTabScrollRelease:(...args)=>cancelTabScrollRelease(...args),
+capturePendingEntry:(...args)=>capturePendingEntry(...args),
 captureState:(...args)=>captureState(...args),
 disposeTimetable:(...args)=>disposeTimetable(...args),
 disposeTripClocks:(...args)=>disposeTripClocks(...args),
@@ -4644,6 +4642,7 @@ pendingCheckCount:(...args)=>pendingCheckCount(...args),
 readDraftRecord:(...args)=>readDraftRecord(...args),
 readPublicCache:(...args)=>readPublicCache(...args),
 recoverOnlineDraft:(...args)=>recoverOnlineDraft(...args),
+restorePendingEntry:(...args)=>restorePendingEntry(...args),
 sessionService:sessionService,
 setStatus:(...args)=>setStatus(...args),
 resetInactivityTimer:(...args)=>resetInactivityTimer(...args),
@@ -4741,6 +4740,7 @@ photoResources,
 $$:$$,
 CONFIG:CONFIG,
 EXPORT_BASE_NAME:EXPORT_BASE_NAME,
+TRANSIENT_MARKUP_SELECTOR:TRANSIENT_MARKUP_SELECTOR,
 blobToDataUrl:(...args)=>blobToDataUrl(...args),
 captureState:(...args)=>captureState(...args),
 clonePageForExport:dialogs.clonePageForExport,

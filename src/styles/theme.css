@@ -45,6 +45,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[c
 .editing .schedule-warning-text[contenteditable="true"]{background:transparent}
 .editing .checklist label span[data-placeholder]:empty:before{color:var(--placeholder)}
 .auth-dialog,.notice-dialog,.version-dialog{background:var(--overlay)}
+.auth-dialog{z-index:1450}
 .auth-cancel,.action-muted,.tt-detail-head button{background:var(--surface-alt);color:var(--ink)}
 .btn,.action-primary,.auth-submit{background:var(--accent);color:var(--on-accent)}
 .btn:hover,.action-primary:hover,.auth-submit:hover{background:var(--accent-hover)}
@@ -64,7 +65,7 @@ input:disabled,select:disabled{opacity:.7}
 .exchange-rate-control{background:var(--paper);color:var(--muted);border-color:var(--line)}
 .exchange-rate-control b{color:var(--muted)}
 .exchange-rate{box-shadow:inset 0 1px 0 var(--line)}
-.viewing .exchange-rate input{background:transparent;border-color:transparent}
+.exchange-rate input{background:transparent;border-color:transparent}
 .expenses-section,.expense{background:var(--paper);border-color:var(--line)}
 .expenses-head{background:var(--surface-alt);border-color:var(--line)}
 .expense-action:hover{background:var(--surface-hover);border-color:var(--line-strong)}
@@ -114,7 +115,6 @@ input:disabled,select:disabled{opacity:.7}
 }
 /* PREP: completion is independent of list editing. */
 .prepday .checklist label>input:checked+span{text-decoration:line-through;color:var(--muted)}
-.editing .prepday .check-actions,.editing .prepday .check-delete{display:none}
 .check-feedback{display:flex;align-items:center;gap:8px;margin:-4px 0 10px 30px;color:var(--muted);font-size:12px}
 .check-feedback button{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--red);font:inherit}
 .check-feedback[data-error="true"]{color:var(--red)}

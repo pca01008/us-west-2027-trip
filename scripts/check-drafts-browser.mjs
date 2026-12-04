@@ -451,14 +451,25 @@ try {
       assert.equal(await page.evaluate(()=>window.__draftTest.isDirty()),false);
       await page.evaluate(()=>window.__draftTest.flushDraftPersistence());assert.equal(await stored(page),null);
       await page.locator('#versionsBtn').click();
-      await page.locator('.version-item').getByRole('button',{name:'복원',exact:true}).click();
+      await page.locator('.version-item').getByRole('button',{name:'비교·복원',exact:true}).click();
       await page.locator('#versionCompareRestore').click();
       await page.getByRole('button',{name:'취소',exact:true}).click();
       assert.equal(row.content.budgetKrw,987654);assert.equal(saveCalls,0);
+      // Switching to the latest remote revision on restore conflict closes both version dialogs.
+      row={...row,content:{...row.content,budgetKrw:555555},revision:3};
+      await page.locator('#versionCompareRestore').click();
+      await page.locator('#noticeDialog').getByRole('button',{name:'복원',exact:true}).click();
+      await page.locator('#noticeDialog').getByRole('button',{name:'최신본으로 전환',exact:true}).click();
+      await page.waitForFunction(()=>document.querySelector('#versionCompareDialog').hidden&&document.querySelector('#versionDialog').hidden&&!document.querySelector('main').inert);
+      assert.equal(await page.evaluate(()=>window.__draftTest.revision()),3);
+      assert.equal(await page.evaluate(()=>window.__draftTest.base().budgetKrw),555555);
+      await preview(page);
+      await page.locator('#versionsBtn').click();
+      await page.locator('.version-item').getByRole('button',{name:'비교·복원',exact:true}).click();
       await page.locator('#versionCompareRestore').click();
       await page.locator('#noticeDialog').getByRole('button',{name:'복원',exact:true}).click();
       await page.waitForFunction(()=>!document.body.classList.contains('previewing')&&!window.__draftTest.busy());
-      assert.equal(row.content.budgetKrw,0);assert.equal(row.revision,3);assert.equal(saveCalls,1);
+      assert.equal(row.content.budgetKrw,0);assert.equal(row.revision,4);assert.equal(saveCalls,2);
       assert.equal(await stored(page),null);
       await diagnostics.close(ctx);console.log(`Preview (${mobile?'mobile':'desktop'}): clean view and explicit restore confirmation passed.`);
     }
@@ -627,6 +638,44 @@ try {
       assert.equal((await stored(page)).state.expenses.length,2);
       assert.equal(row.content.expenses.length,1);
       await diagnostics.close(ctx);console.log(`Save inputs (${mobile?'mobile':'desktop'}): all next-entry fields and focus survive delayed save, then submit normally.`);
+    }
+    // Unsubmitted ledger entry stays intact across Undo/Redo and preview round-trips,
+    // while intentional discard clears both DOM fields and the amount buffer.
+    {
+      reset();const ctx=await context(`pending entry lifecycle / ${mobile ? "mobile" : "desktop"}`, options),page=await ctx.newPage();await page.goto(origin);await ready(page);await seed(page);
+      await selectTripTab(page,'money');
+      const pending={expenseDate:'2027-03-16',expenseCategory:'misc',expenseName:'미추가 커피',expenseUsd:'15'};
+      await page.locator('#expenseDate').fill(pending.expenseDate);
+      await page.locator('#expenseCategory').selectOption(pending.expenseCategory);
+      await page.locator('#expenseName').fill(pending.expenseName);
+      await page.locator('#expenseUsd').fill(pending.expenseUsd);
+      assert.equal(await page.locator('#expenseKrw').inputValue(),'21750');
+      await edit(page,'Pending entry undo test');
+      await page.locator('#undoBtn').click();
+      await selectTripTab(page,'money');
+      for(const [id,value] of Object.entries({...pending,expenseKrw:'21750'}))assert.equal(await page.locator('#'+id).inputValue(),value,`undo preserves ${id}`);
+      await page.locator('#redoBtn').click();
+      for(const [id,value] of Object.entries({...pending,expenseKrw:'21750'}))assert.equal(await page.locator('#'+id).inputValue(),value,`redo preserves ${id}`);
+      await page.locator('#editBtn').click();
+      await page.locator('#noticeDialog').getByRole('button',{name:'계속 편집',exact:true}).click();
+      await page.locator('#editBtn').click();
+      await page.locator('#noticeDialog').getByRole('button',{name:'변경사항 폐기',exact:true}).click();
+      await page.waitForFunction(()=>!document.body.classList.contains('editing')&&document.querySelector('#saveBtn').disabled);
+      assert.equal(await page.locator('#expenseName').inputValue(),'');
+      assert.equal(await page.locator('#expenseUsd').inputValue(),'');
+      assert.equal(await page.locator('#expenseKrw').inputValue(),'');
+      assert.equal(await page.locator('#expenseKrwHint').textContent(),'');
+      await page.locator('#expenseDate').fill(pending.expenseDate);
+      await page.locator('#expenseCategory').selectOption(pending.expenseCategory);
+      await page.locator('#expenseName').fill(pending.expenseName);
+      await page.locator('#expenseUsd').fill(pending.expenseUsd);
+      await preview(page);
+      assert.equal(await page.locator('#expenseName').inputValue(),'','preview clears unsubmitted name');
+      assert.equal(await page.locator('#expenseUsd').inputValue(),'','preview clears unsubmitted USD');
+      assert.equal(await page.locator('#expenseKrw').inputValue(),'','preview clears unsubmitted KRW');
+      await page.locator('#closePreviewBtn').click();
+      for(const [id,value] of Object.entries({...pending,expenseKrw:'21750'}))assert.equal(await page.locator('#'+id).inputValue(),value,`closePreview restores ${id}`);
+      await diagnostics.close(ctx);console.log(`Pending entry lifecycle (${mobile?'mobile':'desktop'}): undo/redo, discard clear, and preview round-trip passed.`);
     }
   }
   // Exercise the actual inactivity timers and warning actions with a virtual clock.

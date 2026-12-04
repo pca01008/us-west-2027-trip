@@ -306,21 +306,67 @@ try {
     await page.locator('#mapName').fill(' ');await page.locator('#mapUrl').fill('http://example.test');await page.locator('#mapSave').click();await fieldError('mapName','#mapDialog');
     await page.locator('#mapName').fill('Test place');await page.locator('#mapSave').click();await fieldError('mapUrl','#mapDialog');
     const mapSnapshot=await page.evaluate(()=>({state:window.__inputsTest.normalizeState(window.__inputsTest.captureState()),history:window.__inputsTest.history()}));
-    for(const url of ['https://','https://[bad]','https://example.test:99999']){
+    for(const url of ['https://','https://[bad]','https://example.test:99999','https://example.test/with space']){
       await page.locator('#mapUrl').fill(url);await page.locator('#mapSave').click();await fieldError('mapUrl','#mapDialog');
       assert.deepEqual(await page.evaluate(()=>({state:window.__inputsTest.normalizeState(window.__inputsTest.captureState()),history:window.__inputsTest.history()})),mapSnapshot,'Invalid map submission preserves document and history');
-      assert.equal(await page.evaluate(url=>{const api=window.__inputsTest,state=api.captureState(),template=document.createElement('template');template.innerHTML=state.html;const map=document.createElement('div');map.className='schedule-map';const link=document.createElement('a');link.href=url;link.textContent='Imported map';map.append(link);template.content.querySelector('.day1 .card').append(map);state.html=template.innerHTML;template.innerHTML=api.normalizeState(state,true).html;return template.content.querySelector('.day1 .schedule-map a').hasAttribute('href');},url),false,'Import strips malformed HTTPS links');
+      assert.equal(await page.evaluate(url=>{const api=window.__inputsTest,state=api.captureState(),template=document.createElement('template');template.innerHTML=state.html;const map=document.createElement('div');map.className='schedule-map';const link=document.createElement('a');link.setAttribute('href',url);link.textContent='Imported map';map.append(link);template.content.querySelector('.day1 .card').append(map);state.html=template.innerHTML;template.innerHTML=api.normalizeState(state,true).html;return template.content.querySelector('.day1 .schedule-map a').hasAttribute('href');},url),false,'Import strips malformed HTTPS links');
     }
     const validMap='https://example.test/map?q=서울&mode=walk#route';
-    await page.locator('#mapUrl').fill(validMap);assert.equal(await page.locator('#mapUrlError').isHidden(),true);await page.locator('#mapSave').click();await focused(map);
+    await page.locator('#mapUrl').fill(validMap);assert.equal(await page.locator('#mapUrlError').isHidden(),true);
+    await page.locator('#mapUrl').dispatchEvent('keydown',{key:'Enter',isComposing:true,bubbles:true,cancelable:true});
+    assert.equal(await page.locator('#mapDialog').isVisible(),true,'Composing Enter must not submit #mapDialog');
+    await page.locator('#mapUrl').press('Enter');await focused(map);
     assert.equal(await page.locator('.day1 .schedule-map a').first().getAttribute('href'),validMap);
     assert.equal(await page.evaluate(()=>{const api=window.__inputsTest,state=api.normalizeState(api.captureState(),true),template=document.createElement('template');template.innerHTML=state.html;return template.content.querySelector('.day1 .schedule-map a').getAttribute('href');}),validMap,'Import preserves valid query and fragment');
+    assert.equal(await page.evaluate(()=>{const api=window.__inputsTest,state=api.captureState(),template=document.createElement('template');template.innerHTML=state.html;template.content.querySelector('.day1 .schedule-map').insertAdjacentHTML('beforeend','<button class="schedule-map-delete" type="button">삭제</button>');state.html=template.innerHTML;template.innerHTML=api.normalizeState(state,false).html;return template.content.querySelector('.schedule-map-delete');}),null,'sanitizeMarkup removes .schedule-map-delete for non-imported snapshots');
+    const authStack=await page.evaluate(()=>{const z=id=>Number(getComputedStyle(document.getElementById(id)).zIndex)||0;return {auth:z('authDialog'),maxOther:Math.max(...['versionDialog','versionCompareDialog','ledgerSettingsDialog','categoryDialog','expenseDialog','mapDialog','scheduleTimeDialog','noticeDialog','photoViewer'].map(z))};});
+    assert.ok(authStack.auth>authStack.maxOther,`#authDialog z-index (${authStack.auth}) must exceed other modals (${authStack.maxOther})`);
+    // U1: Enter submits photo metadata dialog.
+    const photoEditTrigger=page.locator('.day1 [data-edit-photo]').first();
+    await open(photoEditTrigger,'#photoEditDialog','#photoCaption');
+    await page.locator('#photoCaption').fill('Enter caption');await page.locator('#photoAlt').fill('Enter alt');
+    await page.locator('#photoAlt').press('Enter');await focused(photoEditTrigger);
+    assert.equal(await page.locator('.day1 .schedule-photo figcaption').first().textContent(),'Enter caption');
+    // U4: Disabled #exchangeRate stays borderless/transparent even during schedule editing.
+    await selectTripTab(page,'money');
+    const rateChrome=await page.locator('#exchangeRate').evaluate(el=>{const s=getComputedStyle(el);return {disabled:el.disabled,bg:s.backgroundColor,border:s.borderTopColor,pointer:s.pointerEvents};});
+    assert.equal(rateChrome.disabled,true);
+    assert.equal(rateChrome.bg,'rgba(0, 0, 0, 0)','#exchangeRate background must stay transparent while editing');
+    assert.equal(rateChrome.border,'rgba(0, 0, 0, 0)','#exchangeRate border must stay transparent while editing');
+    assert.equal(rateChrome.pointer,'none');
     await page.locator('#editBtn').click();
     await page.locator('#noticeDialog').getByRole('button',{name:'변경사항 폐기',exact:true}).click();
     await page.waitForFunction(()=>!document.body.classList.contains('editing')&&document.querySelector('#saveBtn').disabled);
+    // U3: Live photo viewer close button is >=44x44px and backdrop click dismisses it.
+    await selectTripTab(page,'d1');
+    const livePhoto=page.locator('.day1 .schedule-photo:not(.map-capture) img').first();
+    await livePhoto.click();
+    await page.locator('#photoViewer').waitFor({state:'visible'});
+    const closeBox=await page.locator('#photoViewerClose').boundingBox();
+    assert.ok(closeBox&&closeBox.width>=44&&closeBox.height>=44,`#photoViewerClose must be >=44x44px, got ${closeBox?.width}x${closeBox?.height}`);
+    await page.locator('#photoViewerImage').click();
+    assert.equal(await page.locator('#photoViewer').isVisible(),true,'Clicking image keeps live viewer open');
+    await page.locator('#photoViewer').click({position:{x:4,y:4}});
+    assert.equal(await page.locator('#photoViewer').isHidden(),true,'Clicking backdrop closes live viewer');
+    // U1: Enter submits .add-expense, #expenseDialog, and #categoryDialog.
     await selectTripTab(page,'money');
+    const countBefore=await page.locator('#expenses .expense').count();
+    await page.locator('#expenseName').fill('Enter coffee');await page.locator('#expenseUsd').fill('5');
+    await page.locator('#expenseUsd').press('Enter');
+    await page.waitForFunction(expected=>document.querySelectorAll('#expenses .expense').length===expected,countBefore+1);
+    const editBtn=page.locator('#expenses .expense').last().locator('[data-edit-expense]');
+    await open(editBtn,'#expenseDialog','#expenseEditName');
+    await page.locator('#expenseEditName').fill('Enter coffee edited');
+    await page.locator('#expenseEditName').press('Enter');
+    await page.locator('#expenseDialog').waitFor({state:'hidden'});
+    assert.equal(await page.locator('#expenses .expense').last().locator('b').textContent(),'Enter coffee edited');
     await page.locator('#editBtn').focus();await page.keyboard.press('Enter');
     await page.locator('#ledgerSettingsDialog').waitFor({state:'visible'});
+    await open(page.locator('#settingsAddCategory'),'#categoryDialog','#categoryName');
+    await page.locator('#categoryName').fill('EnterCat');
+    await page.locator('#categoryName').press('Enter');
+    await page.locator('#categoryDialog').waitFor({state:'hidden'});
+    assert.match(await page.locator('#settingsCategoryList').textContent(),/EnterCat/);
     await open(page.locator('#settingsAddCategory'),'#categoryDialog','#categoryName');
     await page.evaluate(()=>window.__inputsTest.handleExternalSignOut());
     assert.equal(await page.locator('#categoryDialog').isHidden(),true);
@@ -488,16 +534,20 @@ try {
         await artifact.route('**/*',route=>{if(/^(file:|data:)/.test(route.request().url()))return route.continue();outbound.push(route.request().url());return route.abort();});
         await artifact.reload();
         const photo=artifact.locator('.schedule-photo:not(.map-capture) img').first(),close=artifact.locator('#photoViewerClose');
-        for(const [open,exit] of [['Enter','Escape'],['Space','Close']]){
+        for(const [open,exit] of [['Enter','Escape'],['Space','Close'],['Enter','Backdrop']]){
           await photo.focus();await photo.press(open);
           assert.equal(await artifact.locator('#photoViewer').isVisible(),true);
+          const readonlyCloseBox=await close.boundingBox();
+          assert.ok(readonlyCloseBox&&readonlyCloseBox.width>=44&&readonlyCloseBox.height>=44,'Read-only #photoViewerClose must be >=44x44px');
           assert.equal(await artifact.locator('body').evaluate(el=>el.classList.contains('modal-open')),true);
           assert.equal(await artifact.locator('main').evaluate(el=>el.inert&&el.getAttribute('aria-hidden')==='true'),true);
           assert.equal(await artifact.locator('body').evaluate(el=>getComputedStyle(el).overflow),'hidden');
           for(const key of ['Tab','Shift+Tab','Tab']){await artifact.keyboard.press(key);assert.equal(await close.evaluate(el=>document.activeElement===el),true);}
           await photo.evaluate(el=>el.focus());assert.equal(await close.evaluate(el=>document.activeElement===el),true,'Background cannot take focus');
-          await capture(artifact,{path:path.join(output,`${mobile?'mobile':'desktop'}-readonly-viewer.png`)});
-          if(exit==='Escape')await artifact.keyboard.press(exit);else await close.click();
+          if(exit!=='Backdrop')await capture(artifact,{path:path.join(output,`${mobile?'mobile':'desktop'}-readonly-viewer.png`)});
+          if(exit==='Escape')await artifact.keyboard.press(exit);
+          else if(exit==='Backdrop')await artifact.locator('#photoViewer').click({position:{x:4,y:4}});
+          else await close.click();
           assert.equal(await artifact.locator('#photoViewer').isHidden(),true);
           assert.equal(await photo.evaluate(el=>document.activeElement===el),true);
           assert.equal(await artifact.locator('main').evaluate(el=>el.inert),false);

@@ -1,5 +1,5 @@
 /** DOM serialization/repair boundary. Normalization needs an explicit fallback. */
-function createDocumentAdapter({isValidHttpsUrl,$,$$,DEFAULT_BUDGET_KRW,DEFAULT_EXCHANGE_RATE,IMPORT_ALLOWED_MONEY_IDS,MEDIA_PATH_PATTERN,SCHEMA_VERSION,TIMETABLE_KINDS,SUPABASE_URL,TRIP_ID,TRIP_DAYS,afterApply,assertCurrencyPair,assertSupportedSchema,beforeApply,clone,currencyMetadata,drawExpenseInput,entryPending,hashText,normalizeCategories,normalizeExpenses,pendingCheckBefore,photoResources,readEntryBuffer,readLedger,renderCheckFeedback,renderDocument,replaceLedger,restoreEntryBuffer,scheduleKindMode,sumLedgerAmounts}) {
+function createDocumentAdapter({isValidHttpsUrl,$,$$,DEFAULT_BUDGET_KRW,DEFAULT_EXCHANGE_RATE,IMPORT_ALLOWED_MONEY_IDS,MEDIA_PATH_PATTERN,SCHEMA_VERSION,TIMETABLE_KINDS,TRANSIENT_MARKUP_SELECTOR,SUPABASE_URL,TRIP_ID,TRIP_DAYS,afterApply,assertCurrencyPair,assertSupportedSchema,beforeApply,clearEntryBuffer,clone,currencyMetadata,drawExpenseInput,entryPending,hashText,normalizeCategories,normalizeExpenses,pendingCheckBefore,photoResources,readEntryBuffer,readLedger,renderCheckFeedback,renderDocument,replaceLedger,restoreEntryBuffer,scheduleKindMode,sumLedgerAmounts}) {
 let applyingHistory=false,moneyTemplateHtml="";
   function validateDocumentMarkup(markup,{legacy=false,ledger=false}={}) {
     const template=document.createElement('template');template.innerHTML=markup;
@@ -37,7 +37,7 @@ let applyingHistory=false,moneyTemplateHtml="";
   }
   function sanitizeMarkup(markup, imported=false) {
     const template=document.createElement('template'); template.innerHTML=markup||'';
-    template.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form,.memo,.map,.schedule-media-tools,.photo-actions,.row-actions,.photo-delete,.row-delete,.check-delete,.check-actions,.check-feedback,.warning-delete').forEach(el=>el.remove());
+    template.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form,.memo,.map,'+TRANSIENT_MARKUP_SELECTOR).forEach(el=>el.remove());
     template.content.querySelectorAll('.is-active').forEach(el=>el.classList.remove('is-active'));
     template.content.querySelectorAll('.panel.day').forEach(el=>el.removeAttribute('aria-hidden'));
     stripScheduleFieldEditing(template.content);
@@ -157,7 +157,7 @@ function captureState() {
     const main=$('main').cloneNode(true);
     stripScheduleFieldEditing(main);
     main.querySelectorAll('[contenteditable]').forEach(el=>el.setAttribute('contenteditable','false'));
-    main.querySelectorAll('.schedule-media-tools,.photo-actions,.row-actions,.photo-delete,.schedule-map-delete,.row-delete,.check-delete,.check-actions,.check-feedback,.warning-delete').forEach(el=>el.remove());
+    main.querySelectorAll(TRANSIENT_MARKUP_SELECTOR).forEach(el=>el.remove());
     main.querySelector('#ledgerMigrationNotice')?.remove();
     main.querySelectorAll('.add-expense .amount-hint').forEach(el=>{el.textContent='';el.classList.remove('amount-error');});
     main.querySelectorAll('.add-expense input').forEach(el=>{el.removeAttribute('value');el.removeAttribute('aria-invalid');});
@@ -168,17 +168,34 @@ function captureState() {
     return {schemaVersion:SCHEMA_VERSION,...currencyMetadata(),html:main.innerHTML,expenses:clone(expenses),categories:clone(categories),exchangeRate,exchangeRateUpdated,budgetKrw,checks:$$('main input[type="checkbox"]').map(input=>pendingCheckBefore(input.closest('[data-check-id]')?.dataset.checkId)??input.checked)};
   }
 
+function captureEntryFields(){
+    return $$('.add-expense input,.add-expense select').map(input=>({id:input.id,value:input.value}));
+  }
+function restoreEntryFields(fields){
+    fields.forEach(({id,value})=>{const input=document.getElementById(id);if(input&&(input.tagName!=='SELECT'||Array.from(input.options).some(option=>option.value===value)))input.value=value;});
+  }
+function capturePendingEntry(){
+    return {buffer:readEntryBuffer(),fields:captureEntryFields()};
+  }
+function restorePendingEntry(entry){
+    if(!entry)return;
+    restoreEntryFields(entry.fields||[]);
+    restoreEntryBuffer(entry.buffer);
+    drawExpenseInput();
+  }
 function applyState(raw) {
     if(!raw?.html)return; const state=normalizeState(raw);state.html=validateDocumentMarkup(state.html,{ledger:true});
     const main=$('main'),previousNodes=Array.from(main.childNodes),previousLedger=clone(readLedger()),previousBuffer=readEntryBuffer();
     const active=document.activeElement,selection=active instanceof HTMLInputElement?[active.selectionStart,active.selectionEnd]:null;
-    const pendingEntry=entryPending()?$$('.add-expense input,.add-expense select').map(input=>({id:input.id,value:input.value})):[];
+    const keepEntry=entryPending(),pendingEntry=keepEntry?captureEntryFields():[];
     applyingHistory=true;
     try{
       beforeApply();
+      if(!keepEntry)clearEntryBuffer();
       main.innerHTML=state.html;replaceLedger(state);
       renderDocument();
-      pendingEntry.forEach(({id,value})=>{const input=$('#'+id);if(input&&(input.tagName!=='SELECT'||Array.from(input.options).some(option=>option.value===value)))input.value=value;});drawExpenseInput();
+      if(keepEntry)restoreEntryFields(pendingEntry);
+      drawExpenseInput();
       if(Array.isArray(state.checks))$$('main input[type="checkbox"]').forEach((input,index)=>input.checked=Boolean(state.checks[index]));
       afterApply();renderCheckFeedback();
     }catch(error){
@@ -190,13 +207,11 @@ function applyState(raw) {
   }
 function applyStatePreservingInputs(state) {
     // Preserve unsubmitted expense entry and keyboard focus across rendering.
-    const preservedExpenseInput=readEntryBuffer();
-    const fields=$$('.add-expense input,.add-expense select').map(input=>({id:input.id,value:input.value}));
+    const preservedEntry=capturePendingEntry();
     const active=document.activeElement,wasInMain=Boolean(active?.closest('main')),focusId=active?.id,checkId=active?.closest('.prepday [data-check-id]')?.dataset.checkId;
     const selection=active instanceof HTMLInputElement?[active.selectionStart,active.selectionEnd]:null;
     applyState(state);
-    fields.forEach(({id,value})=>{const input=document.getElementById(id);if(input&&(input.tagName!=='SELECT'||Array.from(input.options).some(option=>option.value===value)))input.value=value;});
-    restoreEntryBuffer(preservedExpenseInput);drawExpenseInput();
+    restorePendingEntry(preservedEntry);
     const focus=checkId?$$('.prepday [data-check-id]').find(label=>label.dataset.checkId===checkId)?.querySelector('input'):focusId?document.getElementById(focusId):null;
     if(focus&&wasInMain&&!focus.disabled){focus.focus({preventScroll:true});if(selection&&selection[0]!==null)focus.setSelectionRange(...selection);}
   }
@@ -212,5 +227,5 @@ function mapPlaceName(anchor) {
     const raw=(anchor?.querySelector('.map-link-label')?.textContent||anchor?.textContent||'').replace(/↗/g,'').trim();
     return raw.replace(/^Google Maps\s*[·-]\s*/i,'').replace(/\s*[·-]\s*Google Maps$/i,'').trim()||'위치';
   }
-return Object.freeze({stateSummary,mapPlaceName,sanitizeMarkup,normalizeState,checkLabelText,preserveLegacyLedger,migratePublishedState,captureState,applyState,applyStatePreservingInputs,setMoneyTemplate,isApplying,migrationNotice});
+return Object.freeze({stateSummary,mapPlaceName,sanitizeMarkup,normalizeState,checkLabelText,preserveLegacyLedger,migratePublishedState,captureState,capturePendingEntry,restorePendingEntry,applyState,applyStatePreservingInputs,setMoneyTemplate,isApplying,migrationNotice});
 }

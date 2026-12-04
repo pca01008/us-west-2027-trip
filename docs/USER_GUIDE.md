@@ -86,7 +86,7 @@ Draft-storage failure means recent edits may exist only in the current tab. Save
 - Photo description and alt text cannot be blank. Apply shows errors beside each invalid field and focuses the first; correcting a field clears its error.
 - Existence checks time out after 10 seconds; uploads/export downloads after 60 seconds per request. Cancel operation aborts requests and stops adding photos still being prepared. Already attached photos stay in the draft. Offline export fails if required photos cannot download; print/share falls back to their online URLs.
 - Document deletion does not immediately delete stored photo files, allowing earlier-version restoration.
-- Print/share photo viewers support Enter/Space, confined Tab/Shift+Tab, Esc/Close and focus return. While open, the background is inactive and scrolling is locked, including offline.
+- Print/share photo viewers support Enter/Space, confined Tab/Shift+Tab, Esc/Close/backdrop click and focus return. While open, the background is inactive and scrolling is locked, including offline. Live photo viewers also close on backdrop click and use a 44×44px close button.
 
 ## Ledger
 
@@ -96,7 +96,7 @@ The current trip uses KRW/USD. Other trips may show a different configured pair;
 - One entered amount automatically calculates the other with the manual exchange rate and displays a hint. Editing the calculated value makes both manual and removes the hint. Manual pairs retain their values even when their ratio differs from the configured rate.
 - Clear one manual amount to calculate from the remaining value. Clearing an automatic pair's source clears both; clearing only its result restores the calculation.
 - Manual amounts must be positive. Calculated results may round to zero. Correct invalid input before adding.
-- Remote saving, app resume, and reconnection preserve unadded input/cursor position. Deleted categories fall back to available ones. Input has no draft protection until Add.
+- Remote saving, app resume, reconnection, Undo/Redo, and version preview exit preserve unadded input (and cursor position during refresh/save). Deleted categories fall back to available ones. Discard, reset, and sign-out clear all unadded fields and amounts together. Input has no draft protection until Add. Press Enter (outside IME composition) in single-line inputs to submit ledger entries, dialogs, or save version notes.
 - Ledger totals appear above the entry form. The current rate and its update date appear below the form.
 - New expenses default to today. Editing an undated expense keeps its date blank until you choose one. Clearing a date marks the expense as undated.
 - Move an expense with its up/down buttons. Keyboard focus follows the expense and switches direction at the first or last row. After deletion, focus moves to the nearest remaining expense or the new expense field.
@@ -112,9 +112,9 @@ The current trip uses KRW/USD. Other trips may show a different configured pair;
 
 ## Versions and restoration
 
-Up to 50 saved versions retain notes. Version management fetches metadata first and loads only selected content for compare/preview/restore. Preview blocks editing and normal saving while retaining the original draft. Publishing historical content requires Restore confirmation.
+Up to 50 saved versions retain notes. Version management fetches metadata first and loads only selected content via **미리보기** or **비교·복원**. Preview blocks editing and normal saving while retaining the original draft. Switching to the latest document after a restore conflict closes open version dialogs. Publishing historical content requires Restore confirmation.
 
-Find local agent additions in **버전 관리** by their `AI ·` note. Match **#** to the agent's receipt, then select **미리보기** to see that saved itinerary. With the latest itinerary on screen, select **비교** on the preceding version to inspect the addition. See [local agent setup](OPERATIONS.md#ai-itinerary-cli).
+Find local agent additions in **버전 관리** by their `AI ·` note. Match **#** to the agent's receipt, then select **미리보기** to see that saved itinerary. With the latest itinerary on screen, select **비교·복원** on the preceding version to inspect the addition. See [local agent setup](OPERATIONS.md#ai-itinerary-cli).
 
 Version, import and save-conflict comparisons show an event's old date → new date when it moves between days, including moves that preserve overall order.
 

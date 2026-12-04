@@ -65,6 +65,9 @@ function bindAuthentication(){
     const choice=await showChoice({title:'다른 저장본이 먼저 반영되었습니다.',message:'자동 저장을 중단했습니다.\n\n'+compactDiffMessage(groups),choices:[{label:'계속 편집',value:'continue'},{label:'최신본으로 전환',value:'remote',className:'action-danger'},{label:'내 초안으로 덮어쓰기',value:'overwrite',className:'action-primary'}]});
     if(choice==='remote'){
       if(!await clearDraftRecord())return false;
+      invalidateVersionRequest();
+      ['versionCompareDialog','versionDialog'].forEach(id=>{const dialog=$('#'+id);if(dialog)dialog.hidden=true;});
+      resetVersionSelection();
       applyState(remoteState);setPublishedBaseline(remoteRow,remoteState);initializeHistory();updateDirtyState();setStatus('최신 저장본으로 전환했습니다.');return false;
     }
     if(choice==='overwrite'){
@@ -173,7 +176,7 @@ function bindAuthentication(){
   function checkpointPendingHistory(){if(documentSession.cancelHistory())recordHistory();}
   function initializeHistory(){documentSession.initializeHistory(captureState());updateHistoryControls();}
   function updateHistoryControls(){const {historyIndex,historyLength}=documentSession.flags();$('#undoBtn').disabled=historyIndex<=0;$('#redoBtn').disabled=historyIndex<0||historyIndex>=historyLength-1;}
-  function moveHistory(offset){documentSession.cancelHistory();recordHistory();const next=documentSession.moveHistory(offset);if(!next)return;applyState(next);updateHistoryControls();updateDirtyState();resetInactivityTimer();}
+  function moveHistory(offset){documentSession.cancelHistory();recordHistory();const next=documentSession.moveHistory(offset);if(!next)return;applyStatePreservingInputs(next);updateHistoryControls();updateDirtyState();resetInactivityTimer();}
 
 
 

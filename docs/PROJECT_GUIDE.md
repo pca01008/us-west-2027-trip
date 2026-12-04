@@ -244,11 +244,11 @@ Schema 6 remains KRW/USD with its existing state shape and draft keys. New trips
 
 ### State functions and import protection
 
-`captureState()` clones `<main>`, removes editing-only tools, empties generated ledger lists/summaries, and collects HTML, expenses, categories, rates, budget, and checks.
+`captureState()` clones `<main>`, strips `TRANSIENT_MARKUP_SELECTOR` editor-only tools, empties generated ledger lists/summaries, and collects HTML, expenses, categories, rates, budget, and checks.
 
-`applyState()` restores HTML/data, redecorates dates/checklists/rows, recalculates ledger output, applies checks, and restores editability for the current mode.
+`applyState()` clears the unsubmitted ledger amount buffer unless submission is pending (`entryPending()`), restores HTML/data, redecorates dates/checklists/rows, recalculates ledger output, applies checks, and restores editability for the current mode. `applyStatePreservingInputs()` (used for remote refreshes, checklist patches, saves, and Undo/Redo) retains all unadded `.add-expense` fields, buffer values, and caret focus. Historical preview saves unadded entry fields before entering preview, clears them during preview, and restores them on exit.
 
-`normalizeState()` fills missing defaults and converts old representations. Imports pass through `sanitizeMarkup()` to strip executable scripts, iframes, event handlers, and disallowed URLs. Image `src`/`data-full-url` are validated and `srcset` removed. Missing/duplicate event/check/photo IDs are repaired before comparison, preserving unique IDs and using deterministic generated IDs so comparison/apply identify the same items.
+`normalizeState()` fills missing defaults and converts old representations. `sanitizeMarkup()`, `captureState()`, and `stripTransient()` share `TRANSIENT_MARKUP_SELECTOR` (including `.schedule-map-delete` and legacy `.check-delete`/`.check-actions`). Imports pass through `sanitizeMarkup()` to strip executable scripts, iframes, event handlers, and disallowed URLs (including whitespace). Image `src`/`data-full-url` are validated and `srcset` removed. Missing/duplicate event/check/photo IDs are repaired before comparison, preserving unique IDs and using deterministic generated IDs so comparison/apply identify the same items.
 
 <a id="saving"></a>
 
@@ -283,7 +283,7 @@ Deferred drafts may have `pendingDraft=false` because they are not applied. Chec
 
 `handleExternalSignOut()` saves the draft, defers recovery, and restores the last saved state, including under duplicate notifications. After reauthentication, `runPurpose()` runs recovery before itinerary/ledger/settings/import/save entry; dismissing recovery cancels that action.
 
-Versions load metadata first, content on demand. Preview preserves the original draft before entry; autosave/pagehide/refresh during preview retain original work. Editing/normal saves are blocked. Restore confirms publication and creates a new version. Undo holds up to 100 in-memory states; the server retains 50 versions.
+Versions load metadata first (`order by created_at desc, id desc`), content on demand. Preview preserves the original draft and unsubmitted ledger entry before entry; autosave/pagehide/refresh during preview retain original work. Editing/normal saves are blocked. Switching to the latest remote revision on a save conflict closes open version dialogs and clears selection. Restore confirms publication and creates a new version. Undo holds up to 100 in-memory states; the server retains 50 versions.
 
 An input event captures the document once for dirty checking and immediate draft persistence. Structural itinerary and media actions commit any pending history before mutating the DOM, then record the result. Inline itinerary fields expose named multiline textboxes while editing. Snapshot and export serialization remove those editor-only attributes so reading mode retains native semantics.
 
@@ -323,7 +323,7 @@ Timetable is a read-only projection. Start-only events have no inferred end; exp
 
 ## Dialog focus
 
-`showDialog()` records the trigger before showing a modal. Only the top dialog accepts focus. The stack applies `inert` to sibling regions and restores their previous attributes on close. Tab stays in the top dialog and Escape closes it. A child returns focus to its parent. Trigger selectors resolve replacement expense/category/time/photo controls after rendering. The mutation observer handles closes, including simultaneous closes on sign-out. Schedule creation releases the dialog and its inert background before adding editable content so its focused title accepts typing in WebKit. Export cloning restores original inert attributes and hides dialogs.
+`showDialog()` records the trigger before showing a modal. Only the top dialog accepts focus. `#authDialog` stacks above all other dialogs (`z-index: 1450`) so re-authentication remains visible over open settings/editors. The stack applies `inert` to sibling regions and restores their previous attributes on close. Tab stays in the top dialog and Escape closes it. Non-composing Enter submits single-line inputs in `.add-expense`, `#expenseDialog`, `#categoryDialog`, `#mapDialog`, `#photoEditDialog`, `#scheduleTimeDialog`, `#settingsExchangeRate`, and `#noticeInput`. A child returns focus to its parent. Trigger selectors resolve replacement expense/category/time/photo controls after rendering. The mutation observer handles closes, including simultaneous closes on sign-out. Schedule creation releases the dialog and its inert background before adding editable content so its focused title accepts typing in WebKit. Export cloning restores original inert attributes and hides dialogs.
 
 Settings rate input stays separate from the ledger until Apply and close, Enter, or Escape validates and applies it. Blur validates without applying; rendering preserves edited input. Invalid submission retains the input, shows a local alert and focuses the field. Revert rate restores the current rate without closing or undoing category edits. Rate parsing rejects decimal values that lose precision on JSON Number round trips; exact fractions and trailing zeros remain supported. Unchanged application leaves the rate timestamp/history untouched.
 

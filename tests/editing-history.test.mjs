@@ -5,7 +5,7 @@ import { loadFactory } from './helpers/factories.mjs';
 const clone=value=>JSON.parse(JSON.stringify(value));
 
 function fixture() {
-  let now=0,sequence=0,current={html:'Original'},cleanups=0,captures=0;
+  let now=0,sequence=0,current={html:'Original'},cleanups=0,captures=0,preservedApplies=0,destructiveApplies=0;
   const timers=new Map(),controls=new Map(),drafts=[],flushed=[];
   const globals={
     setTimeout(callback,delay){const id=++sequence;timers.set(id,{at:now+delay,callback});return id;},
@@ -16,7 +16,9 @@ function fixture() {
   const editor=loadFactory('editing',{
     $:selector=>{if(!controls.has(selector))controls.set(selector,{});return controls.get(selector);},
     body:{classList:{contains:name=>name==='editing'}},
-    captureState:()=>{captures++;return clone(current);},applyState:state=>{current=clone(state);},
+    captureState:()=>{captures++;return clone(current);},
+    applyState:state=>{destructiveApplies++;current=clone(state);},
+    applyStatePreservingInputs:state=>{preservedApplies++;current=clone(state);},
     documentAdapter:{isApplying:()=>false},documentSession:session,fingerprint:JSON.stringify,
     queueDraftPersistence:()=>drafts.push(clone(current)),flushDraftPersistence:async state=>flushed.push(clone(state)),
     clearCleanDraft:()=>{cleanups++;},syncChecklistControls:()=>{},
@@ -29,7 +31,8 @@ function fixture() {
   }
   return {editor,session,tick,controls,drafts,flushed,captures:()=>captures,
     input(text){current={html:text};editor.queueHistory();},
-    text:()=>current.html,cleanups:()=>cleanups,timers:()=>timers.size};
+    text:()=>current.html,cleanups:()=>cleanups,timers:()=>timers.size,
+    applies:()=>({preserved:preservedApplies,destructive:destructiveApplies})};
 }
 
 for(const delay of [0,1,199,399,400])test(`Undo/Redo retains the latest input at ${delay}ms`,()=>{
@@ -47,6 +50,7 @@ for(const delay of [0,1,199,399,400])test(`Undo/Redo retains the latest input at
   assert.equal(f.text(),'Fast second edit');
   assert.equal(f.drafts.at(-1).html,'Fast second edit');
   assert.equal(f.session.snapshot().historyLength,3,'No duplicate snapshot on Redo');
+  assert.deepEqual(f.applies(),{preserved:2,destructive:0});
 });
 
 test('continuous input remains one pending edit and can undo to a clean baseline',()=>{

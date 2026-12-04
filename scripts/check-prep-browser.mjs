@@ -220,11 +220,9 @@ try {
     await page.locator('#editBtn').click();await page.locator('.checklist-text').first().fill('사용자가 완료한 항목');
     await page.locator('#checklistSave').click();await page.locator('#checklistDialog').waitFor({state:'hidden'});
     assert.equal(row.content.checks[0],true,'Later edits preserve an explicitly completed item');
-    // The legacy add button also goes through the editor, never an editable checkbox label.
-    await page.locator('#addCheckBtn').evaluate(button=>button.click());await page.locator('#checklistDialog').waitFor({state:'visible'});
-    await page.locator('.checklist-text').last().fill('이전 추가 버튼의 새 항목');
-    await page.locator('#checklistSave').click();await page.locator('#checklistDialog').waitFor({state:'hidden'});
-    assert.equal(row.content.checks.at(-1),false);
+    // The hidden legacy inline add/move/delete controls are removed; list editing uses #checklistDialog.
+    assert.equal(await page.locator('#addCheckBtn').count(),0);
+    assert.equal(await page.locator('.prepday .check-actions,.prepday .check-delete').count(),0);
     await diagnostics.close(context);console.log(`${mobile?'Mobile':'Desktop'}: new items remain unchecked after reorder, save conflict and reload; existing completion is preserved.`);
   }
   // Lost responses must be reconciled by operation, even when later remote

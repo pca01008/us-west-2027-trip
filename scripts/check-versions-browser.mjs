@@ -155,7 +155,9 @@ try {
       if(reordered)assert.notDeepEqual(incoming.afterOrder,incoming.beforeOrder);
       else assert.deepEqual(incoming.afterOrder,incoming.beforeOrder,'Boundary move preserves flattened order');
       versions[0].content=incoming.state;
-      await open(page);await choose(page,1,'비교');await page.locator('#versionCompareDialog').waitFor();
+      await open(page);
+      assert.deepEqual(await page.locator('.version-item').first().locator('button').allTextContents(), ['미리보기', '비교·복원']);
+      await choose(page,1,'비교·복원');await page.locator('#versionCompareDialog').waitFor();
       const items=await page.locator('#versionCompareDiff li').allTextContents();
       const expected=[];
       if(moved)expected.push(new RegExp('DAY 2 일정 '+(change==='reordered move'?'3':'1')+' 날짜: 2027-01-21 → 2027-01-22'));
@@ -168,7 +170,7 @@ try {
       assert.deepEqual(await page.evaluate(()=>window.__versionTest.normalizeState(window.__versionTest.captureState())),state,'Comparison does not alter the current document');
       await diagnostics.close(context);
     }
-    for (const action of ['비교','미리보기']) for (const close of ['button','escape']) {
+    for (const action of ['비교·복원','미리보기']) for (const close of ['button','escape']) {
       diagnostics.scenario(`${action}: close via ${close} / ${mobile?'mobile':'desktop'}`);
       const {context,page,state} = await fixture(mobile); await open(page);
       const pending = plan('/mock/version/1',{held:true}); await choose(page,1,action); await pending.started;
@@ -177,20 +179,20 @@ try {
       assert.equal(await page.locator('#versionDialog').isVisible(),false);
       assert.equal(await page.evaluate(() => window.__versionReads.at(-1).aborted),true);
       // Reopening must remain usable after cancellation.
-      await open(page); await choose(page,2,'비교'); await page.locator('#versionCompareDialog').waitFor();
+      await open(page); await choose(page,2,'비교·복원'); await page.locator('#versionCompareDialog').waitFor();
       assert.equal(await page.locator('#versionCompareTitle').textContent(),'버전 #2 차이');
       await diagnostics.close(context);
     }
-    for (const first of ['비교','미리보기']) for (const second of ['비교','미리보기']) {
+    for (const first of ['비교·복원','미리보기']) for (const second of ['비교·복원','미리보기']) {
       diagnostics.scenario(`reversed responses ${first} → ${second} / ${mobile?'mobile':'desktop'}`);
       const {context,page} = await fixture(mobile); await open(page);
       const old = plan('/mock/version/1',{held:true}); await choose(page,1,first); await old.started;
       await choose(page,2,second);
-      if (second === '비교') await page.locator('#versionCompareDialog').waitFor();
+      if (second === '비교·복원') await page.locator('#versionCompareDialog').waitFor();
       else await page.waitForFunction(() => document.body.classList.contains('previewing'));
       await finish(page,old);
-      assert.equal(await page.locator('#versionCompareDialog').isVisible(),second==='비교');
-      if (second === '비교') assert.equal(await page.locator('#versionCompareTitle').textContent(),'버전 #2 차이');
+      assert.equal(await page.locator('#versionCompareDialog').isVisible(),second==='비교·복원');
+      if (second === '비교·복원') assert.equal(await page.locator('#versionCompareTitle').textContent(),'버전 #2 차이');
       else {
         assert.match(await page.locator('#previewLabel').textContent(),/버전 #2/);
         assert.match(await page.locator('.day1 h3').first().textContent(),/Historical 2/);
@@ -198,7 +200,7 @@ try {
       }
       await diagnostics.close(context);
     }
-    for (const action of ['비교','미리보기','list']) {
+    for (const action of ['비교·복원','미리보기','list']) {
       diagnostics.scenario(`sign-out during ${action} / ${mobile?'mobile':'desktop'}`);
       const {context,page,state} = await fixture(mobile);
       if (action !== 'list') await open(page);
@@ -229,7 +231,7 @@ try {
       await choose(page,1,'미리보기');
       await page.waitForFunction(()=>window.__versionDraftEntered);
       if(boundary==='close')await page.locator('#closeVersionsBtn').click();
-      else if(boundary==='new selection'){await choose(page,2,'비교');await page.locator('#versionCompareDialog').waitFor();}
+      else if(boundary==='new selection'){await choose(page,2,'비교·복원');await page.locator('#versionCompareDialog').waitFor();}
       else {await page.evaluate(()=>window.__signOut());await page.waitForFunction(()=>!document.body.classList.contains('authenticated'));}
       await page.evaluate(async()=>{window.__versionDraftGate=null;window.__releaseVersionDraft();await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
       if(boundary==='new selection'){
@@ -238,7 +240,7 @@ try {
       }else await inactive(page,state);
       await diagnostics.close(context);
     }
-    for (const action of ['비교','미리보기','list']) for (const transport of ['ignores abort','honors abort']) {
+    for (const action of ['비교·복원','미리보기','list']) for (const transport of ['ignores abort','honors abort']) {
       diagnostics.scenario(`stalled ${action}, ${transport} / ${mobile?'mobile':'desktop'}`);
       const {context,page,state} = await fixture(mobile,true);
       if (transport === 'honors abort') await page.evaluate(() => window.__ignoreVersionAbort=false);
@@ -253,7 +255,7 @@ try {
       // Retry uses the same control; a late response must not populate its cache.
       const readsBeforeRetry=await page.evaluate(()=>window.__versionReads.length);
       if (action === 'list') { await page.locator('#closeVersionsBtn').click(); await open(page); }
-      else { await choose(page,1,action); if(action==='비교')await page.locator('#versionCompareDialog').waitFor();else await page.waitForFunction(()=>document.body.classList.contains('previewing')); }
+      else { await choose(page,1,action); if(action==='비교·복원')await page.locator('#versionCompareDialog').waitFor();else await page.waitForFunction(()=>document.body.classList.contains('previewing')); }
       assert.equal(await page.evaluate(()=>window.__versionReads.length),readsBeforeRetry+1);
       assert.equal(await page.locator('#versionLoadStatus').isVisible(),false);
       await diagnostics.close(context);
@@ -261,10 +263,10 @@ try {
     diagnostics.scenario(`HTTP failure shown inside versions and retry / ${mobile?'mobile':'desktop'}`);
     {
       const {context,page} = await fixture(mobile); await open(page);
-      plan('/mock/version/1',{status:503}); await choose(page,1,'비교');
+      plan('/mock/version/1',{status:503}); await choose(page,1,'비교·복원');
       await page.waitForFunction(()=>document.querySelector('#versionLoadStatus').textContent.includes('불러오지 못'));
       assert.equal(await page.locator('#versionLoadStatus').isVisible(),true);
-      await choose(page,1,'비교'); await page.locator('#versionCompareDialog').waitFor();
+      await choose(page,1,'비교·복원'); await page.locator('#versionCompareDialog').waitFor();
       await page.locator('#versionCompareClose').click(); await choose(page,1,'미리보기');
       await page.waitForFunction(()=>document.body.classList.contains('previewing'));
       await page.locator('#closePreviewBtn').click();
@@ -323,7 +325,7 @@ try {
       await page.locator('#closePreviewBtn').click();
 
       await open(page);
-      await choose(page, 2, '비교');
+      await choose(page, 2, '비교·복원');
       await page.locator('#versionCompareDialog').waitFor();
       assert.equal(await page.locator('#versionCompareTitle').textContent(), '버전 #41 차이');
       const comparison = await page.locator('#versionCompareDiff li').allTextContents();
@@ -336,11 +338,15 @@ try {
       await page.locator('body.editing').waitFor();
       await page.locator('.day4 .timeline-row h3').first().fill('브라우저에서 수정한 일정');
       await page.locator('#editBtn').click();
-      await page.getByRole('button', {name: '저장하고 종료', exact: true}).click();
+      await page.locator('#noticeInput').waitFor({state: 'visible'});
+      await page.locator('#noticeInput').dispatchEvent('keydown', {key: 'Enter', isComposing: true, bubbles: true, cancelable: true});
+      assert.equal(await page.locator('#noticeDialog').isVisible(), true, 'Composing Enter must not submit version note');
+      await page.locator('#noticeInput').fill('Enter 버전 메모');
+      await page.locator('#noticeInput').press('Enter');
       await page.waitForFunction(() => document.querySelector('#status').textContent === '공유 저장 완료');
-      assert.deepEqual(aiFixture.webNotes, ['편집 완료']);
+      assert.deepEqual(aiFixture.webNotes, ['Enter 버전 메모']);
       await open(page);
-      assert.equal(await page.locator('.version-item strong').first().textContent(), '편집 완료');
+      assert.equal(await page.locator('.version-item strong').first().textContent(), 'Enter 버전 메모');
       assert.equal(await aiNotes.count(), 1);
     } finally {
       aiFixture = null;
