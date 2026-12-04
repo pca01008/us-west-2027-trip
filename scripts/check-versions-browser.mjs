@@ -1,5 +1,6 @@
-import { injectBrowserFixture, injectArchivedFixture } from './browser-fixtures.mjs';
-// Real version controls against synthetic, gated local HTTP reads only.
+import { injectBrowserFixture, injectArchivedFixture, selectTripTab } from './browser-fixtures.mjs';
+import { publishItinerary } from './trip-add-publish.mjs';
+// Real version controls against a synthetic, gated loopback backend.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, mkdtemp } from 'node:fs/promises';
@@ -17,6 +18,20 @@ const injectVersionFixture=process.env.VERSIONS_FIXTURE_HTML&&!source.includes('
 const output = await mkdtemp(path.join(tmpdir(), 'westbound-versions-'));
 const plans = new Map();
 let versions = [], writes = 0;
+let aiFixture = null;
+
+function addFixtureVersion(content, revision, note) {
+  assert.ok(aiFixture);
+  assert.equal(revision, aiFixture.document.revision);
+  const nextId = versions[0].id + 1;
+  const createdAt = '2026-12-04T08:00:00.000Z';
+  versions.unshift({
+    id: nextId, note, created_at: createdAt, content,
+    content_size: Buffer.byteLength(JSON.stringify(content))
+  });
+  aiFixture.document = {content, revision: revision + 1, updated_at: createdAt};
+  return {version_id: nextId, revision: revision + 1, updated_at: createdAt};
+}
 function plan(url, { held = false, status = 200, data } = {}) {
   let release, start, finish;
   const gate = new Promise(resolve => { release = resolve; });
@@ -39,12 +54,33 @@ window.supabase={createClient:()=>({
   auth:{getSession:async()=>({data:{session:{user:{email:TRIP_CONFIG.editorEmail}}}}),onAuthStateChange:callback=>{window.__signOut=()=>callback('SIGNED_OUT',null);},signOut:async()=>({})},
   storage:{from:()=>({getPublicUrl:key=>({data:{publicUrl:location.origin+'/assets/fixture.png'}})})},
   from:table=>{let id,signal;const q={select:()=>q,eq:(key,value)=>{if(key==='id')id=value;return q;},order:()=>q,abortSignal:value=>{signal=value;return q;},
-    maybeSingle:async()=>({data:{content:{},revision:0}}),limit:()=>versionRead('/mock/versions',signal),single:()=>versionRead('/mock/version/'+id,signal)};return q;},
+    maybeSingle:()=>versionRead('/mock/document',signal),limit:()=>versionRead('/mock/versions',signal),single:()=>versionRead('/mock/version/'+id,signal)};return q;},
+  rpc:(name,body)=>({abortSignal:async signal=>{
+    const response=await fetch('/mock/'+name,{method:'POST',body:JSON.stringify(body),signal});
+    if(!response.ok)throw new Error('Fixture RPC HTTP '+response.status);
+    return {data:await response.json()};
+  }}),
   channel:()=>({on:()=>({subscribe:()=>{}})})
 })};</script>`;
 const server = createServer(async (req, res) => {
   try {
+    if (req.method === 'POST' && req.url === '/mock/save_trip_document' && aiFixture) {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      assert.equal(body.p_trip_id, 'browser-fixture');
+      aiFixture.webNotes.push(body.p_version_note);
+      const result = addFixtureVersion(body.p_content, body.p_expected_revision, body.p_version_note);
+      res.writeHead(200, {'Content-Type':'application/json'}).end(JSON.stringify(result));
+      return;
+    }
     if (req.method !== 'GET') { writes++; res.writeHead(405).end(); return; }
+    if (req.url === '/mock/document') {
+      res.writeHead(200, {'Content-Type':'application/json'}).end(
+        JSON.stringify(aiFixture?.document ?? {content:{},revision:0})
+      );
+      return;
+    }
     if (req.url.startsWith('/mock/')) {
       const item = plans.get(req.url)?.shift();
       if (item) { item.start(); await item.gate; }
@@ -236,6 +272,83 @@ try {
     }
   }
   assert.equal(writes,0,'Version reads never publish or restore fixture data');
+  if (!process.env.VERSIONS_FIXTURE_HTML) {
+    diagnostics.scenario('CLI itinerary save, timetable, version preview and comparison, and ordinary web save');
+    const {context,page,state} = await fixture(false);
+    const event = {
+      requestId: 'f8d840e3-0fb9-406b-aacf-d39159ad43ef', date: '2027-01-24', dayIndex: 3,
+      time: '18:00~19:00', zone: 'PST', range: true, title: 'AI 테스트 저녁 <식사> & 대화', detail: '합성 메모'
+    };
+    aiFixture = {document: {content: state, revision: 8}, webNotes: []};
+    versions = [{id: 41, note: '이전 저장', content: state, created_at: '2026-12-04T07:00:00.000Z', content_size: 100}];
+    try {
+      const receipt = await publishItinerary({
+        event, readPublished: async () => aiFixture.document,
+        attempts: {claim: async () => true},
+        openWriter: async () => ({
+          findVersions: async () => [],
+          save: async (...params) => addFixtureVersion(...params),
+          readVersion: async id => versions.find(version => version.id === id)
+        })
+      });
+      assert.equal(receipt.status, 'saved');
+      assert.equal(receipt.versionId, 42);
+
+      await page.reload();
+      await page.waitForFunction(() => !document.body.classList.contains('hydrating') && document.body.classList.contains('authenticated'));
+      await selectTripTab(page, 'd4');
+      const row = page.locator('.day4 .timeline-row[data-row-id="ai-' + event.requestId + '"]');
+      await row.waitFor();
+      assert.equal(await row.locator('h3').textContent(), event.title);
+      assert.equal(await row.locator('.remark').textContent(), event.detail);
+      assert.equal(await row.locator('.time .schedule-time-end').textContent(), '~19:00');
+      assert.equal(await row.locator('.time small').textContent(), 'PST');
+      assert.equal(await page.locator('.day4 .timeline-row').last().getAttribute('data-row-id'), 'ai-' + event.requestId);
+      await page.locator('#timetableViewBtn').click();
+      await page.locator('[data-tt-range="1"]').click();
+      const block = page.locator('#timetableView .tt-event:not(.tt-overview-event)').filter({hasText: event.title});
+      await block.waitFor();
+      assert.equal(await block.count(), 1);
+      assert.match(await block.getAttribute('aria-label'), /18:00.*19:00.*PST/);
+      await page.locator('#listViewBtn').click();
+
+      await open(page);
+      const aiNotes = page.locator('#versionList .version-item strong').filter({hasText: /^AI ·/});
+      assert.deepEqual(await aiNotes.allTextContents(), ['AI · 1월 24일 18:00~19:00 AI 테스트 저녁 <식사> & 대화 추가']);
+      assert.match(await page.locator('.version-item').first().locator('small').textContent(), /^#42 ·/);
+      await choose(page, 1, '미리보기');
+      await page.waitForFunction(() => document.body.classList.contains('previewing'));
+      assert.match(await page.locator('#previewLabel').textContent(), /버전 #42/);
+      assert.equal(await row.locator('h3').textContent(), event.title);
+      await page.locator('#closePreviewBtn').click();
+
+      await open(page);
+      await choose(page, 2, '비교');
+      await page.locator('#versionCompareDialog').waitFor();
+      assert.equal(await page.locator('#versionCompareTitle').textContent(), '버전 #41 차이');
+      const comparison = await page.locator('#versionCompareDiff li').allTextContents();
+      assert.equal(comparison.length, 1);
+      assert.ok(comparison[0].includes(event.title));
+      await page.locator('#versionCompareClose').click();
+      await page.locator('#closeVersionsBtn').click();
+
+      await page.locator('#editBtn').click();
+      await page.locator('body.editing').waitFor();
+      await page.locator('.day4 .timeline-row h3').first().fill('브라우저에서 수정한 일정');
+      await page.locator('#editBtn').click();
+      await page.getByRole('button', {name: '저장하고 종료', exact: true}).click();
+      await page.waitForFunction(() => document.querySelector('#status').textContent === '공유 저장 완료');
+      assert.deepEqual(aiFixture.webNotes, ['편집 완료']);
+      await open(page);
+      assert.equal(await page.locator('.version-item strong').first().textContent(), '편집 완료');
+      assert.equal(await aiNotes.count(), 1);
+    } finally {
+      aiFixture = null;
+      await diagnostics.close(context);
+    }
+  }
+  assert.equal(writes, 0, 'Only the explicitly enabled normal save may POST');
+  if (!process.env.VERSIONS_FIXTURE_HTML) console.log('Current app: AI itinerary rendering, version checks and ordinary web save passed.');
   console.log(`Versions: date/content/order comparisons, close/Escape, reversed selections, sign-out, stale lists, bounded reads and retries passed on desktop/mobile. Captures: ${output}`);
 } catch (error) { await diagnostics.fail(error); throw error; }
 finally { for(const items of plans.values())for(const item of items)item.release(); await browser?.close(); server.closeAllConnections(); await new Promise(resolve=>server.close(resolve)); }

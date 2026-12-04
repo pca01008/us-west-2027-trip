@@ -7,6 +7,7 @@ Source for setup, reuse, testing, deployment, DB health, and troubleshooting. Se
 - [Ledger schema 6](#ledger-schema-6)
 - [Initial setup](#setup)
 - [Codex Cloud setup and local handoff (Korean)](CODEX_CLOUD_GUIDE.ko.md)
+- [Local AI itinerary CLI](#ai-itinerary-cli)
 - [Updates](#updates)
 - [New trips](#new-trip)
 - [Validation](#validation)
@@ -43,6 +44,26 @@ Checks: `npm test`, `node scripts/check-ledger-browser.mjs`, `node scripts/check
 6. Verify trip row, editor mapping, bucket, and SQL errors. Empty JSON uses defaults; shared data wins after first save.
 7. Complete [validation](#validation)/[deployment](#deployment), checking login/save/photos/versions/cross-browser sync/offline copies.
 8. Configure [health](#db-health) separately. Setup SQL/Git push activates neither function nor schedule.
+
+<a id="ai-itinerary-cli"></a>
+
+## Local AI itinerary CLI
+
+Run `npm ci` from the checkout to install the pinned CLI dependencies. For the US West schema-6 trip, run `npm run trip:connect` in a regular PowerShell window under the Windows user who will run the agent. Enter the designated web editor's password at the secure prompt. Setup checks login and the trip's editor role before replacing a credential.
+
+```powershell
+$requestId = [guid]::NewGuid().ToString()
+npm run trip:add -- --date 2027-01-24 --start 18:00 --title '저녁 식사' --request-id $requestId
+npm run trip:add -- --date 2027-01-24 --start 18:00 --title '저녁 식사' --request-id $requestId --apply
+```
+
+Use the example only as a command template. Match a configured local date and clarify the zone when it could change the day. Use `--end` with `--start` for a range, `--label` for a text time, `--zone` for an explicit zone, and `--detail` for a note. Leaving out the time displays **미정**. Preview is anonymous and warns when the target day has a similar event. Run with `--apply` after the user authorizes the addition.
+
+Each request uses one UUID. Reuse the exact UUID and fields to check or retry that request. The receipt includes the saved version number and current revision when known. Exit code 2 means the result could not be verified. Inspect the latest itinerary and [version history](USER_GUIDE.md#versions-and-restoration) before retrying, and keep the UUID if the result is uncertain. If the history has aged out, use the web editor to review the trip before treating it as a new request.
+
+- **Reconnect** when the password changes, authentication expires, or the Windows user or computer changes. Run `npm run trip:connect` again after verifying the web login and editor role.
+- **Network or access errors** require the configured Supabase project's network access. The save must run as the same Windows user who configured the credential. If PowerShell blocks the helper, check the effective execution policy and local checkout before retrying.
+- **Remove local access** with `Remove-Item -LiteralPath "$env:LOCALAPPDATA\WestboundTrip\us-west-2027\editor.credential.xml"`. Keep the adjacent `requests` directory to retain retry protection after reconnecting. These records contain a starting revision and timestamp, with the UUID as the filename.
 
 <a id="updates"></a>
 

@@ -22,6 +22,10 @@
   - `git remote -v` identifies the intended remote repository.
 - Never claim that a push succeeded based only on a local commit. Confirm the remote tracking state.
 
+## AI itinerary additions
+
+For one user-authorized addition, follow the [local CLI workflow](docs/OPERATIONS.md#ai-itinerary-cli). Match the configured date and clarify any time zone that could change the day. Generate one UUID per instruction, preview first, and use the same UUID and event fields for verification or retries. Report the returned version ID and publish verification result. Use the web editor for subsequent changes.
+
 ## User-facing copy
 
 - Keep interface copy concise. Remove redundant explanations of obvious controls and developer or setup details.

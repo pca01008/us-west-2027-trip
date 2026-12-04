@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "trip:connect": "node scripts/trip-add.mjs --connect",
+    "trip:add": "node scripts/trip-add.mjs",
     "build": "node scripts/build-app.mjs",
     "build:check": "node scripts/build-app.mjs --check",
     "check": "node scripts/build-app.mjs --check && node scripts/check-project.mjs",
@@ -18,6 +20,7 @@
   },
   "devDependencies": {
     "@supabase/supabase-js": "2.112.4",
+    "parse5": "8.0.1",
     "pg": "8.16.3",
     "playwright": "1.62.1"
   },

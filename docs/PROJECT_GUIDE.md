@@ -265,6 +265,8 @@ client.rpc('save_trip_document', {
 })
 ```
 
+The [local itinerary CLI](OPERATIONS.md#ai-itinerary-cli) uses this same [Supabase save contract](#server-schema-and-permissions). It loads the trusted local config for routing and selects the live schema-6 document for content. The parser finds the closing tag of the requested top-level day and inserts one stable `ai-<request-id>` row by source offset. It preserves the rest of the HTML and JSON. The Windows helper verifies the editor via `is_trip_editor`, stores the password using DPAPI, and sends a short-lived token through a private process pipe. The CLI verifies the published row and version note after the RPC. It retries a definite revision conflict once and uses retained history and a local per-request record to keep uncertain saves from being repeated.
+
 Baseline state/revision must describe the same moment, including recovered drafts. Legacy drafts without a baseline do not adopt a newer revision merely because checklist saving succeeded; remote changes require conflict review.
 
 After photo preparation, document saving has a 12-second timeout followed by a latest-document read to verify uncertain results. [Photo limits](#media) are independent; 12 seconds is not the whole operation limit. Unverified saves retain the draft without automatic retry. Exceptions clear busy state. Applying a successful save preserves the next expense input/focus.
