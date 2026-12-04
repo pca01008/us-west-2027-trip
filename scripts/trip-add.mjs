@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import vm from 'node:vm';
+import { prepareItinerary } from './trip-add-document.mjs';
 
 const root = new URL('../', import.meta.url);
 const configUrl = new URL('trip-config.js', root);
@@ -142,7 +143,11 @@ async function main(args) {
   const event = parseRequest(args, settings.dates);
   if (event.apply) throw new Error('현재 단계에서는 미리보기를 지원합니다.');
   const published = await createTripApi(settings).readPublished();
-  console.log(event.date + ' ' + event.time + ' ' + event.title + ' · 미리보기 · revision ' + published.revision);
+  const prepared = prepareItinerary(published.content, event);
+  if (prepared.state === 'mismatch') throw new Error('같은 요청 ID의 일정 위치나 내용이 다릅니다. 웹 편집기에서 확인해 주세요.');
+  const state = prepared.state === 'exact' ? '이미 있는 요청' : '미리보기';
+  console.log(event.date + ' ' + event.time + ' ' + event.title + ' · ' + state + ' · revision ' + published.revision);
+  if (prepared.similar) console.log('같은 날짜와 시간에 제목이 비슷한 일정이 있습니다. 별도 일정인지 확인해 주세요.');
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
