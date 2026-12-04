@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import { prepareItinerary } from './trip-add-document.mjs';
 import { runEditorHelper } from './trip-add-editor.mjs';
 import { printItineraryResult, publishItinerary } from './trip-add-publish.mjs';
+import { createRequestAttempts } from './trip-add-attempts.mjs';
 
 const root = new URL('../', import.meta.url);
 const configUrl = new URL('trip-config.js', root);
@@ -119,6 +120,11 @@ export function createTripApi(settings, { fetcher = fetch, accessToken } = {}) {
     return data;
   }
 
+  function readVersions(params) {
+    if (!accessToken) throw new Error('버전 조회에는 편집자 세션이 필요합니다.');
+    return request('/rest/v1/trip_document_versions', { trip_id: 'eq.' + settings.tripId, ...params });
+  }
+
   return {
     async readPublished() {
       const rows = await request('/rest/v1/trip_documents', {
@@ -134,11 +140,25 @@ export function createTripApi(settings, { fetcher = fetch, accessToken } = {}) {
       });
     },
     async readVersion(id) {
-      const rows = await request('/rest/v1/trip_document_versions', {
-        select: 'id,note,content', trip_id: 'eq.' + settings.tripId, id: 'eq.' + id
-      });
-      if (!Array.isArray(rows) || rows.length !== 1) throw new Error('해당 저장 버전을 찾을 수 없습니다.');
+      const rows = await readVersions({ select: 'id,note,content,created_at', id: 'eq.' + id });
+      if (!Array.isArray(rows) || rows.length !== 1 || rows[0].id !== id) {
+        throw new Error('해당 저장 버전을 찾을 수 없습니다.');
+      }
       return rows[0];
+    },
+    async findVersions(requestId) {
+      const rows = await readVersions({
+        select: 'id', 'content->>html': 'like.*ai-' + requestId + '*', order: 'id.asc', limit: 50
+      });
+      if (!Array.isArray(rows) || rows.some(row => !Number.isSafeInteger(row.id) || row.id <= 0)) {
+        throw new Error('같은 요청의 저장 이력을 확인할 수 없습니다.');
+      }
+      return rows;
+    },
+    async hasEarlierVersion(id) {
+      const rows = await readVersions({ select: 'id', id: 'lt.' + id, limit: 1 });
+      if (!Array.isArray(rows)) throw new Error('직전 저장 버전을 확인할 수 없습니다.');
+      return rows.length === 1 && rows[0].id < id;
     }
   };
 }
@@ -169,7 +189,7 @@ async function main(args) {
   const { readPublished } = createTripApi(settings);
   if (event.apply) {
     const result = await publishItinerary({
-      event, readPublished,
+      event, readPublished, attempts: createRequestAttempts(settings.tripId),
       openWriter: async () => createTripApi(settings, { accessToken: await runEditorHelper(settings, 'Token') })
     });
     printItineraryResult(event, result);
