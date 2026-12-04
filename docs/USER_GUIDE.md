@@ -114,6 +114,8 @@ The current trip uses KRW/USD. Other trips may show a different configured pair;
 
 Up to 50 saved versions retain notes. Version management fetches metadata first and loads only selected content for compare/preview/restore. Preview blocks editing and normal saving while retaining the original draft. Publishing historical content requires Restore confirmation.
 
+Find local agent additions in **버전 관리** by their `AI ·` note. Match **#** to the agent's receipt, then select **미리보기** to see that saved itinerary. With the latest itinerary on screen, select **비교** on the preceding version to inspect the addition. See [local agent setup](OPERATIONS.md#ai-itinerary-cli).
+
 Version, import and save-conflict comparisons show an event's old date → new date when it moves between days, including moves that preserve overall order.
 
 Photo replacements appear as an image change even when the ID and description stay the same. Unchanged photos embedded by the current offline exporter compare equal to their online originals.
