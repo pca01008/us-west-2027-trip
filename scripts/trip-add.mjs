@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import vm from 'node:vm';
 import { prepareItinerary } from './trip-add-document.mjs';
+import { runEditorHelper } from './trip-add-editor.mjs';
 
 const root = new URL('../', import.meta.url);
 const configUrl = new URL('trip-config.js', root);
@@ -140,6 +141,11 @@ async function main(args) {
     return;
   }
   const settings = await loadTripConfiguration();
+  if (args.length === 1 && args[0] === '--connect') {
+    await runEditorHelper(settings, 'Connect');
+    console.log(settings.tripId + ' · 편집자 연결 확인');
+    return;
+  }
   const event = parseRequest(args, settings.dates);
   if (event.apply) throw new Error('현재 단계에서는 미리보기를 지원합니다.');
   const published = await createTripApi(settings).readPublished();
