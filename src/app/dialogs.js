@@ -103,6 +103,9 @@ function guardDialogFocus(event){
 function handleDialogKey(event){
     const dialog=activeDialog();if(!dialog)return;
     if(event.key==='Escape'){event.preventDefault();closeTopDialog(dialog);return;}
+    if(dialog.id==='noticeDialog'&&event.key==='Enter'&&!event.isComposing&&event.target?.id==='noticeInput'&&!$('#noticeField').hidden){
+      event.preventDefault();$('#noticeActions .action-primary')?.click();return;
+    }
     if(event.key!=='Tab')return;
     const focusable=focusableIn(dialog),first=focusable[0],last=focusable.at(-1),active=document.activeElement;
     if(!focusable.includes(active)||(event.shiftKey?active===first:active===last)){

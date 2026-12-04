@@ -75,9 +75,12 @@ function bindPhotosControls(){
 ['mapName','mapUrl','photoCaption','photoAlt'].forEach(id=>$('#'+id).addEventListener('input',()=>setFieldError(id)));
 $('#mapCancel').onclick=()=>$('#mapDialog').hidden=true;
 $('#mapSave').onclick=saveMap;
+$('#mapDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();saveMap();}});
 $('#photoEditCancel').onclick=()=>{$('#photoEditDialog').hidden=true;activePhotoFigure=null;};
 $('#photoEditSave').onclick=savePhotoMetadata;
+$('#photoEditDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();savePhotoMetadata();}});
 $('#photoViewerClose').onclick=()=>$('#photoViewer').hidden=true;
+$('#photoViewer').addEventListener('click',event=>{if(event.target===event.currentTarget)$('#photoViewer').hidden=true;});
 $('#photoInput').onchange=e=>{void attachPhotos(Array.from(e.target.files||[]));e.target.value='';};
 document.addEventListener('click',event=>{if(isOperationBusy())return;
 const photoMove=event.target.closest('[data-move-photo]');if(photoMove&&!photoMove.disabled){movePhoto(photoMove.closest('.schedule-photo'),Number(photoMove.dataset.movePhoto));return;}

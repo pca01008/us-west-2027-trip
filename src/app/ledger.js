@@ -156,6 +156,7 @@ function resetLedgerSelection(){editingCategoryId=null;editingExpenseId=null;}
 function bindLedgerControls(){
 $('#categoryCancel').onclick=()=>$('#categoryDialog').hidden=true;
 $('#categorySave').onclick=saveCategory;
+$('#categoryDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();saveCategory();}});
 ['categoryName','expenseEditName'].forEach(id=>$('#'+id).addEventListener('input',()=>setFieldError(id)));
 $('#settingsExchangeRate').addEventListener('input',()=>{settingsRateTouched=true;setFieldError('settingsExchangeRate');});
 $('#settingsExchangeRate').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();$('#ledgerSettingsClose').click();}});
@@ -163,6 +164,8 @@ $('#ledgerSettingsRateRevert').onclick=()=>{revertSettingsRate();$('#settingsExc
 $('#ledgerSettingsClose').onclick=()=>{if(isOperationBusy())return;requireEditor('ledger',()=>{const before=exchangeRate;if(!updateExchangeRate())return;$('#ledgerSettingsDialog').hidden=true;if(before===exchangeRate)updateDirtyState();resetInactivityTimer();});};
 $('#expenseEditCancel').onclick=()=>{$('#expenseDialog').hidden=true;editingExpenseId=null;expenseEditInput=emptyExpenseInput();};
 $('#expenseEditSave').onclick=saveExpenseChanges;
+$('#expenseDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input')){event.preventDefault();saveExpenseChanges();}});
+document.addEventListener('keydown',event=>{if(isOperationBusy()||event.key!=='Enter'||event.isComposing)return;if(event.target.closest?.('.add-expense')&&event.target.matches('input')){event.preventDefault();addExpense();}});
 document.addEventListener('click',event=>{if(isOperationBusy())return;
 if(event.target.closest('#addExpense')){addExpense();return;}
 if(event.target.closest('#expenseCsvExport')){exportExpensesCsv();return;}

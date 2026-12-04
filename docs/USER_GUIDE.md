@@ -86,7 +86,7 @@ Draft-storage failure means recent edits may exist only in the current tab. Save
 - Photo description and alt text cannot be blank. Apply shows errors beside each invalid field and focuses the first; correcting a field clears its error.
 - Existence checks time out after 10 seconds; uploads/export downloads after 60 seconds per request. Cancel operation aborts requests and stops adding photos still being prepared. Already attached photos stay in the draft. Offline export fails if required photos cannot download; print/share falls back to their online URLs.
 - Document deletion does not immediately delete stored photo files, allowing earlier-version restoration.
-- Print/share photo viewers support Enter/Space, confined Tab/Shift+Tab, Esc/Close and focus return. While open, the background is inactive and scrolling is locked, including offline.
+- Print/share photo viewers support Enter/Space, confined Tab/Shift+Tab, Esc/Close/backdrop click and focus return. While open, the background is inactive and scrolling is locked, including offline. Live photo viewers also close on backdrop click and use a 44×44px close button.
 
 ## Ledger
 
@@ -114,7 +114,7 @@ The current trip uses KRW/USD. Other trips may show a different configured pair;
 
 Up to 50 saved versions retain notes. Version management fetches metadata first and loads only selected content for compare/preview/restore. Preview blocks editing and normal saving while retaining the original draft. Publishing historical content requires Restore confirmation.
 
-Find local agent additions in **버전 관리** by their `AI ·` note. Match **#** to the agent's receipt, then select **미리보기** to see that saved itinerary. With the latest itinerary on screen, select **비교** on the preceding version to inspect the addition. See [local agent setup](OPERATIONS.md#ai-itinerary-cli).
+Find local agent additions in **버전 관리** by their `AI ·` note. Match **#** to the agent's receipt, then select **미리보기** to see that saved itinerary. With the latest itinerary on screen, select **비교·복원** on the preceding version to inspect the addition. See [local agent setup](OPERATIONS.md#ai-itinerary-cli).
 
 Version, import and save-conflict comparisons show an event's old date → new date when it moves between days, including moves that preserve overall order.
 

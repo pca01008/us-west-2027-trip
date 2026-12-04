@@ -82,7 +82,7 @@ function createExportsController({$,$$,CONFIG,EXPORT_BASE_NAME,TRANSIENT_MARKUP_
       document.addEventListener('click',event=>{
         const img=event.target.closest?.('.schedule-photo:not(.map-capture) img');
         if(img)openViewer(img);
-        if(event.target.closest?.('#photoViewerClose'))closeViewer();
+        if(event.target.closest?.('#photoViewerClose')||event.target===q('#photoViewer'))closeViewer();
       });
       document.addEventListener('keydown',event=>{
         const viewer=q('#photoViewer');

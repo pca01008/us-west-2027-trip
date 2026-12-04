@@ -451,14 +451,25 @@ try {
       assert.equal(await page.evaluate(()=>window.__draftTest.isDirty()),false);
       await page.evaluate(()=>window.__draftTest.flushDraftPersistence());assert.equal(await stored(page),null);
       await page.locator('#versionsBtn').click();
-      await page.locator('.version-item').getByRole('button',{name:'복원',exact:true}).click();
+      await page.locator('.version-item').getByRole('button',{name:'비교·복원',exact:true}).click();
       await page.locator('#versionCompareRestore').click();
       await page.getByRole('button',{name:'취소',exact:true}).click();
       assert.equal(row.content.budgetKrw,987654);assert.equal(saveCalls,0);
+      // Switching to the latest remote revision on restore conflict closes both version dialogs.
+      row={...row,content:{...row.content,budgetKrw:555555},revision:3};
+      await page.locator('#versionCompareRestore').click();
+      await page.locator('#noticeDialog').getByRole('button',{name:'복원',exact:true}).click();
+      await page.locator('#noticeDialog').getByRole('button',{name:'최신본으로 전환',exact:true}).click();
+      await page.waitForFunction(()=>document.querySelector('#versionCompareDialog').hidden&&document.querySelector('#versionDialog').hidden&&!document.querySelector('main').inert);
+      assert.equal(await page.evaluate(()=>window.__draftTest.revision()),3);
+      assert.equal(await page.evaluate(()=>window.__draftTest.base().budgetKrw),555555);
+      await preview(page);
+      await page.locator('#versionsBtn').click();
+      await page.locator('.version-item').getByRole('button',{name:'비교·복원',exact:true}).click();
       await page.locator('#versionCompareRestore').click();
       await page.locator('#noticeDialog').getByRole('button',{name:'복원',exact:true}).click();
       await page.waitForFunction(()=>!document.body.classList.contains('previewing')&&!window.__draftTest.busy());
-      assert.equal(row.content.budgetKrw,0);assert.equal(row.revision,3);assert.equal(saveCalls,1);
+      assert.equal(row.content.budgetKrw,0);assert.equal(row.revision,4);assert.equal(saveCalls,2);
       assert.equal(await stored(page),null);
       await diagnostics.close(ctx);console.log(`Preview (${mobile?'mobile':'desktop'}): clean view and explicit restore confirmation passed.`);
     }
