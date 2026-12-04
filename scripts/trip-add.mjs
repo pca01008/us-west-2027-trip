@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import vm from 'node:vm';
 import { prepareItinerary } from './trip-add-document.mjs';
 import { runEditorHelper } from './trip-add-editor.mjs';
+import { printItineraryResult, publishItinerary } from './trip-add-publish.mjs';
 
 const root = new URL('../', import.meta.url);
 const configUrl = new URL('trip-config.js', root);
@@ -105,7 +106,12 @@ export function createTripApi(settings, { fetcher = fetch, accessToken } = {}) {
     let data;
     try { data = await response.json(); } catch { /* A malformed response cannot confirm success. */ }
     if (!response.ok) {
-      throw Object.assign(new Error('Supabase 요청에 실패했습니다. (HTTP ' + response.status + ')'), {
+      const errorMessage = accessToken && (response.status === 401 || data?.code === 'PGRST301')
+        ? '편집자 인증이 만료되었습니다. npm run trip:connect로 다시 연결해 주세요.'
+        : response.status === 403 || data?.code === '42501'
+          ? '해당 여행의 편집 권한이 없습니다. 편집자 계정을 확인해 주세요.'
+          : 'Supabase 요청에 실패했습니다. (HTTP ' + response.status + ')';
+      throw Object.assign(new Error(errorMessage), {
         status: response.status, code: typeof data?.code === 'string' ? data.code : undefined
       });
     }
@@ -120,6 +126,19 @@ export function createTripApi(settings, { fetcher = fetch, accessToken } = {}) {
       });
       if (!Array.isArray(rows) || rows.length > 1) throw new Error('여행 공유본 조회 결과가 올바르지 않습니다.');
       return validatePublished(rows[0]);
+    },
+    save(content, revision, note) {
+      if (!accessToken) throw new Error('일정 저장에는 편집자 세션이 필요합니다.');
+      return request('/rest/v1/rpc/save_trip_document', {}, {
+        p_trip_id: settings.tripId, p_content: content, p_expected_revision: revision, p_version_note: note
+      });
+    },
+    async readVersion(id) {
+      const rows = await request('/rest/v1/trip_document_versions', {
+        select: 'id,note,content', trip_id: 'eq.' + settings.tripId, id: 'eq.' + id
+      });
+      if (!Array.isArray(rows) || rows.length !== 1) throw new Error('해당 저장 버전을 찾을 수 없습니다.');
+      return rows[0];
     }
   };
 }
@@ -147,8 +166,16 @@ async function main(args) {
     return;
   }
   const event = parseRequest(args, settings.dates);
-  if (event.apply) throw new Error('현재 단계에서는 미리보기를 지원합니다.');
-  const published = await createTripApi(settings).readPublished();
+  const { readPublished } = createTripApi(settings);
+  if (event.apply) {
+    const result = await publishItinerary({
+      event, readPublished,
+      openWriter: async () => createTripApi(settings, { accessToken: await runEditorHelper(settings, 'Token') })
+    });
+    printItineraryResult(event, result);
+    return;
+  }
+  const published = await readPublished();
   const prepared = prepareItinerary(published.content, event);
   if (prepared.state === 'mismatch') throw new Error('같은 요청 ID의 일정 위치나 내용이 다릅니다. 웹 편집기에서 확인해 주세요.');
   const state = prepared.state === 'exact' ? '이미 있는 요청' : '미리보기';
