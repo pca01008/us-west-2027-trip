@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "trip:add": "node scripts/trip-add.mjs",
     "build": "node scripts/build-app.mjs",
     "build:check": "node scripts/build-app.mjs --check",
     "check": "node scripts/build-app.mjs --check && node scripts/check-project.mjs",
