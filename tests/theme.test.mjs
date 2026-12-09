@@ -131,7 +131,7 @@ test('테마의 본문·보조 글자·버튼·경고·링크 색은 대비 4.5:
   };
   for (const dark of [false, true]) {
     const roles = tokens(dark);
-    const pairs = [['--ink', '--paper'], ['--muted', '--surface-hover'], ['--on-accent', '--accent'], ['--warning-ink', '--warning-bg'], ['--link', '--link-bg'], ['--on-solid', '--solid'], ['--on-danger', '--danger-solid']];
+    const pairs = [['--ink', '--paper'], ['--muted', '--surface-hover'], ['--on-accent', '--accent'], ['--red', '--danger-bg'], ['--warning-ink', '--warning-bg'], ['--activity-ink', '--activity-bg'], ['--activity-ink', '--surface'], ['--link', '--link-bg'], ['--on-solid', '--solid'], ['--on-danger', '--danger-solid']];
     for (const [foreground, background] of pairs) {
       const fg = roles[foreground], bg = roles[background];
       const a = luminance(fg), b = luminance(bg);

@@ -252,8 +252,8 @@ try {
     for(let i=originalCount;i>0;i--)await page.locator('[data-check-action="up"]').nth(i).click();
     await page.locator('#checklistAdd').click();await page.locator('.checklist-text').last().fill('두 번째 새 항목');
     const items=await page.evaluate(()=>window.__prepTest.editorItems());
-    assert.equal(await page.locator('#checklistEditorRows input').first().isChecked(),false);
-    assert.equal(await page.locator('#checklistEditorRows input').last().isChecked(),false);
+    assert.equal(await page.locator('#checklistEditorRows input[type="checkbox"]').first().isChecked(),false);
+    assert.equal(await page.locator('#checklistEditorRows input[type="checkbox"]').last().isChecked(),false);
     // Simulate a conflicting server snapshot carrying checked flags for the new IDs.
     const stale=await page.evaluate(({state,items})=>window.__prepTest.patchChecklist(state,items.map(item=>({...item,checked:true}))),{state:row.content,items});
     conflict=doc=>{doc.content=stale;};
@@ -350,6 +350,40 @@ try {
   await page.reload();await page.waitForFunction(()=>!document.body.classList.contains('hydrating'));assert.equal(await page.locator('.prepday label>span').first().textContent(),'오프라인 문구 수정');assert.equal(await page.locator('.prepday input').first().isChecked(),true);
   await page.evaluate(()=>window.__prepTest.storageFailure());await page.locator('.prepday input').nth(1).click();await page.waitForFunction(()=>window.__prepTest.pending()===0);assert.equal(await page.locator('.prepday input').nth(1).isChecked(),false);
   console.log('Offline: local persistence/reload and storage failure rollback passed.');await diagnostics.close(context);
+  reset();
+  diagnostics.scenario('checklist deadlines, summary counts and temporary due sort');
+  {
+    const dueContext=await diagnostics.context(browser,{viewport:{width:1440,height:900},timezoneId:'Asia/Seoul'});
+    await dueContext.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+    const duePage=await dueContext.newPage();duePage.on('pageerror',error=>errors.push(error.message));
+    await duePage.goto(origin+'/?previewDate=2026-12-10T12:00:00%2B09:00');
+    await duePage.waitForFunction(()=>!document.body.classList.contains('hydrating'));
+    row.content=await duePage.evaluate(()=>window.__prepTest.captureState());
+    await duePage.locator('#editBtn').click();await duePage.locator('#checklistDialog').waitFor({state:'visible'});
+    await duePage.locator('.checklist-due-input').nth(0).fill('2026-12-18');
+    await duePage.locator('.checklist-due-input').nth(1).fill('2026-12-15');
+    await duePage.locator('.checklist-due-input').nth(2).fill('2026-12-08');
+    await duePage.locator('#checklistSave').click();await duePage.locator('#checklistDialog').waitFor({state:'hidden'});
+    assert.equal(await duePage.evaluate(()=>window.__prepTest.isDirty()),false);
+    const statuses=await duePage.locator('.prepday .checklist label').evaluateAll(labels=>labels.slice(0,4).map(l=>l.dataset.dueStatus));
+    assert.deepEqual(statuses,['ok','soon','overdue','tbd']);
+    const summaryText=await duePage.locator('.checklist-summary-counts').innerText();
+    assert.match(summaryText,/지남 1/);assert.match(summaryText,/임박 1/);assert.match(summaryText,/여유 1/);
+    const beforeSortOrder=await duePage.evaluate(()=>window.__prepTest.checklistItems(window.__prepTest.captureState()).map(item=>item.id));
+    await duePage.locator('.checklist-sort-btn').click();
+    assert.equal(await duePage.locator('.checklist-sort-btn').getAttribute('aria-pressed'),'true');
+    assert.equal(await duePage.evaluate(()=>window.__prepTest.isDirty()),false,'Temporary due sort does not dirty the document');
+    const visualOrders=await duePage.locator('.prepday .checklist label').evaluateAll(labels=>labels.slice(0,4).map(l=>Number(l.style.order)));
+    assert.ok(visualOrders[2]<visualOrders[1]&&visualOrders[1]<visualOrders[0]&&visualOrders[0]<visualOrders[3],'Overdue < soon < ok < tbd in temporary due sort');
+    assert.deepEqual(await duePage.evaluate(()=>window.__prepTest.checklistItems(window.__prepTest.captureState()).map(item=>item.id)),beforeSortOrder,'Saved order remains intact while temporarily sorted');
+    await duePage.locator('.checklist-sort-btn').click();
+    assert.equal(await duePage.locator('.checklist-sort-btn').getAttribute('aria-pressed'),'false');
+    await duePage.locator('#editBtn').click();await duePage.locator('[data-check-action="clear-due"]').nth(2).click();
+    await duePage.locator('#checklistSave').click();await duePage.locator('#checklistDialog').waitFor({state:'hidden'});
+    assert.equal(await duePage.locator('.prepday .checklist label').nth(2).getAttribute('data-due-status'),'tbd');
+    await diagnostics.close(dueContext);
+    console.log('Deadlines: status colors, summary counts, temporary due sort and clear-to-TBD passed.');
+  }
   assert.deepEqual(errors,[]);console.log('Screenshots:',output);
 } catch (error) {
   await diagnostics.fail(error);

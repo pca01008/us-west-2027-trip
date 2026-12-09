@@ -12,7 +12,8 @@ const modules = {
   timetable: ['timetable-core.js', 'createTimetableCore'],
   repository: ['trip-repository.js', 'createTripRepository'],
   currency: ['currency.js', 'createCurrencyPolicy'],
-  ledger: ['ledger-domain.js', 'createLedgerDomain']
+  ledger: ['ledger-domain.js', 'createLedgerDomain'],
+  checklist: ['checklist.js', 'createChecklistController']
 };
 
 // Evaluate the whole source without app HTML, DOM, storage or authentication.

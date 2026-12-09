@@ -141,7 +141,7 @@ The current site's navy/coral palette is the approved baseline (2026-10-25). Pro
 | Header | `--header-*`, `--canvas-glow-*` | Composed navy header, clocks, progress and page glow |
 | Ledger amount pairs | `--ledger-base`, `--ledger-quote` | Base amount followed by the teal quote amount in parentheses; expense rows and category totals |
 | Ledger totals | `--total-*` | Navy KRW and teal USD cards |
-| Status and links | `--red`, `--danger-*`, `--on-danger`, `--warning-*`, `--link-*`, `--link`, `--edit-bg`, `--overlay` | Errors, warnings, navigation and editing feedback |
+| Status and links | `--red`, `--danger-*`, `--on-danger`, `--warning-*`, `--link-*`, `--link`, `--edit-bg`, `--overlay` | Errors, warnings, checklist deadline bars/tints, navigation and editing feedback |
 | Timetable categories | `--activity-*`, `--food-*`, `--transit-*`, `--stay-*`, `--other-*` | Each category's line, background and text |
 
 Light defaults are followed by screen-only dark overrides in the same block. Print/share uses light colors. Header and total-card colors deliberately stay composed in both themes; do not invert them automatically. Legacy `--cream`, `--navy` and `--blue` names alias `--canvas`, `--heading-ink` and `--timeline-accent`; use the role names for new code. `--accent` and `--timeline-accent` intentionally differ: readable action red versus brighter timeline coral.
@@ -230,7 +230,9 @@ Itinerary/checklist markup is already complex DOM. Saving `<main>` as a string p
 
 View-mode checks call `requireEditor('checklist')`; canceled authentication restores the original checkbox. Authenticated saves patch stable IDs onto the latest document using revision checks, excluding other drafts. An outstanding PREP editor read cannot open the dialog after logout, cancellation, or a newer editor request. Offline checks remain local. [Usage](USER_GUIDE.md) is authoritative.
 
-`commitChecklistPatch` verifies ambiguous writes with one bounded public read: checkboxes match stable ID/value; list edits match ordered IDs/text/importance, allowing subsequent completion changes. Verified snapshots retain newer remote content and completion flags. Unverified outcomes retain confirmed local state/list inputs with an uncertain-result message, never automatically resending. Explicit retries skip an unchanged patch. Unrelated drafts/history remain private; differing remote content stays pending under the existing conflict baseline.
+`commitChecklistPatch` verifies ambiguous writes with one bounded public read: checkboxes match stable ID/value; list edits match ordered IDs/text/importance/due date, allowing subsequent completion changes. Verified snapshots retain newer remote content and completion flags. Unverified outcomes retain confirmed local state/list inputs with an uncertain-result message, never automatically resending. Explicit retries skip an unchanged patch. Unrelated drafts/history remain private; differing remote content stays pending under the existing conflict baseline.
+
+Checklist items optionally persist `data-check-due="YYYY-MM-DD"` on `.prepday .checklist label` (omitted when unset; validated to real calendar dates in `sanitizeMarkup()`). `refreshChecklistDeadlines()` renders transient `.checklist-summary-bar` counts, `.check-due` badges, `data-due-status` (`overdue`, `soon` within 7 days in `HOME_TIME_ZONE`, `ok`, `tbd`, `done`), and optional temporary CSS flex `order` sorting (`마감 임박순`) without mutating DOM order, `checks` indices, or dirty state. `captureState()` and `sanitizeMarkup()` strip transient deadline markup/attributes so saved snapshots remain canonical; `exportStaticHtml()` retains rendered summary counts and due badges while removing `.checklist-sort-btn`. `stateSummary()` and `buildDiff()` include due-date changes.
 
 <a id="currency-binding"></a>
 
