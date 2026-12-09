@@ -327,7 +327,7 @@ Timetable is a read-only projection. Start-only events have no inferred end; exp
 
 Settings rate input stays separate from the ledger until Apply and close, Enter, or Escape validates and applies it. Blur validates without applying; rendering preserves edited input. Invalid submission retains the input, shows a local alert and focuses the field. Revert rate restores the current rate without closing or undoing category edits. Rate parsing rejects decimal values that lose precision on JSON Number round trips; exact fractions and trailing zeros remain supported. Unchanged application leaves the rate timestamp/history untouched.
 
-Category name, edited expense name and map inputs use local `role="alert"` errors with `aria-describedby` and `aria-invalid`. Invalid submission focuses the first invalid field; input and reopening clear stale errors through `setFieldError()`.
+Category name, edited expense name and map inputs use local `role="alert"` errors with `aria-describedby` and `aria-invalid`. Invalid submission focuses the first invalid field; input and reopening clear stale errors through `setFieldError()`. `#checklistDialog` uses auto-sizing single-row textareas with header count/close and footer add/save controls, tracks focus on the moved row across button/keyboard/desktop-handle reordering, advances/adds on non-composing `Enter` (`Ctrl`/`Cmd+Enter` saves), and marks blank rows with `aria-invalid` until edited.
 
 <a id="media"></a>
 

@@ -1,4 +1,4 @@
-function createChecklistController({$,$$,OFFLINE_MODE,SCHEMA_VERSION,TRIP_ID,applyStatePreservingInputs,body,captureState,checkLabelText,clearDraftRecord,clone,documentSession,draftWorkflow,escapeHtml,fetchPublishedState,fingerprint,isOperationBusy,isRevisionConflict,isSaveInFlight,migratePublishedState,normalizeState,requireEditor,resetInactivityTimer,runtimeOptions,setStatus,showDialog,tripRepository,uid,updateDirtyState,updateEditableEmpty,writeDraftRecord,writePublicCache}) {
+function createChecklistController({$,$$,OFFLINE_MODE,SCHEMA_VERSION,TRIP_ID,applyStatePreservingInputs,body,captureState,checkLabelText,clearDraftRecord,clone,documentSession,draftWorkflow,escapeHtml,fetchPublishedState,fingerprint,iconSvg=()=>'',isOperationBusy,isRevisionConflict,isSaveInFlight,migratePublishedState,normalizeState,requireEditor,resetInactivityTimer,runtimeOptions,setStatus,showDialog,tripRepository,uid,updateDirtyState,updateEditableEmpty,writeDraftRecord,writePublicCache}) {
 const pendingChecks = new Map();
 const checkFeedback = new Map();
 let checklistQueue = Promise.resolve();
@@ -7,7 +7,11 @@ let checklistAuthPending = false;
 let checklistEditorBase = [];
 let checklistEditorItems = [];
 const newChecklistItemIds = new Set();
+const invalidChecklistItemIds = new Set();
 let checklistEditorSaving = false;
+let dragFromIndex = null;
+let dropTargetIndex = null;
+let dropPosition = 'before';
 
   // Patch the latest published snapshot by stable checklist ID, never a local
   // document draft. The existing revision-checked RPC makes each patch atomic.
@@ -144,8 +148,29 @@ let checklistEditorSaving = false;
   }
   function checklistEditorDirty(){return !$('#checklistDialog').hidden&&checklistShape(checklistEditorItems)!==checklistShape(checklistEditorBase);}
   let checklistOpenGeneration=0;
+  function syncChecklistTextareaHeight(textarea){
+    if(!textarea)return;
+    textarea.style.height='auto';
+    if(textarea.scrollHeight)textarea.style.height=textarea.scrollHeight+'px';
+  }
+  function syncChecklistEditorHeights(){
+    if($('#checklistDialog').hidden)return;
+    $$('#checklistEditorRows .checklist-text').forEach(syncChecklistTextareaHeight);
+  }
+  function clearChecklistDragState(){
+    dragFromIndex=null;dropTargetIndex=null;dropPosition='before';
+    $$('#checklistEditorRows .checklist-editor-row').forEach(row=>{row.classList.remove('is-dragging','drop-before','drop-after');row.draggable=false;});
+  }
+  function updateChecklistHeaderCount(){
+    const countEl=$('#checklistEditorCount');
+    if(!countEl)return;
+    const completed=checklistEditorItems.filter(item=>item.checked).length;
+    countEl.textContent='총 '+checklistEditorItems.length+'개 · 완료 '+completed;
+  }
   function closeChecklistEditor(){
     checklistOpenGeneration++;
+    invalidChecklistItemIds.clear();
+    clearChecklistDragState();
     $('#checklistDialog').hidden=true;
     syncChecklistControls();
   }
@@ -161,26 +186,67 @@ let checklistEditorSaving = false;
     }
     if(generation!==checklistOpenGeneration||!isCurrent())return false;
     checklistEditorBase=base;
-    checklistEditorItems=clone(checklistEditorBase);newChecklistItemIds.clear();
-    $('#checklistEditorError').textContent='';renderChecklistEditor();showDialog($('#checklistDialog'));syncChecklistControls();return true;
+    checklistEditorItems=clone(checklistEditorBase);newChecklistItemIds.clear();invalidChecklistItemIds.clear();clearChecklistDragState();
+    $('#checklistEditorError').textContent='';renderChecklistEditor();showDialog($('#checklistDialog'));syncChecklistEditorHeights();requestAnimationFrame(syncChecklistEditorHeights);syncChecklistControls();return true;
   }
-  function renderChecklistEditor() {
-    $('#checklistEditorRows').innerHTML=checklistEditorItems.map((item,index)=>'<div class="checklist-editor-row"><input type="checkbox" disabled aria-label="완료 상태"'+(item.checked?' checked':'')+'><textarea class="checklist-text" rows="2" data-check-index="'+index+'" aria-label="항목 '+(index+1)+'" placeholder="새 체크 항목">'+escapeHtml(item.text)+'</textarea><div class="checklist-row-actions"><button type="button" data-check-action="up" data-index="'+index+'" aria-label="위로 이동"'+(index===0?' disabled':'')+'>↑</button><button type="button" data-check-action="down" data-index="'+index+'" aria-label="아래로 이동"'+(index===checklistEditorItems.length-1?' disabled':'')+'>↓</button><button type="button" data-check-action="delete" data-index="'+index+'">삭제</button></div></div>').join('');
+  function renderChecklistEditor({scrollTop,scrollToBottom=false,focusSelector=null,ensureVisible=false}={}) {
+    const rowsBox=$('#checklistEditorRows');
+    updateChecklistHeaderCount();
+    rowsBox.innerHTML=checklistEditorItems.length?checklistEditorItems.map((item,index)=>{
+      const invalid=invalidChecklistItemIds.has(item.id);
+      return '<div class="checklist-editor-row'+(item.checked?' is-completed':'')+(invalid?' is-invalid':'')+'" data-check-index="'+index+'" data-item-id="'+escapeHtml(item.id)+'"><button type="button" class="checklist-drag-handle" tabindex="-1" aria-hidden="true" title="끌어서 순서 변경">'+iconSvg('grip')+'</button><input type="checkbox" disabled aria-label="완료 상태"'+(item.checked?' checked':'')+'><div class="checklist-input-wrap"><textarea class="checklist-text" rows="1" data-check-index="'+index+'" aria-label="항목 '+(index+1)+'" aria-invalid="'+(invalid?'true':'false')+'" placeholder="새 체크 항목">'+escapeHtml(item.text)+'</textarea>'+(item.checked?'<span class="checklist-done-badge">완료</span>':'')+'</div><div class="checklist-row-actions"><button type="button" class="checklist-row-btn" data-check-action="up" data-index="'+index+'" aria-label="위로 이동" title="위로 이동 (Alt+↑)"'+(index===0?' disabled':'')+'>'+iconSvg('up')+'</button><button type="button" class="checklist-row-btn" data-check-action="down" data-index="'+index+'" aria-label="아래로 이동" title="아래로 이동 (Alt+↓)"'+(index===checklistEditorItems.length-1?' disabled':'')+'>'+iconSvg('down')+'</button><button type="button" class="checklist-row-btn delete" data-check-action="delete" data-index="'+index+'">삭제</button></div></div>';
+    }).join(''):'<div class="checklist-editor-empty">체크 항목이 없습니다. 아래 <strong>항목 추가</strong> 버튼으로 새 항목을 추가해 주세요.</div>';
+    syncChecklistEditorHeights();
+    if(scrollToBottom)rowsBox.scrollTop=rowsBox.scrollHeight;
+    else if(typeof scrollTop==='number')rowsBox.scrollTop=scrollTop;
+    if(focusSelector){
+      const target=rowsBox.querySelector(focusSelector)||$('#checklistDialog').querySelector(focusSelector);
+      if(target){
+        target.focus({preventScroll:typeof scrollTop==='number'&&!ensureVisible});
+        if(scrollToBottom||ensureVisible)target.scrollIntoView({block:'nearest'});
+      }
+    }
+  }
+  function moveChecklistItem(fromIndex,toIndex,{focusAction='',focusText=false}={}){
+    if(checklistEditorSaving||fromIndex===toIndex||fromIndex<0||toIndex<0||fromIndex>=checklistEditorItems.length||toIndex>=checklistEditorItems.length)return;
+    const rowsBox=$('#checklistEditorRows'),scrollTop=rowsBox?.scrollTop??0;
+    const [moved]=checklistEditorItems.splice(fromIndex,1);
+    checklistEditorItems.splice(toIndex,0,moved);
+    let focusSelector=null;
+    if(focusText)focusSelector='.checklist-text[data-check-index="'+toIndex+'"]';
+    else if(focusAction){
+      const atBoundary=(focusAction==='up'&&toIndex===0)||(focusAction==='down'&&toIndex===checklistEditorItems.length-1);
+      const targetAction=atBoundary?(focusAction==='up'?'down':'up'):focusAction;
+      focusSelector='[data-check-action="'+targetAction+'"][data-index="'+toIndex+'"]';
+    }
+    renderChecklistEditor({scrollTop,focusSelector,ensureVisible:true});
+    resetInactivityTimer();
   }
   function addChecklistItem() {
     if(checklistEditorSaving||$('#checklistDialog').hidden)return;
     let id;do{id=uid('check');}while(checklistEditorItems.some(item=>item.id===id));
     newChecklistItemIds.add(id);checklistEditorItems.push({id,text:'',checked:false});
-    renderChecklistEditor();
-    const row=$$('#checklistEditorRows .checklist-editor-row').at(-1),checkbox=row.querySelector('input[type="checkbox"]');
-    checkbox.defaultChecked=false;checkbox.checked=false;row.querySelector('.checklist-text').focus();
+    const lastIndex=checklistEditorItems.length-1;
+    renderChecklistEditor({scrollToBottom:true,focusSelector:'.checklist-text[data-check-index="'+lastIndex+'"]',ensureVisible:true});
+    const row=$$('#checklistEditorRows .checklist-editor-row').at(-1),checkbox=row?.querySelector('input[type="checkbox"]');
+    if(checkbox){checkbox.defaultChecked=false;checkbox.checked=false;}
+    resetInactivityTimer();
   }
   async function saveChecklistEditor() {
     if(checklistEditorSaving)return;
     const items=checklistEditorItems.map(item=>({...item,text:item.text.trim()}));
-    if(items.some(item=>!item.text)){$('#checklistEditorError').textContent='빈 항목을 입력하거나 삭제해 주세요.';return;}
+    const emptyItems=items.filter(item=>!item.text);
+    if(emptyItems.length){
+      invalidChecklistItemIds.clear();
+      emptyItems.forEach(item=>invalidChecklistItemIds.add(item.id));
+      $('#checklistEditorError').textContent='빈 항목을 입력하거나 삭제해 주세요.';
+      const firstEmpty=items.findIndex(item=>!item.text);
+      renderChecklistEditor({focusSelector:'.checklist-text[data-check-index="'+firstEmpty+'"]',ensureVisible:true});
+      return;
+    }
+    invalidChecklistItemIds.clear();
     if(checklistShape(items)===checklistShape(checklistEditorBase)){$('#checklistDialog').hidden=true;syncChecklistControls();return;}
-    checklistEditorSaving=true;$('#checklistSave').textContent='저장 중…';
+    checklistEditorSaving=true;$('#checklistSave').textContent='저장 중…';clearChecklistDragState();
     $$('#checklistDialog button,#checklistDialog .checklist-text').forEach(el=>el.disabled=true);
     try{
       let publishedItems;
@@ -201,7 +267,7 @@ let checklistEditorSaving = false;
       if(error.uncertain)newChecklistItemIds.clear();
       $('#checklistEditorError').textContent=error.uncertain||/다른 곳|브라우저/.test(error.message||'')?error.message:'저장 실패 · 다시 시도해 주세요.';
     }
-    finally{checklistEditorSaving=false;$('#checklistSave').textContent='저장';$('#checklistSave').disabled=false;$('#checklistCancel').disabled=false;$('#checklistAdd').disabled=false;renderChecklistEditor();syncChecklistControls();resetInactivityTimer();}
+    finally{checklistEditorSaving=false;$('#checklistSave').textContent='저장';$('#checklistSave').disabled=false;$('#checklistCancel').disabled=false;$('#checklistAdd').disabled=false;if($('#checklistClose'))$('#checklistClose').disabled=false;renderChecklistEditor();syncChecklistControls();resetInactivityTimer();}
   }
 
   function decorateChecklist() {
@@ -225,9 +291,98 @@ document.addEventListener('change',async event=>{if(event.target.matches('.prepd
 document.addEventListener('click',event=>{if((pendingChecks.size||checklistSaving)&&event.target.closest('.editor-bar')){event.preventDefault();event.stopImmediatePropagation();}},true);
 $('#checklistAdd').onclick=addChecklistItem;
 $('#checklistCancel').onclick=()=>{if(!checklistEditorSaving)closeChecklistEditor();};
+if($('#checklistClose'))$('#checklistClose').onclick=()=>{if(!checklistEditorSaving)closeChecklistEditor();};
 $('#checklistSave').onclick=()=>void saveChecklistEditor();
-$('#checklistEditorRows').addEventListener('input',event=>{const index=Number(event.target.dataset.checkIndex);if(event.target.matches('.checklist-text')&&checklistEditorItems[index])checklistEditorItems[index].text=event.target.value;resetInactivityTimer();});
-$('#checklistEditorRows').addEventListener('click',event=>{const button=event.target.closest('[data-check-action]');if(!button||button.disabled)return;const index=Number(button.dataset.index),action=button.dataset.checkAction;if(action==='delete')checklistEditorItems.splice(index,1);else{const next=index+(action==='up'?-1:1);[checklistEditorItems[index],checklistEditorItems[next]]=[checklistEditorItems[next],checklistEditorItems[index]];}renderChecklistEditor();const rows=$$('#checklistEditorRows .checklist-editor-row');rows[Math.min(index,rows.length-1)]?.querySelector('.checklist-text')?.focus();});
+$('#checklistDialog').addEventListener('keydown',event=>{
+  if(event.isComposing||checklistEditorSaving||$('#checklistDialog').hidden)return;
+  if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();void saveChecklistEditor();return;}
+  const textarea=event.target.closest?.('.checklist-text');
+  if(!textarea)return;
+  const index=Number(textarea.dataset.checkIndex);
+  if(event.key==='Enter'&&!event.shiftKey&&!event.altKey&&!event.ctrlKey&&!event.metaKey){
+    event.preventDefault();
+    if(index<checklistEditorItems.length-1){
+      const next=$('#checklistEditorRows .checklist-text[data-check-index="'+(index+1)+'"]');
+      next?.focus();next?.scrollIntoView({block:'nearest'});
+    }else addChecklistItem();
+    return;
+  }
+  if(event.altKey&&(event.key==='ArrowUp'||event.key==='ArrowDown')){
+    event.preventDefault();
+    moveChecklistItem(index,index+(event.key==='ArrowUp'?-1:1),{focusText:true});
+  }
+});
+$('#checklistEditorRows').addEventListener('input',event=>{
+  const textarea=event.target.closest?.('.checklist-text');
+  if(!textarea)return;
+  const index=Number(textarea.dataset.checkIndex),item=checklistEditorItems[index];
+  if(item){
+    item.text=textarea.value;
+    if(item.text.trim()&&invalidChecklistItemIds.has(item.id)){
+      invalidChecklistItemIds.delete(item.id);
+      textarea.setAttribute('aria-invalid','false');
+      textarea.closest('.checklist-editor-row')?.classList.remove('is-invalid');
+      if(!invalidChecklistItemIds.size&&/빈 항목/.test($('#checklistEditorError').textContent||''))$('#checklistEditorError').textContent='';
+    }
+  }
+  syncChecklistTextareaHeight(textarea);
+  resetInactivityTimer();
+});
+$('#checklistEditorRows').addEventListener('click',event=>{
+  const button=event.target.closest('[data-check-action]');
+  if(!button||button.disabled||checklistEditorSaving)return;
+  const index=Number(button.dataset.index),action=button.dataset.checkAction;
+  if(action==='delete'){
+    const rowsBox=$('#checklistEditorRows'),scrollTop=rowsBox?.scrollTop??0;
+    const [removed]=checklistEditorItems.splice(index,1);
+    if(removed)invalidChecklistItemIds.delete(removed.id);
+    const nextIndex=Math.min(index,checklistEditorItems.length-1);
+    renderChecklistEditor({scrollTop,focusSelector:nextIndex>=0?'.checklist-text[data-check-index="'+nextIndex+'"]':'#checklistAdd'});
+    resetInactivityTimer();
+    return;
+  }
+  moveChecklistItem(index,index+(action==='up'?-1:1),{focusAction:action});
+});
+$('#checklistEditorRows').addEventListener('pointerdown',event=>{
+  if(checklistEditorSaving)return;
+  const handle=event.target.closest('.checklist-drag-handle');
+  if(!handle)return;
+  const row=handle.closest('.checklist-editor-row');
+  if(row)row.draggable=true;
+});
+document.addEventListener('pointerup',()=>{if(dragFromIndex===null)$$('#checklistEditorRows .checklist-editor-row[draggable="true"]').forEach(row=>{row.draggable=false;});});
+document.addEventListener('pointercancel',()=>{if(dragFromIndex===null)$$('#checklistEditorRows .checklist-editor-row[draggable="true"]').forEach(row=>{row.draggable=false;});});
+$('#checklistEditorRows').addEventListener('dragstart',event=>{
+  const row=event.target.closest('.checklist-editor-row');
+  if(!row||!row.draggable||checklistEditorSaving){event.preventDefault();return;}
+  dragFromIndex=Number(row.dataset.checkIndex);
+  row.classList.add('is-dragging');
+  if(event.dataTransfer){event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',String(dragFromIndex));}
+});
+$('#checklistEditorRows').addEventListener('dragover',event=>{
+  if(dragFromIndex===null)return;
+  event.preventDefault();
+  if(event.dataTransfer)event.dataTransfer.dropEffect='move';
+  const row=event.target.closest('.checklist-editor-row');
+  if(!row)return;
+  const rect=row.getBoundingClientRect(),pos=(event.clientY-rect.top)<rect.height/2?'before':'after',idx=Number(row.dataset.checkIndex);
+  $$('#checklistEditorRows .checklist-editor-row.drop-before,#checklistEditorRows .checklist-editor-row.drop-after').forEach(el=>el.classList.remove('drop-before','drop-after'));
+  if(idx!==dragFromIndex){row.classList.add(pos==='before'?'drop-before':'drop-after');dropTargetIndex=idx;dropPosition=pos;}
+  else dropTargetIndex=null;
+});
+$('#checklistEditorRows').addEventListener('drop',event=>{
+  if(dragFromIndex===null)return;
+  event.preventDefault();
+  const from=dragFromIndex,target=dropTargetIndex,pos=dropPosition;
+  clearChecklistDragState();
+  if(target===null||target===from)return;
+  let insertAt=target;
+  if(from<target)insertAt-=1;
+  if(pos==='after')insertAt+=1;
+  moveChecklistItem(from,insertAt);
+});
+$('#checklistEditorRows').addEventListener('dragend',clearChecklistDragState);
+window.addEventListener('resize',syncChecklistEditorHeights);
 document.addEventListener('click',event=>{const retry=event.target.closest('[data-retry-check]');if(!retry)return;const item=checkFeedback.get(retry.dataset.retryCheck);if(item)void authorizeCheck(retry.dataset.retryCheck,item.value);});
 }
 

@@ -109,10 +109,56 @@ try {
     // Content editing uses distinct text inputs and disabled completion controls.
     await page.locator('#editBtn').click();await page.locator('#checklistDialog').waitFor({state:'visible'});
     assert.equal(await page.locator('#checklistEditorRows input[type="checkbox"]').first().isDisabled(),true);
+    const editorMetrics=await page.evaluate(()=>{
+      const card=document.querySelector('.checklist-editor-card'),ta=document.querySelector('.checklist-text'),handle=document.querySelector('.checklist-drag-handle'),btn=document.querySelector('.checklist-row-btn'),closeBtn=document.querySelector('#checklistClose');
+      return {
+        cardWidth:card.getBoundingClientRect().width,
+        rows:ta.rows,
+        resize:getComputedStyle(ta).resize,
+        fontSize:parseFloat(getComputedStyle(ta).fontSize),
+        handleDisplay:getComputedStyle(handle).display,
+        btnHeight:btn.getBoundingClientRect().height,
+        closeHeight:closeBtn.getBoundingClientRect().height,
+        countText:document.querySelector('#checklistEditorCount').textContent
+      };
+    });
+    assert.equal(editorMetrics.rows,1);assert.equal(editorMetrics.resize,'none');assert.match(editorMetrics.countText,/총 \d+개 · 완료 \d+/);
+    if(mobile){
+      assert.equal(editorMetrics.handleDisplay,'none');assert.ok(editorMetrics.fontSize>=16);assert.ok(editorMetrics.btnHeight>=44);assert.ok(editorMetrics.closeHeight>=44);
+    }else{
+      assert.ok(editorMetrics.cardWidth>=700,'Desktop checklist editor uses wider modal');assert.notEqual(editorMetrics.handleDisplay,'none');assert.equal(editorMetrics.fontSize,14);
+    }
     const beforeItems=await page.evaluate(()=>window.__prepTest.checklistItems(window.__prepTest.captureState()));
     await page.locator('.checklist-text').first().fill('여권 확인 완료');
     await page.locator('[data-check-action="down"]').first().click();
+    assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('data-check-action')),'down','Reorder click keeps focus on moved row');
+    assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('data-index')),'1');
     assert.equal(await page.locator('#checklistEditorRows input[type="checkbox"]').nth(1).isChecked(),true);
+    if(!mobile){
+      await page.locator('.checklist-text').nth(1).focus();
+      await page.keyboard.press('Alt+ArrowUp');
+      assert.equal(await page.locator('.checklist-text').first().inputValue(),'여권 확인 완료');
+      await page.keyboard.press('Alt+ArrowDown');
+      assert.equal(await page.locator('.checklist-text').nth(1).inputValue(),'여권 확인 완료');
+      // Drag-and-drop via handle reorders rows and restores non-draggable state.
+      await page.evaluate(()=>{
+        const rows=document.querySelectorAll('#checklistEditorRows .checklist-editor-row');
+        const from=rows[1],to=rows[0],handle=from.querySelector('.checklist-drag-handle');
+        handle.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+        assertDrag: {
+          if(!from.draggable)throw new Error('Handle did not enable dragging');
+        }
+        const dt=new DataTransfer();
+        from.dispatchEvent(new DragEvent('dragstart',{bubbles:true,cancelable:true,dataTransfer:dt}));
+        const rect=to.getBoundingClientRect();
+        to.dispatchEvent(new DragEvent('dragover',{bubbles:true,cancelable:true,clientY:rect.top+2,dataTransfer:dt}));
+        to.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));
+        from.dispatchEvent(new DragEvent('dragend',{bubbles:true}));
+      });
+      assert.equal(await page.locator('.checklist-text').first().inputValue(),'여권 확인 완료');
+      assert.equal(await page.locator('#checklistEditorRows .checklist-editor-row').first().evaluate(el=>el.draggable),false);
+      await page.locator('[data-check-action="down"]').first().click();
+    }
     await page.locator('#checklistAdd').click();await page.locator('.checklist-text').last().fill('새 준비물');
     assert.equal(await page.locator('#checklistEditorRows input[type="checkbox"]').last().isChecked(),false);
     await page.locator('input[name=themePreference][value=dark]').evaluate(el=>{el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}));});
@@ -127,7 +173,7 @@ try {
     const savedShape=JSON.stringify(afterItems);await page.locator('#editBtn').click();await page.locator('.checklist-text').first().fill('취소할 내용');await page.keyboard.press('Escape');
     assert.equal(await page.locator('#checklistDialog').isVisible(),false);assert.equal(await check(0).isEnabled(),true);
     assert.equal(await page.evaluate(()=>JSON.stringify(window.__prepTest.checklistItems(window.__prepTest.captureState()))),savedShape);
-    await page.locator('#editBtn').click();await page.locator('#checklistAdd').click();await page.locator('#checklistSave').click();assert.match(await page.locator('#checklistEditorError').innerText(),/빈 항목/);await page.locator('#checklistCancel').click();
+    await page.locator('#editBtn').click();await page.locator('#checklistAdd').click();await page.locator('#checklistSave').click();assert.match(await page.locator('#checklistEditorError').innerText(),/빈 항목/);assert.equal(await page.locator('.checklist-text').last().getAttribute('aria-invalid'),'true');assert.equal(await page.evaluate(()=>document.activeElement===Array.from(document.querySelectorAll('.checklist-text')).at(-1)),true);await page.locator('.checklist-text').last().fill('입력 복구');assert.equal(await page.locator('.checklist-text').last().getAttribute('aria-invalid'),'false');assert.equal(await page.locator('#checklistEditorError').innerText(),'');await page.locator('#checklistClose').click();assert.equal(await page.locator('#checklistDialog').isVisible(),false);
     // Save failure keeps the list editor and entered values available for retry.
     await page.locator('#editBtn').click();await page.locator('.checklist-text').last().fill('수정 후 재시도');failures=1;await page.locator('#checklistSave').click();
     await page.waitForFunction(()=>document.querySelector('#checklistEditorError').textContent.includes('저장 실패'));assert.equal(await page.locator('.checklist-text').last().inputValue(),'수정 후 재시도');
