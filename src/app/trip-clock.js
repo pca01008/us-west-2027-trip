@@ -1,4 +1,4 @@
-function createClocksController({$,CONFIG,DESTINATION_REFERENCE_LABEL,DESTINATION_TIME_ZONE,HOME_REFERENCE_LABEL,HOME_TIME_ZONE,PREVIEW_NOW,TRIP_DAYS,TRIP_END,TRIP_FIRST_DATE,TRIP_LAST_DATE,TRIP_START,VISITOR_TIME_ZONE,configEscape,rememberScheduleDay}) {
+function createClocksController({$,CONFIG,DESTINATION_REFERENCE_LABEL,DESTINATION_TIME_ZONE,HOME_REFERENCE_LABEL,HOME_TIME_ZONE,PREVIEW_NOW,TRIP_DAYS,TRIP_END,TRIP_FIRST_DATE,TRIP_LAST_DATE,TRIP_START,VISITOR_TIME_ZONE,configEscape,onProgressTick,rememberScheduleDay}) {
 
   function dateKeyNumber(dateKey) { return Date.parse(dateKey+'T00:00:00Z')/86400000; }
   function zonedDateNumber(timestamp,timeZone) { return dateKeyNumber(zonedDateKey(timestamp,timeZone)); }
@@ -25,6 +25,7 @@ function createClocksController({$,CONFIG,DESTINATION_REFERENCE_LABEL,DESTINATIO
     }
     fill.style.width = percent + '%';
     track?.setAttribute('aria-valuenow', String(Math.round(percent)));
+    onProgressTick?.();
   }
 
   function zonedParts(timestamp,timeZone) {

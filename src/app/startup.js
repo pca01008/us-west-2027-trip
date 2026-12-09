@@ -45,6 +45,7 @@ drawExpenseInput:(...args)=>drawExpenseInput(...args),
 entryPending:()=>expenseEntryPending(),
 hashText:(...args)=>hashText(...args),
 normalizeCategories:(...args)=>normalizeCategories(...args),
+normalizeCheckDue:(...args)=>normalizeCheckDue(...args),
 normalizeExpenses:(...args)=>normalizeExpenses(...args),
 pendingCheckBefore:id=>pendingCheckBefore(id),
 readEntryBuffer:()=>captureExpenseBuffer(),
@@ -102,7 +103,9 @@ let {drawExpenseInput,handleExpenseInput,configureCurrencyLabels,getCategory,set
 
 const checklistController=createChecklistController({$:$,
 $$:$$,
+HOME_TIME_ZONE:HOME_TIME_ZONE,
 OFFLINE_MODE:OFFLINE_MODE,
+PREVIEW_NOW:PREVIEW_NOW,
 SCHEMA_VERSION:SCHEMA_VERSION,
 TRIP_ID:TRIP_ID,
 applyStatePreservingInputs:(...args)=>applyStatePreservingInputs(...args),
@@ -111,6 +114,7 @@ captureState:(...args)=>captureState(...args),
 checkLabelText:(...args)=>checkLabelText(...args),
 clearDraftRecord:(...args)=>clearDraftRecord(...args),
 clone:(...args)=>clone(...args),
+dateKeyNumber:(...args)=>dateKeyNumber(...args),
 documentSession:documentSession,
 draftWorkflow:draftWorkflow,
 escapeHtml:(...args)=>escapeHtml(...args),
@@ -121,6 +125,7 @@ isOperationBusy:(...args)=>isOperationBusy(...args),
 isRevisionConflict:(...args)=>isRevisionConflict(...args),
 isSaveInFlight:(...args)=>isSaveInFlight(...args),
 migratePublishedState:(...args)=>migratePublishedState(...args),
+normalizeCheckDue:(...args)=>normalizeCheckDue(...args),
 normalizeState:(...args)=>normalizeState(...args),
 requireEditor:(...args)=>requireEditor(...args),
 resetInactivityTimer:(...args)=>resetInactivityTimer(...args),
@@ -132,8 +137,9 @@ uid:(...args)=>uid(...args),
 updateDirtyState:(...args)=>updateDirtyState(...args),
 updateEditableEmpty:(...args)=>updateEditableEmpty(...args),
 writeDraftRecord:(...args)=>writeDraftRecord(...args),
-writePublicCache:(...args)=>writePublicCache(...args)});
-let {checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls}=checklistController;
+writePublicCache:(...args)=>writePublicCache(...args),
+zonedDateKey:(...args)=>zonedDateKey(...args)});
+let {checklistItems,checklistShape,patchCheck,patchChecklist,syncChecklistControls,renderCheckFeedback,refreshChecklistDeadlines,commitChecklistPatch,authorizeCheck,requestCheckToggle,queueCheck,checklistEditorDirty,openChecklistEditor,closeChecklistEditor,renderChecklistEditor,addChecklistItem,saveChecklistEditor,decorateChecklist,pendingCheckCount,pendingCheckBefore,isChecklistSaving,isChecklistEditorSaving,checklistEditorSnapshot,bindChecklistControls}=checklistController;
 
 const scheduleController=createScheduleController({$:$,
 $$:$$,
@@ -273,6 +279,7 @@ TRIP_LAST_DATE:TRIP_LAST_DATE,
 TRIP_START:TRIP_START,
 VISITOR_TIME_ZONE:VISITOR_TIME_ZONE,
 configEscape:(...args)=>configEscape(...args),
+onProgressTick:()=>refreshChecklistDeadlines(),
 rememberScheduleDay:(...args)=>rememberScheduleDay(...args)});
 let {dateKeyNumber,zonedDateNumber,updateTripProgress,zonedParts,zonedDateKey,timeZoneOffsetMinutes,updateWorldClocks,selectInitialTab,startTripClocks,disposeTripClocks}=clocksController;
 

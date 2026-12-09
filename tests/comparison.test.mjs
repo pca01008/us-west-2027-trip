@@ -49,3 +49,13 @@ test('photo captions, alt text, order, additions and deletions remain visible',(
     assert.deepEqual(Array.from(api.compareSummaries(before,after)[0].items),['a 사진 구성·순서·설명 변경']);
   }
 });
+
+test('checklist due-date additions, changes and clears appear in comparison diffs',()=>{
+  const base={days:['first','second'],schedules:[],checks:[{id:'c1',text:'여권 확인',important:false,due:'',checked:false}],expenses:[],categories:[],exchangeRate:1450};
+  const dated=structuredClone(base);dated.checks[0].due='2026-12-15';
+  const added=structuredClone(dated);added.checks.push({id:'c2',text:'ESTA 신청',important:false,due:'2026-12-20',checked:false});
+  assert.deepEqual(Array.from(api.compareSummaries(base,dated)[0].items),['여권 확인 마감 기한: 미정 → 2026-12-15']);
+  assert.deepEqual(Array.from(api.compareSummaries(dated,base)[0].items),['여권 확인 마감 기한: 2026-12-15 → 미정']);
+  assert.deepEqual(Array.from(api.compareSummaries(dated,added)[0].items),['항목 추가: ESTA 신청 (마감 2026-12-20)']);
+  assert.equal(api.compareSummaries(dated,structuredClone(dated)).length,0);
+});
