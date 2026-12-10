@@ -34,11 +34,12 @@ Before first using both, close browser/installed-app windows and reopen online. 
 
 Viewing requires no login; editing requires a designated Supabase editor account. Login distinguishes password errors from server connection failures. Retry later after connection failures; failed login does not delete drafts.
 
-- Choose itinerary, PREP, or ledger in the fixed left sidebar on desktop (1024px and wider), or bottom navigation on smaller screens.
+- Choose itinerary, PREP, or ledger in the fixed left sidebar on desktop (1024px and wider — including trip summary, D-day, live section counts, and status), or bottom navigation on smaller screens.
 - The initial screen uses the device date: PREP before travel, that day's itinerary during travel, ledger afterward.
 - Date selection and daily itinerary/timetable controls appear only in itinerary. Selected day/view survive menu changes in the current session. Opening itinerary before/after travel initially selects day one. Date tabs support arrows, Home, and End.
 - Navigation preserves edits and expense inputs. Clock/shared-document updates preserve the selected menu/day.
-- The header shows travel dates and Seoul and US West clocks with an automatic offset. On phones, the theme button sits beside the title to bring task controls higher on the opening screen.
+- The header shows the trip title, prominent D-day status pill (with a progress bar during active travel), travel dates/route, and Seoul/US West clocks with an automatic offset. On phones, the theme button sits beside the title to bring task controls higher on the opening screen.
+- Secondary actions (**편집본 불러오기**, **내보내기**, **버전 관리**, and **로그아웃** when signed in) are grouped in the **도구** dropdown in the action bar; closing a dialog launched from it returns focus to **도구**. On narrow phones (`<= 520px`), dialogs open as bottom sheets.
 
 ## Editing, drafts, and sign-out
 
@@ -58,17 +59,18 @@ Draft-storage failure means recent edits may exist only in the current tab. Save
 
 ## PREP checklist
 
+- A progress header shows completed/total counts, completion percentage, and remaining items; in default order, group headers distinguish **완료됨** and **남은 준비** items while preserving completion order.
+- A summary strip below the progress header shows current deadline counts (`지남`, `임박`, `여유`, `미정`, `완료`) and a **마감 임박순** toggle for temporary deadline-priority sorting (without changing the saved order or dirtying the document; group headers hide while sorted by deadline). Print/share copies keep the summary counts and due labels while omitting the sort button.
+- Each item shows a left status bar and due label calculated against the trip's home time zone: overdue (red bar and tint), due within 7 days including D-DAY (amber bar and tint), comfortable (green bar), unset (`기한 미정`, muted), and completed (muted, line-through).
 - Toggle completion in view mode. Authentication precedes immediate public saving. Completed items move into the completed group; unchecked items move to the top of the incomplete group. Rejected saves restore the original state and offer Retry.
 - Edit list adds/edits/deletes items, sets or clears (`미정`) per-item due dates, and reorders with up/down buttons, `Alt+Up`/`Down`, or desktop drag handles. Pressing `Enter` (outside IME composition) moves to the next item or adds one at the end, `Ctrl`/`Cmd+Enter` saves, and blank items are highlighted and focused on save. Dialog Save updates the server immediately. New items start incomplete; Close/Cancel/Esc discards list edits. Checklist saves do not publish other itinerary/ledger drafts.
-- Each item shows a left status bar and due label calculated against the trip's home time zone: overdue (red bar and tint), due within 7 days including D-DAY (amber bar and tint), comfortable (green bar), unset (`기한 미정`, muted), and completed (muted, line-through).
-- The summary strip above the list shows current counts (`지남`, `임박`, `여유`, `미정`, `완료`) and a `마감 임박순` toggle for temporary deadline-priority sorting without changing the saved order. Print/share copies keep the summary counts and due labels while omitting the sort button.
 - Offline completion/list edits save in the current browser. Import the working copy and save online to publish them.
 - Checklist saving remains available with deferred draft recovery. The deferred draft remains recoverable after refresh.
 - After a timeout or lost response, the app checks the latest document. Verified changes show Saved; otherwise Save result needs checking keeps the last confirmed checkbox or entered list edits. Reconnect and Retry; an already reflected operation creates no extra version. Other drafts remain private.
 
 ## Itinerary and time input
 
-- Events form a timeline of times, lines, markers, and cards. Editing supports per-event photos and HTTPS map links.
+- Events form a timeline of times, lines, category-colored markers, and cards with a view-mode category badge. Editing supports per-event photos and HTTPS map links, places reorder/delete controls cleanly at the top of each card, lets you click the time column directly to open the time editor, and adds an **이 날짜에 일정 추가** button at the bottom of each day. Photo captions render below each image, and non-zoomable map captures display a **위치 미리보기** cue.
 - After adding an event time, focus moves to the new title. Type into title, location/note, and caution fields without deleting placeholders. Placeholders are not saved. Viewing shows Untitled for an empty title and hides empty notes/cautions. Existing text remains. Textual time labels and photo captions are selected on opening their editor for replacement.
 - Add event time or Set time in daily-itinerary editing opens start and optional end inputs. Enter four digits over the faded `09:00`; the colon is skipped. All four digits are required because the example is not a value. Empty end means start-only; both empty mean unspecified. Overwrite digits/selected positions; deleting restores placeholders. Textual mode supports morning, afternoon, unspecified, etc. Time-zone labels such as KST remain separate and apply to both ends. End before start means next day. Cancel leaves the event unchanged; applied edits support undo/redo.
 - Event category defaults to Auto using title/secondary tags. Manually select sightseeing, food, transport, accommodation, rest, or other to override category/color. Manual selection survives title changes; Auto reclassifies the current title. Categories survive saving, recovery, undo/redo, and offline copies, and appear in version/import comparisons.
@@ -76,7 +78,7 @@ Draft-storage failure means recent edits may exist only in the current tab. Save
 ## Timetable
 
 - Timetable is a read-only date-by-time view of the loaded itinerary. Desktop defaults to All days; mobile to One day. Date navigation works in One day and retains its date after visiting All days. Selecting an event opens its original description, cautions, photos, and maps.
-- All days shows every date column and the time axis. Wide screens compress the overview into one screen; at 800px or narrower, readable columns scroll horizontally with a fixed left time axis. Names/times remain visible. Unspecified, all-day, and other-zone events appear above with sample names/counts. Select events for details or date headings for One day.
+- All days shows every date column and a fixed left time axis with readable horizontally scrollable columns across desktop and mobile. Names/times remain visible. Unspecified, all-day, and other-zone events appear above with sample names/counts. During active travel, today's column is highlighted and a live local-time line (**현재 HH:MM**) marks the current destination time. Select events for details or date headings for One day.
 - Dashed cards have start-only times; no duration is inferred. Only explicit ranges such as `09:00~11:00` scale with duration. Overlaps appear side by side; overnight ranges continue on the next date.
 - Morning, unspecified, all-day, and non-destination-zone events such as KST stay above the grid with original labels. Automatic title/tag categories refresh on opening: sightseeing green, food orange, transport blue, accommodation/rest purple, other gray. Generic titles or bare place names may remain Other. One day summarizes registered check-in/stays and transport; missing transport duration is unspecified.
 - Timetable/date navigation changes neither trip data nor drafts. Edit in daily itinerary. Print/share uses daily layout; offline working copies also support timetable.
@@ -99,7 +101,7 @@ The current trip uses KRW/USD. Other trips may show a different configured pair;
 - Clear one manual amount to calculate from the remaining value. Clearing an automatic pair's source clears both; clearing only its result restores the calculation.
 - Manual amounts must be positive. Calculated results may round to zero. Correct invalid input before adding.
 - Remote saving, app resume, reconnection, Undo/Redo, and version preview exit preserve unadded input (and cursor position during refresh/save). Deleted categories fall back to available ones. Discard, reset, and sign-out clear all unadded fields and amounts together. Input has no draft protection until Add. Press Enter (outside IME composition) in single-line inputs to submit ledger entries, dialogs, or save version notes.
-- Ledger totals appear above the entry form. The current rate and its update date appear below the form.
+- Ledger totals appear at the top, followed by a compact exchange-rate bar with an inline **설정** button, then the expense entry card. On screens narrower than 768px, the entry card starts collapsed behind **새 경비 추가하기** (automatically expanding whenever unsubmitted input is present) and stays expanded on wider screens. Category totals include item count, share percentage, and a progress bar.
 - New expenses default to today. Editing an undated expense keeps its date blank until you choose one. Clearing a date marks the expense as undated.
 - Move an expense with its up/down buttons. Keyboard focus follows the expense and switches direction at the first or last row. After deletion, focus moves to the nearest remaining expense or the new expense field.
 - Ledger settings manages the manual rate and categories. Rate edits apply only with Apply and close (also Enter/Esc). Invalid input keeps the dialog open with a field error; correct it or use Revert rate to restore the current rate. Category deletion moves its expenses to Deleted category. Empty category names or expense descriptions in editing dialogs show an error beside the input; correct the field and apply again.

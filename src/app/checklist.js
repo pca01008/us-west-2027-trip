@@ -78,7 +78,7 @@ let dropPosition = 'before';
   function patchChecklist(state,items) {
     const next=clone(state),template=document.createElement('template');template.innerHTML=next.html;
     const list=template.content.querySelector('.prepday .checklist');
-    list.querySelectorAll('label,.check-feedback,.checklist-summary-bar').forEach(el=>el.remove());
+    list.querySelectorAll('label,.check-feedback,.checklist-summary-bar,.prep-progress,.check-group-label').forEach(el=>el.remove());
     items.forEach(item=>{const label=document.createElement('label');label.dataset.checkId=item.id;if(item.important)label.dataset.checkImportant='true';const due=parseDue(item.due);if(due)label.dataset.checkDue=due;const input=document.createElement('input');input.type='checkbox';const span=document.createElement('span');span.contentEditable='false';span.textContent=item.text;label.append(input,span);list.append(label);});
     next.html=template.innerHTML;next.checks=items.map(item=>Boolean(item.checked));return next;
   }
@@ -88,6 +88,33 @@ let dropPosition = 'before';
     if(busy){$('#editBtn').disabled=true;$('#saveBtn').disabled=true;}
     else $('#editBtn').disabled=false;
     if(body.classList.contains('previewing'))$('#saveBtn').disabled=true;
+  }
+  function updatePrepSummary(list,labels) {
+    const badge=$('#tab-prep .nav-badge');
+    list.querySelectorAll(':scope > .prep-progress,:scope > .check-group-label').forEach(el=>el.remove());
+    const total=labels.length;
+    const states=labels.map(label=>Boolean(label.querySelector('input[type="checkbox"]')?.checked));
+    const done=states.filter(Boolean).length,left=total-done;
+    if(badge)badge.textContent=total?done+'/'+total:'';
+    if(!total)return;
+    const pct=Math.round((done/total)*100);
+    const progress=document.createElement('div');
+    progress.className='prep-progress';
+    progress.innerHTML='<div class="prep-progress-head"><strong>'+done+' / '+total+' 완료 ('+pct+'%)</strong><span>'+(left?'남은 항목 '+left+'개':'모든 준비 완료')+'</span></div><div class="prep-progress-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>';
+    const heading=list.querySelector(':scope > h3');
+    if(heading)heading.after(progress);else list.prepend(progress);
+    if(checklistSortByDue)return;
+    const lastChecked=states.lastIndexOf(true),firstUnchecked=states.indexOf(false);
+    if(done>0&&left>0&&lastChecked<firstUnchecked){
+      const doneGroup=document.createElement('div');doneGroup.className='check-group-label is-done';doneGroup.textContent='완료됨 ('+done+')';labels[0].before(doneGroup);
+      const todoGroup=document.createElement('div');todoGroup.className='check-group-label is-todo';todoGroup.textContent='남은 준비 ('+left+')';labels[firstUnchecked].before(todoGroup);
+    }else if(done===0){
+      const todoGroup=document.createElement('div');todoGroup.className='check-group-label is-todo';todoGroup.textContent='남은 준비 ('+left+')';labels[0].before(todoGroup);
+    }else if(left===0){
+      const doneGroup=document.createElement('div');doneGroup.className='check-group-label is-done';doneGroup.textContent='완료됨 ('+done+')';labels[0].before(doneGroup);
+    }else{
+      const mixedGroup=document.createElement('div');mixedGroup.className='check-group-label';mixedGroup.textContent='완료 '+done+' · 남은 준비 '+left;labels[0].before(mixedGroup);
+    }
   }
   function refreshChecklistDeadlines() {
     const list=$('.prepday .checklist');if(!list)return;
@@ -107,12 +134,13 @@ let dropPosition = 'before';
       if(!dueEl){dueEl=document.createElement('div');dueEl.className='check-due';label.append(dueEl);}
       dueEl.innerHTML=(meta.primary?'<strong>'+escapeHtml(meta.primary)+'</strong>':'')+(meta.secondary?'<small>'+escapeHtml(meta.secondary)+'</small>':'');
     });
+    updatePrepSummary(list,labels);
     let bar=list.querySelector(':scope > .checklist-summary-bar');
     if(!bar){
       bar=document.createElement('div');bar.className='checklist-summary-bar';
       bar.innerHTML='<div class="checklist-summary-counts" aria-label="마감 기한 요약"></div><button type="button" class="checklist-sort-btn" aria-pressed="false">마감 임박순</button>';
-      const heading=list.querySelector(':scope > h3');
-      if(heading)heading.after(bar);else list.prepend(bar);
+      const progress=list.querySelector(':scope > .prep-progress'),heading=list.querySelector(':scope > h3');
+      if(progress)progress.after(bar);else if(heading)heading.after(bar);else list.prepend(bar);
     }
     const countsEl=bar.querySelector('.checklist-summary-counts');
     const summarySpecs=[['overdue','지남'],['soon','임박'],['ok','여유'],['tbd','미정'],['done','완료']];

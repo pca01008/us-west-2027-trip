@@ -1,5 +1,5 @@
 import { injectBrowserFixture } from './browser-fixtures.mjs';
-import { selectTripTab, selectTheme as selectPointerTheme } from './browser-fixtures.mjs';
+import { selectTripTab, selectTheme as selectPointerTheme, ensureExpenseEntryOpen } from './browser-fixtures.mjs';
 // Exercise the real app in isolated offline fixtures; never contact production APIs.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -145,8 +145,9 @@ try {
       await buttons.first().focus();await page.keyboard.press('Shift+Tab');await focused(buttons.last());
       await page.keyboard.press('Tab');await focused(buttons.first());
     };
-    const exportTrigger=page.locator('#exportMenuBtn'),main=page.locator('main'),header=page.locator('header');
+    const toolsToggle=page.locator('#toolsToggle'),exportTrigger=page.locator('#exportMenuBtn'),main=page.locator('main'),header=page.locator('header');
     await header.evaluate(el=>el.setAttribute('inert','prior-state'));
+    await toolsToggle.focus();await page.keyboard.press('Enter');
     await open(exportTrigger,'#exportDialog','#offlineExportBtn');
     assert.equal(await main.evaluate(el=>el.inert),true);
     await page.locator('#tab-money').evaluate(el=>el.focus());
@@ -159,11 +160,11 @@ try {
     assert.equal(stayedInside,true,'Programmatic focus on a new background control is returned to the modal');
     await page.keyboard.press('Tab');
     await focused(page.locator('#exportBtn'));
-    await page.keyboard.press('Escape');await focused(exportTrigger);
+    await page.keyboard.press('Escape');await focused(toolsToggle);
     assert.equal(await main.evaluate(el=>el.inert),false);
     assert.equal(await header.getAttribute('inert'),'prior-state');
     await header.evaluate(el=>el.removeAttribute('inert'));
-    await selectTripTab(page,'money');await page.locator('#expenseName').fill('Keyboard fixture');await page.locator('#expenseKrw').fill('14500');await page.locator('#addExpense').click();
+    await selectTripTab(page,'money');await ensureExpenseEntryOpen(page);await page.locator('#expenseName').fill('Keyboard fixture');await page.locator('#expenseKrw').fill('14500');await page.locator('#addExpense').click();
     const expense=page.locator('[data-edit-expense]').first();
     for(const close of ['Escape','#expenseEditCancel','#expenseEditSave']){
       await open(expense,'#expenseDialog','#expenseEditName');
@@ -350,6 +351,7 @@ try {
     assert.equal(await page.locator('#photoViewer').isHidden(),true,'Clicking backdrop closes live viewer');
     // U1: Enter submits .add-expense, #expenseDialog, and #categoryDialog.
     await selectTripTab(page,'money');
+    await ensureExpenseEntryOpen(page);
     const countBefore=await page.locator('#expenses .expense').count();
     await page.locator('#expenseName').fill('Enter coffee');await page.locator('#expenseUsd').fill('5');
     await page.locator('#expenseUsd').press('Enter');
@@ -420,7 +422,7 @@ try {
     assert.equal(await start.inputValue(), '09:30');
     await page.locator('#scheduleTimeSave').evaluate(button=>{
       button.addEventListener('click',()=>queueMicrotask(()=>{
-        const title=document.querySelector('.day1 .timeline-row:last-child h3');
+        const title=document.querySelector('.day1 .timeline-row:last-of-type h3');
         window.__newTitleReady=Boolean(title&&document.activeElement===title&&title.contains(getSelection().anchorNode));
       }),{once:true});
     });

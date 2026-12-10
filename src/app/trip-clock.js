@@ -4,25 +4,32 @@ function createClocksController({$,CONFIG,DESTINATION_REFERENCE_LABEL,DESTINATIO
   function zonedDateNumber(timestamp,timeZone) { return dateKeyNumber(zonedDateKey(timestamp,timeZone)); }
   function updateTripProgress() {
     const now = Number.isFinite(PREVIEW_NOW) ? PREVIEW_NOW : Date.now();
+    const progress = $('#tripProgress');
     const label = $('#tripProgressLabel');
     const meta = $('#tripProgressMeta');
     const fill = $('#tripProgressFill');
     const track = $('.trip-progress-track');
-    let percent = 0;
+    let percent = 0, phase = 'before';
     if (now < TRIP_START) {
       const days = Math.max(0, zonedDateNumber(TRIP_START,HOME_TIME_ZONE) - zonedDateNumber(now,HOME_TIME_ZONE));
       label.textContent = days === 0 ? 'D-DAY' : 'D-' + days;
       meta.textContent = CONFIG.progress?.before||'여행 시작까지';
+      phase = 'before';
     } else if (now <= TRIP_END) {
       percent = Math.min(100, Math.max(0, (now-TRIP_START)/(TRIP_END-TRIP_START)*100));
       label.textContent = Math.round(percent) + '% 진행';
       meta.textContent = CONFIG.progress?.during||'여행 중';
+      phase = 'during';
     } else {
       percent = 100;
       const days = Math.max(0, zonedDateNumber(now,HOME_TIME_ZONE) - zonedDateNumber(TRIP_END,HOME_TIME_ZONE));
       label.textContent = days === 0 ? '여행 종료 D-DAY' : '여행 종료 D+' + days;
       meta.textContent = CONFIG.progress?.after||'여행 완료';
+      phase = 'after';
     }
+    if (progress) progress.dataset.phase = phase;
+    const sidebarDday = $('.sidebar-dday');
+    if (sidebarDday) sidebarDday.textContent = label.textContent;
     fill.style.width = percent + '%';
     track?.setAttribute('aria-valuenow', String(Math.round(percent)));
     onProgressTick?.();
