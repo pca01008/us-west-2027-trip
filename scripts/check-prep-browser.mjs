@@ -1,5 +1,5 @@
 import { injectBrowserFixture } from './browser-fixtures.mjs';
-import { selectTripTab } from './browser-fixtures.mjs';
+import { selectTripTab, ensureExpenseEntryOpen } from './browser-fixtures.mjs';
 // Exercise the actual app with a revision-checked local server. No production access.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -145,9 +145,7 @@ try {
         const rows=document.querySelectorAll('#checklistEditorRows .checklist-editor-row');
         const from=rows[1],to=rows[0],handle=from.querySelector('.checklist-drag-handle');
         handle.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
-        assertDrag: {
-          if(!from.draggable)throw new Error('Handle did not enable dragging');
-        }
+        if(!from.draggable)throw new Error('Handle did not enable dragging');
         const dt=new DataTransfer();
         from.dispatchEvent(new DragEvent('dragstart',{bubbles:true,cancelable:true,dataTransfer:dt}));
         const rect=to.getBoundingClientRect();
@@ -189,8 +187,10 @@ try {
     await page.locator('#editBtn').click();await page.waitForFunction(()=>Array.from(document.querySelectorAll('.checklist-text')).at(-1)?.value==='다른 기기 편집');
     await page.locator('.checklist-text').last().fill('최신 목록 확인');await page.locator('#checklistSave').click();await page.locator('#checklistDialog').waitFor({state:'hidden'});
     // Preserve an unrelated ledger draft entered while an auto-save is in flight.
+    assert.ok(await page.locator('.prepday .prep-progress').isVisible(),'PREP progress header is visible');
+    assert.ok((await page.locator('.prepday .check-group-label').count())>=1,'PREP group divider is rendered');
     delay=500;await check(5).click();await page.waitForFunction(()=>window.__prepTest.pending()>0);
-    await selectTripTab(page, 'money');await page.locator('#expenseName').fill('입력 중인 경비');
+    await selectTripTab(page, 'money');await ensureExpenseEntryOpen(page);await page.locator('#expenseName').fill('입력 중인 경비');
     await page.evaluate(()=>window.__prepTest.draft());assert.equal(await page.evaluate(()=>window.__prepTest.isDirty()),true);
     await idle();delay=0;assert.equal(row.content.expenses.some(e=>e.id==='unsaved-expense'),false);
     assert.equal(await page.locator('#expenseName').inputValue(),'입력 중인 경비','In-progress form input survives auto-save');
@@ -372,10 +372,15 @@ try {
     const beforeSortOrder=await duePage.evaluate(()=>window.__prepTest.checklistItems(window.__prepTest.captureState()).map(item=>item.id));
     await duePage.locator('.checklist-sort-btn').click();
     assert.equal(await duePage.locator('.checklist-sort-btn').getAttribute('aria-pressed'),'true');
+    assert.equal(await duePage.locator('.prepday .check-group-label').count(),0,'Group dividers hide while sorted by deadline');
     assert.equal(await duePage.evaluate(()=>window.__prepTest.isDirty()),false,'Temporary due sort does not dirty the document');
     const visualOrders=await duePage.locator('.prepday .checklist label').evaluateAll(labels=>labels.slice(0,4).map(l=>Number(l.style.order)));
     assert.ok(visualOrders[2]<visualOrders[1]&&visualOrders[1]<visualOrders[0]&&visualOrders[0]<visualOrders[3],'Overdue < soon < ok < tbd in temporary due sort');
     assert.deepEqual(await duePage.evaluate(()=>window.__prepTest.checklistItems(window.__prepTest.captureState()).map(item=>item.id)),beforeSortOrder,'Saved order remains intact while temporarily sorted');
+    await duePage.screenshot({path:path.join(output,'desktop-deadlines-sorted.png'),fullPage:true});
+    await duePage.setViewportSize({width:390,height:844});
+    await duePage.screenshot({path:path.join(output,'mobile-deadlines-sorted.png'),fullPage:true});
+    await duePage.setViewportSize({width:1440,height:900});
     await duePage.locator('.checklist-sort-btn').click();
     assert.equal(await duePage.locator('.checklist-sort-btn').getAttribute('aria-pressed'),'false');
     await duePage.locator('#editBtn').click();await duePage.locator('[data-check-action="clear-due"]').nth(2).click();

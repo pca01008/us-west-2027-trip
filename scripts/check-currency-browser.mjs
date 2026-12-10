@@ -5,7 +5,7 @@ import { readFile, mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { fixtureConfig, readBrowserFixture, selectTripTab } from './browser-fixtures.mjs';
+import { fixtureConfig, readBrowserFixture, selectTripTab, ensureExpenseEntryOpen } from './browser-fixtures.mjs';
 import { createBrowserDiagnostics } from './browser-diagnostics.mjs';
 
 const { chromium } = await import(process.argv[2] ? pathToFileURL(process.argv[2]).href : 'playwright');
@@ -45,6 +45,7 @@ try {
     await page.goto(origin+'/index.html');
     await page.waitForFunction(()=>!document.body.classList.contains('hydrating'));
     await selectTripTab(page,'money');
+    await ensureExpenseEntryOpen(page);
     assert.match(await page.locator('label[for="expenseUsd"]>span').innerText(),new RegExp(quote));
     await page.locator('#expenseName').fill('테스트 경비');
     await page.locator('#expenseUsd').fill(amount);

@@ -1,5 +1,5 @@
 import { injectBrowserFixture } from './browser-fixtures.mjs';
-import { selectTripTab, selectTheme } from './browser-fixtures.mjs';
+import { selectTripTab, selectTheme, ensureExpenseEntryOpen } from './browser-fixtures.mjs';
 // Exercise real ledger rendering, UI changes and downloaded CSV bytes offline.
 // Only fixture setup uses an app hook; calculations and exports are not mocked.
 import assert from 'node:assert/strict';
@@ -128,6 +128,8 @@ try {
           }
           // A shorter viewport approximates the space left above a virtual keyboard.
           await page.setViewportSize({width,height:480});
+          assert.equal(await page.locator('.expense-entry-toggle').isVisible(),true,`mobile ${width}: entry starts collapsed`);
+          await ensureExpenseEntryOpen(page,true);
           const amount=page.locator('#expenseKrw');
           await amount.fill('18000');
           await activate(page.locator('[data-edit-expense]').first());
@@ -136,9 +138,16 @@ try {
           assert.equal(await amount.inputValue(),'18000');
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
           await amount.fill('');
+          await activate(page.locator('.expense-entry-collapse'));
+          assert.equal(await page.locator('.expense-entry-toggle').isVisible(),true,`mobile ${width}: collapse button folds entry`);
         }
         await page.setViewportSize({width:390,height:900});
         await selectTheme(page,'light');
+        // Inline rate settings shortcut opens the same settings dialog.
+        await activate(page.locator('.exchange-rate-settings-btn'));
+        await page.locator('#ledgerSettingsDialog').waitFor({state:'visible'});
+        await page.keyboard.press('Escape');
+        await page.locator('#ledgerSettingsDialog').waitFor({state:'hidden'});
       }
       scenario = 'mixed currency and unset budget'; diagnostics.scenario(`${mode} / ${scenario}`);
       await fixture(mixed);
@@ -307,6 +316,7 @@ try {
       await fixture([]);
       scenario = 'dual currency input, source transitions and fixed values'; diagnostics.scenario(`${mode} / ${scenario}`);
       await settings(1400);
+      await ensureExpenseEntryOpen(page, mobile);
       const krw=page.locator('#expenseKrw'),usd=page.locator('#expenseUsd');
       const saved=()=>page.evaluate(()=>window.__ledgerTest.captureState().expenses);
       await page.locator('#expenseName').fill('두 통화');
@@ -395,6 +405,7 @@ try {
         await selectTheme(page,theme);
         for(const width of [320,390,1440]){
           await page.setViewportSize({width,height:900});
+          await ensureExpenseEntryOpen(page, mobile);
           const geometry=await page.evaluate(()=>{
             const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
             return {overflow:document.documentElement.scrollWidth>innerWidth,inputs:Array.from(document.querySelectorAll('.expense-entry input,.expense-entry select'),el=>({...rect(el),fontSize:parseFloat(getComputedStyle(el).fontSize)})),labels:Array.from(document.querySelectorAll('.add-expense label'),el=>parseFloat(getComputedStyle(el).fontSize)),rows:Array.from(document.querySelectorAll('.expense'),row=>({row:rect(row),controls:Array.from(row.querySelectorAll('.expense-action:not(:disabled)'),rect)}))};

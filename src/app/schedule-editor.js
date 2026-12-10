@@ -75,7 +75,7 @@ let scheduleTimeTarget = null;
     // Release the background before inserting editable fields. Linux WebKit
     // can focus a field created under inert yet fail to insert typed text.
     closeScheduleTimeDialog();
-    if(isNew){row=document.createElement('div');row.className='timeline-row';row.dataset.rowId=uid('row');row.innerHTML='<div class="time" contenteditable="false"></div><div class="rail"><i class="dot"></i></div><article class="card"><h3></h3><div class="remark"></div></article>';panel.appendChild(row);row.querySelectorAll(SCHEDULE_FIELD_SELECTOR).forEach(field=>setScheduleFieldEditing(field,true));}
+    if(isNew){row=document.createElement('div');row.className='timeline-row';row.dataset.rowId=uid('row');row.innerHTML='<div class="time" contenteditable="false"></div><div class="rail"><i class="dot"></i></div><article class="card"><h3></h3><div class="remark"></div></article>';const addButton=panel.querySelector(':scope > .day-add-row-btn');if(addButton)addButton.before(row);else panel.appendChild(row);row.querySelectorAll(SCHEDULE_FIELD_SELECTOR).forEach(field=>setScheduleFieldEditing(field,true));}
     const original=readScheduleTime(row);
     if(isNew||original.time!==result.time||original.zone!==zone){
       const parsed=parseTimetableTime(result.time),timeNode=row.querySelector('.time');
@@ -133,10 +133,14 @@ function decoratePhotoFigure(figure,seenPhotoIds=null){
 function updateScheduleMoveButtons(){$$('main .day:not(.prepday):not(.moneyday)').forEach(panel=>{const rows=Array.from(panel.querySelectorAll(':scope > .timeline-row'));rows.forEach((row,index)=>{const buttons=row.querySelectorAll('[data-move-row]');if(buttons[0])buttons[0].disabled=index===0;if(buttons[1])buttons[1].disabled=index===rows.length-1;});});}
 
 function updateScheduleKindControl(row){
-    const select=row.querySelector('.schedule-kind-select');if(!select)return;
+    const select=row.querySelector('.schedule-kind-select'),card=row.querySelector('.card');if(!select||!card)return;
     const mode=scheduleKindMode(row.dataset.scheduleKind),title=row.querySelector('h3')?.textContent||'',chip=row.querySelector('.chip')?.textContent||'',automatic=timetableKind(title,chip),effective=timetableKind(title,chip,mode);
     select.value=mode;select.options[0].textContent='자동 ('+TIMETABLE_KINDS[automatic]+')';
     select.closest('.schedule-kind-control').className='schedule-kind-control tt-kind-'+effective;
+    let badge=card.querySelector(':scope > .schedule-kind-badge');
+    if(!badge){badge=document.createElement('span');const titleNode=card.querySelector(':scope > h3');if(titleNode)titleNode.before(badge);else card.prepend(badge);}
+    badge.className='schedule-kind-badge tt-kind-'+effective;
+    badge.textContent=TIMETABLE_KINDS[effective];
   }
 
 function changeScheduleKind(select){
@@ -161,8 +165,9 @@ function decorateScheduleRows() {
       if(!row.dataset.rowId||seenRowIds.has(row.dataset.rowId))row.dataset.rowId='row-'+hashText((row.closest('.day')?.className||'')+'-'+index+'-'+row.textContent+'-'+uid());seenRowIds.add(row.dataset.rowId);
       const card=row.querySelector('.card');if(!card)return;
       row.querySelector(':scope > .row-delete')?.remove();
-      let rowActions=row.querySelector(':scope > .row-actions');
-      if(!rowActions){rowActions=document.createElement('span');rowActions.className='row-actions';rowActions.innerHTML='<button class="row-action" data-icon="up" data-move-row="-1" type="button" aria-label="일정을 위로 이동"></button><button class="row-action" data-icon="down" data-move-row="1" type="button" aria-label="일정을 아래로 이동"></button><button class="row-action delete" data-delete-row type="button" aria-label="일정 삭제">×</button>';row.appendChild(rowActions);decorateButtonIcons(rowActions);}
+      row.querySelector(':scope > .row-actions')?.remove();
+      let rowActions=card.querySelector(':scope > .row-actions');
+      if(!rowActions){rowActions=document.createElement('span');rowActions.className='row-actions';rowActions.innerHTML='<button class="row-action" data-icon="up" data-move-row="-1" type="button" aria-label="일정을 위로 이동"></button><button class="row-action" data-icon="down" data-move-row="1" type="button" aria-label="일정을 아래로 이동"></button><button class="row-action delete" data-delete-row type="button" aria-label="일정 삭제">×</button>';card.prepend(rowActions);decorateButtonIcons(rowActions);}
       if(!card.querySelector('.schedule-media-tools')){const tools=document.createElement('div');tools.className='schedule-media-tools';tools.innerHTML='<button data-media="time" data-icon="edit" type="button">시간 설정</button><button data-media="photo" data-icon="photo" type="button">사진 첨부</button><button data-media="map" data-icon="map" type="button">지도 첨부</button><button data-media="warning" data-icon="alert" type="button">주의사항 추가</button>';card.appendChild(tools);decorateButtonIcons(tools);}
       const mediaTools=card.querySelector('.schedule-media-tools');
       if(!mediaTools.querySelector('.schedule-kind-control')){const label=document.createElement('label');label.className='schedule-kind-control';label.innerHTML='<span>일정 분류</span><i aria-hidden="true"></i><select class="schedule-kind-select" aria-label="일정 분류"><option value="auto">자동</option>'+Object.entries(TIMETABLE_KINDS).map(([value,name])=>'<option value="'+value+'">'+name+'</option>').join('')+'</select>';mediaTools.prepend(label);}
@@ -173,11 +178,18 @@ function decorateScheduleRows() {
       card.querySelectorAll('.schedule-gallery').forEach(updatePhotoMoveButtons);
       const map=card.querySelector('.schedule-map');if(map){decorateMapLink(map);if(!map.querySelector('.schedule-map-delete')){const button=document.createElement('button');button.className='schedule-map-delete';button.type='button';button.textContent='삭제';map.appendChild(button);}}
     });
+    $$('main .day:not(.prepday):not(.moneyday)').forEach(panel=>{
+      let addButton=panel.querySelector(':scope > .day-add-row-btn');
+      if(!addButton){addButton=document.createElement('button');addButton.className='day-add-row-btn';addButton.type='button';addButton.dataset.icon='plus';addButton.dataset.addDayRow='';addButton.textContent='이 날짜에 일정 추가';panel.appendChild(addButton);decorateButtonIcons(panel);}
+      else if(panel.lastElementChild!==addButton)panel.appendChild(addButton);
+    });
     updateScheduleMoveButtons();
   }
 function bindScheduleControls(){
 $('#addTimeBtn').onclick=addTimeRow;
 document.addEventListener('click',event=>{if(isOperationBusy())return;
+if(event.target.closest('[data-add-day-row]')&&body.classList.contains('editing')){addTimeRow();return;}
+const timeClick=event.target.closest('.timeline-row > .time');if(timeClick&&body.classList.contains('editing')){openScheduleTimeDialog(timeClick.closest('.timeline-row'));return;}
 const media=event.target.closest('[data-media]');if(media&&body.classList.contains('editing')){selectActiveScheduleRow(media.closest('.timeline-row'));if(media.dataset.media==='time')openScheduleTimeDialog(media.closest('.timeline-row'));else if(media.dataset.media==='photo')$('#photoInput').click();else if(media.dataset.media==='map')openMapDialog(media.closest('.timeline-row'));else addScheduleWarning(media.closest('.timeline-row'));return;}
 const rowMove=event.target.closest('[data-move-row]');if(rowMove&&!rowMove.disabled){moveScheduleRow(rowMove.closest('.timeline-row'),Number(rowMove.dataset.moveRow));return;}
 if(event.target.closest('[data-delete-row]')&&body.classList.contains('editing')){checkpointPendingHistory();event.target.closest('.timeline-row')?.remove();updateScheduleMoveButtons();recordHistory();return;}

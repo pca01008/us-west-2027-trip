@@ -21,7 +21,8 @@ function rememberDialogOrigin(dialog){
     const scopeSelector=scope?.id?'#'+CSS.escape(scope.id):scope?.hasAttribute('data-photo-id')?'[data-photo-id="'+CSS.escape(scope.dataset.photoId)+'"]':scope?.hasAttribute('data-row-id')?'[data-row-id="'+CSS.escape(scope.dataset.rowId)+'"]':'';
     const selector=element?.id?'#'+CSS.escape(element.id):action?scopeSelector+' ['+action+'="'+CSS.escape(element.getAttribute(action))+'"]':null;
     const parent=element?.closest('[role="dialog"]');
-    dialogFocusOrigins.set(dialog,{element,selector,fallback:dialogFocusOrigins.get(parent)});
+    const menuFallback=element?.closest('#toolsMenu')?{element:$('#toolsToggle'),selector:'#toolsToggle'}:null;
+    dialogFocusOrigins.set(dialog,{element,selector,fallback:dialogFocusOrigins.get(parent)||menuFallback});
   }
 
 function setInertAttribute(element,value){

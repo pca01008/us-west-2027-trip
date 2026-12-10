@@ -194,6 +194,7 @@ closeNotice:(...args)=>closeNotice(...args),
 closePreview:(...args)=>closePreview(...args),
 closeChecklistEditor:closeChecklistEditor,
 closeScheduleTimeDialog:(...args)=>closeScheduleTimeDialog(...args),
+closeToolsMenu:(...args)=>closeToolsMenu(...args),
 currentDraftRecord:(...args)=>currentDraftRecord(...args),
 dialogs:dialogs,
 documentAdapter:documentAdapter,
@@ -246,12 +247,13 @@ iconSvg:(...args)=>iconSvg(...args),
 isOperationBusy:(...args)=>isOperationBusy(...args),
 isTimetableActive:(...args)=>isTimetableActive(...args),
 syncScheduleView:(...args)=>syncScheduleView(...args)});
-let {rememberScheduleDay,prefersReducedMotion,tabAnchorTop,tabsArePinned,cancelTabScrollRelease,holdMainHeight,releaseMainHeight,alignPageToTabs,scrollTabs,revealSelectedTab,updateEditButton,syncSelectedPanel,updateContextControls,bindNavigationControls}=navigationController;
+let {rememberScheduleDay,prefersReducedMotion,tabAnchorTop,tabsArePinned,cancelTabScrollRelease,holdMainHeight,releaseMainHeight,alignPageToTabs,scrollTabs,revealSelectedTab,updateEditButton,syncSelectedPanel,updateContextControls,closeToolsMenu,toggleToolsMenu,bindNavigationControls}=navigationController;
 
 const timetableController=createTimetableController({$:$,
 $$:$$,
 DESTINATION_REFERENCE_LABEL:DESTINATION_REFERENCE_LABEL,
 DESTINATION_TIME_ZONE:DESTINATION_TIME_ZONE,
+PREVIEW_NOW:PREVIEW_NOW,
 TIMETABLE_KINDS:TIMETABLE_KINDS,
 TRIP_DAYS:TRIP_DAYS,
 body:body,
@@ -262,7 +264,9 @@ parseTimetableTime:(...args)=>parseTimetableTime(...args),
 showDialog:(...args)=>showDialog(...args),
 stripTransient:(...args)=>stripTransient(...args),
 timetableKind:(...args)=>timetableKind(...args),
-timetableWindow:(...args)=>timetableWindow(...args)});
+timetableWindow:(...args)=>timetableWindow(...args),
+zonedDateKey:(...args)=>zonedDateKey(...args),
+zonedParts:(...args)=>zonedParts(...args)});
 let {disposeTimetable,timetableClock,timetableDate,timetableZoneName,readScheduleTime,readTimetableDays,timetableEventButton,renderTimetableOverview,renderTimetable,setScheduleView,syncScheduleView,openTimetableDetail,initializeTimetable,isTimetableActive}=timetableController;
 
 const clocksController=createClocksController({$:$,
