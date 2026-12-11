@@ -136,7 +136,7 @@
   .schedule-kind-badge{display:inline-flex;align-items:center;margin-bottom:6px;padding:2px 8px;border:1px solid transparent;border-radius:999px;font-size:12px;font-weight:600;line-height:1.35}
   .editing .schedule-kind-badge{display:none}
   .card h3{margin:0 0 6px;font-size:16px;font-weight:700;line-height:1.35;letter-spacing:-.015em}
-  .card .remark,.remark{font-size:14px;line-height:1.58}
+  .card .remark,.remark{font-size:14px;line-height:1.58;white-space:pre-wrap;overflow-wrap:anywhere}
   .editing .timeline-row{grid-template-columns:72px 22px minmax(0,1fr)}
   .editing .timeline-row>.time{margin-top:10px;padding:6px;border:1px dashed var(--line-strong);border-radius:8px;background:var(--edit-bg);cursor:pointer;text-align:center}
   .editing .timeline-row>.time:hover{border-color:var(--accent)}
@@ -149,11 +149,22 @@
   .schedule-kind-control{font-size:12px;font-weight:600}
   .schedule-map{border-radius:10px;box-shadow:none}
   .schedule-map a{font-size:13px;font-weight:600}
-  .schedule-map-delete,.warning-delete{font-size:12px;font-weight:600}
+  .schedule-map-delete,.warning-delete,.note-delete{font-size:12px;font-weight:600}
   .schedule-warning{border-radius:10px;font-size:13px;font-weight:500;line-height:1.5}
   .schedule-warning:before{font-size:12px;font-weight:700}
-  .reference-link{font-size:13px;font-weight:600}
+  .schedule-note{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px;font-weight:500;line-height:1.55}
+  .schedule-note-text{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .editing .schedule-note-text[contenteditable="true"]{outline:none;box-shadow:none}
+  .note-delete{display:none;flex:none;align-items:center;justify-content:center;min-width:40px;min-height:40px;margin:-4px -4px -4px auto;padding:6px 10px;border:1px solid transparent;border-radius:8px;cursor:pointer}
+  .editing .note-delete{display:inline-flex}
+  .reference-link{font-size:13px;font-weight:600;margin-right:10px;max-width:100%;overflow-wrap:anywhere}
+  .reference-link-actions{display:none;align-items:center;gap:6px;margin:6px 10px 0 0;vertical-align:middle}
+  .editing .reference-link-actions{display:inline-flex}
+  .reference-link-edit,.reference-link-delete{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
   .tour-costs{border-radius:12px}
+  .tour-costs-actions{display:none;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .editing .tour-costs-actions{display:flex}
+  .tour-costs-convert,.tour-costs-delete{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
   .tour-costs strong{font-size:13px;font-weight:700}
   .tour-costs li{font-size:13px}
   .tour-costs .tour-total{font-size:14px;font-weight:700}
@@ -310,6 +321,7 @@
     .timeline-row>.time{font-size:12px}
     .timeline-row>.card,.editing .timeline-row>.card{padding:12px}
     .row-action{width:44px;height:44px}
+    .note-delete,.reference-link-edit,.reference-link-delete,.tour-costs-convert,.tour-costs-delete{min-width:44px;min-height:44px}
     .day-add-row-btn{width:calc(100% - 16px);margin:8px 8px 16px}
 
     .money-totals{margin:10px 12px;gap:8px}
