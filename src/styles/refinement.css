@@ -204,6 +204,14 @@
   .expense-entry .add-expense label{font-size:13px;font-weight:600;line-height:1.45}
   .expense-entry .add-expense input,.expense-entry .add-expense select{min-height:44px;font-size:16px;border-radius:8px;box-shadow:none}
   #addExpense{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:124px;min-height:44px;margin-top:24px;border-radius:8px;font-family:inherit;font-size:14px;font-weight:700;line-height:1.4;white-space:nowrap;box-shadow:none}
+  .expense-edit-grid{align-items:start}
+  .expense-amount-field{display:grid;gap:5px;min-width:0}
+  .expense-amount-field>.expense-amount-label{display:grid;gap:6px;margin:0;color:inherit;font:inherit}
+  .amount-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+  .amount-meta:has(>.amount-hint:empty):has(>.amount-auto-btn[hidden]){display:none}
+  .amount-auto-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:3px 10px;border:1px solid var(--line-strong);border-radius:999px;background:var(--paper);color:var(--link);font:inherit;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;cursor:pointer}
+  .amount-auto-btn:hover{background:var(--surface-hover);border-color:var(--link)}
+  .amount-auto-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .amount-hint{display:block;font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
   .amount-error{color:var(--red)}
   .field-error{color:var(--red);font-size:12px;line-height:1.5;font-weight:600}

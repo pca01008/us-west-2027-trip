@@ -20,6 +20,9 @@ test('new trip currencies use their actual minor units and exact half-up convers
   assert.equal(kwd.parseLedgerInput('0.123','usd'),0.123);
   assert.equal(kwd.convertLedgerAmount(1,'krw',4000),0);
   assert.throws(()=>kwd.parseLedgerInput('0.1234','usd'),/3자리/);
+  const baseOnlyForm=yen.emptyExpenseInput();baseOnlyForm.krw='15000';baseOnlyForm.krwAuto=false;
+  assert.deepEqual(JSON.parse(JSON.stringify(yen.calculateExpenseInput(baseOnlyForm,10).money)),{amountKrw:15000,amountUsd:null,amountSource:'krw',appliedExchangeRate:null});
+  assert.equal(yen.formatLedgerSum([{amountKrw:15000,amountUsd:null},{amountKrw:1000,amountUsd:100}],'usd'),'¥100');
 });
 test('currency mismatch cannot reinterpret old data, drafts, or offline imports',()=>{
   const yen=runtime();

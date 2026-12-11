@@ -172,6 +172,7 @@ function captureState() {
     stripChecklistTransient(main);
     main.querySelector('#ledgerMigrationNotice')?.remove();
     main.querySelectorAll('.add-expense .amount-hint').forEach(el=>{el.textContent='';el.classList.remove('amount-error');});
+    main.querySelectorAll('.add-expense [data-auto-krw]').forEach(el=>{el.hidden=true;});
     main.querySelectorAll('.add-expense input').forEach(el=>{el.removeAttribute('value');el.removeAttribute('aria-invalid');});
     const rendered=main.querySelector('#expenses');if(rendered)rendered.innerHTML='';
     const manager=main.querySelector('#categoryManagerList');if(manager)manager.innerHTML='';

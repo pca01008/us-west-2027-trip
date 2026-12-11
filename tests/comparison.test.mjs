@@ -50,6 +50,20 @@ test('photo captions, alt text, order, additions and deletions remain visible',(
   }
 });
 
+test('ledger comparison omits null quote on base-only expenses and reports quote transitions',()=>{
+  const krwOnly={id:'e1',name:'공항 리무진',date:'2027-01-21',categoryId:'misc',amountKrw:17000,amountUsd:null,amountSource:'krw',appliedExchangeRate:null};
+  const withUsd={...krwOnly,amountUsd:12,amountSource:'both'};
+  const empty=summary([]);
+  const added=api.compareSummaries(empty,{...empty,expenses:[krwOnly]}).flatMap(g=>g.items);
+  assert.deepEqual(Array.from(added),['내역 추가: 공항 리무진 · 17000 KRW']);
+  const removed=api.compareSummaries({...empty,expenses:[krwOnly]},empty).flatMap(g=>g.items);
+  assert.deepEqual(Array.from(removed),['내역 삭제: 공항 리무진 · 17000 KRW']);
+  const updated=api.compareSummaries({...empty,expenses:[krwOnly]},{...empty,expenses:[withUsd]}).flatMap(g=>g.items);
+  assert.ok(updated.some(line=>line.includes('달러 없음 → 12')));
+  const cleared=api.compareSummaries({...empty,expenses:[withUsd]},{...empty,expenses:[krwOnly]}).flatMap(g=>g.items);
+  assert.ok(cleared.some(line=>line.includes('달러 12 → 없음')));
+});
+
 test('checklist due-date additions, changes and clears appear in comparison diffs',()=>{
   const base={days:['first','second'],schedules:[],checks:[{id:'c1',text:'여권 확인',important:false,due:'',checked:false}],expenses:[],categories:[],exchangeRate:1450};
   const dated=structuredClone(base);dated.checks[0].due='2026-12-15';

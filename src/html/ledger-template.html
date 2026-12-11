@@ -19,8 +19,8 @@
           <label><span>날짜</span><input id="expenseDate" type="date"></label>
           <label class="expense-category"><span>카테고리</span><select id="expenseCategory"></select></label>
           <label class="expense-name"><span>항목</span><input id="expenseName" maxlength="80" placeholder="예: 교통비" type="text"></label>
-          <label class="" for="expenseKrw"><span>원화 (KRW)</span><input id="expenseKrw" inputmode="decimal" placeholder="0" type="text" aria-describedby="expenseKrwHint"><small class="amount-hint" id="expenseKrwHint"></small></label>
-          <label class="" for="expenseUsd"><span>달러 (USD)</span><input id="expenseUsd" inputmode="decimal" placeholder="0" type="text" aria-describedby="expenseUsdHint"><small class="amount-hint" id="expenseUsdHint"></small></label>
+          <div class="expense-amount-field"><label class="" for="expenseKrw"><span>원화 (KRW)</span><input id="expenseKrw" inputmode="decimal" placeholder="0" type="text" aria-describedby="expenseKrwHint"></label><div class="amount-meta"><small class="amount-hint" id="expenseKrwHint"></small><button class="amount-auto-btn" data-auto-krw="entry" type="button" hidden>자동 계산</button></div></div>
+          <label class="" for="expenseUsd"><span>달러 (USD)</span><input id="expenseUsd" inputmode="decimal" placeholder="선택 입력" type="text" aria-describedby="expenseUsdHint"><small class="amount-hint" id="expenseUsdHint"></small></label>
           <button class="btn" data-icon="plus" id="addExpense" type="button">경비 추가</button>
         </div>
       </div>

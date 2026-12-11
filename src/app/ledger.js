@@ -24,13 +24,32 @@ let expenseInput=emptyExpenseInput(),expenseEditInput=emptyExpenseInput(),expens
   }
   function drawExpenseInput(edit=false,submit=false){
     const form=edit?expenseEditInput:expenseInput,prefix=edit?'expenseEdit':'expense',result=calculateExpenseInput(form,exchangeRate);
-    for(const currency of ['krw','usd']){
-      const suffix=currency==='krw'?'Krw':'Usd',input=$('#'+prefix+suffix),hint=$('#'+prefix+suffix+'Hint');if(!input)continue;
-      const auto=result.money&&result.money.amountSource!=='both'&&result.money.amountSource!==currency;
-      const value=form[currency]||(result.money?String(result.money['amount'+suffix]):'');
-      if(!form.composing&&input.value!==value)input.value=value;
-      const error=(!result.empty||submit)?result.errors[currency]:'';
-      input.setAttribute('aria-invalid',error?'true':'false');hint.textContent=error||(auto?'수동 환율로 자동 계산':'');hint.classList.toggle('amount-error',Boolean(error));
+    const preserved=Boolean(form.original&&!form.touched);
+    const krwInput=$('#'+prefix+'Krw'),krwHint=$('#'+prefix+'KrwHint'),usdInput=$('#'+prefix+'Usd'),usdHint=$('#'+prefix+'UsdHint');
+    const autoBtn=document.querySelector('[data-auto-krw="'+(edit?'edit':'entry')+'"]');
+    if(krwInput){
+      const autoKrw=Boolean(result.money&&result.money.amountSource==='usd');
+      const showAutoValue=preserved?true:Boolean(form.krwAuto&&autoKrw);
+      const value=preserved?String(result.money.amountKrw):(showAutoValue?String(result.money.amountKrw):form.krw);
+      if(!form.composing&&krwInput.value!==value)krwInput.value=value;
+      const error=(!result.empty||submit)?result.errors.krw:'';
+      const emptyFallback=!error&&!preserved&&!form.krwAuto&&autoKrw&&!form.krw.trim();
+      krwInput.setAttribute('aria-invalid',error?'true':'false');
+      krwHint.textContent=error||(autoKrw&&showAutoValue?'수동 환율로 자동 계산':emptyFallback?'비워 두면 환율로 자동 계산 ('+formatKrw(result.money.amountKrw)+')':'');
+      krwHint.classList.toggle('amount-error',Boolean(error));
+      if(autoBtn){
+        const canAuto=Boolean(form.usd.trim()&&!result.errors.usd&&!form.krwAuto&&!(preserved&&result.money?.amountSource==='usd'));
+        autoBtn.hidden=!canAuto;
+      }
+    }
+    if(usdInput){
+      const legacyAutoUsd=Boolean(preserved&&result.money?.amountSource==='krw'&&result.money.amountUsd!==null);
+      const value=preserved?(result.money.amountUsd===null?'':String(result.money.amountUsd)):form.usd;
+      if(!form.composing&&usdInput.value!==value)usdInput.value=value;
+      const error=(!result.empty||submit)?result.errors.usd:'';
+      usdInput.setAttribute('aria-invalid',error?'true':'false');
+      usdHint.textContent=error||(legacyAutoUsd?'수동 환율로 자동 계산':'');
+      usdHint.classList.toggle('amount-error',Boolean(error));
     }
     if(!edit&&hasExpenseDraft())setExpenseEntryOpen(true);
     if(submit&&!result.money){$('#'+prefix+(result.errors.usd?'Usd':'Krw')).focus();setStatus('금액을 확인해 주세요.');}
@@ -39,8 +58,18 @@ let expenseInput=emptyExpenseInput(),expenseEditInput=emptyExpenseInput(),expens
   function handleExpenseInput(event){
     const match=event.target.id?.match(/^(expense|expenseEdit)(Krw|Usd)$/);if(!match)return;
     const edit=match[1]==='expenseEdit',form=edit?expenseEditInput:expenseInput,currency=match[2].toLowerCase();
-    form[currency]=event.target.value;form.touched=true;form.composing=Boolean(event.isComposing);
+    form[currency]=event.target.value;
+    if(currency==='krw')form.krwAuto=false;
+    else if(!form.krw.trim())form.krwAuto=true;
+    form.touched=true;form.composing=Boolean(event.isComposing);
     drawExpenseInput(edit);
+  }
+  function enableAutoKrw(edit=false){
+    const form=edit?expenseEditInput:expenseInput;
+    if(!form.usd.trim())return;
+    form.krw='';form.krwAuto=true;form.touched=true;form.composing=false;
+    drawExpenseInput(edit);
+    $('#'+(edit?'expenseEdit':'expense')+'Krw')?.focus();
   }
 
 function configureCurrencyLabels(){
@@ -66,7 +95,9 @@ function configureCurrencyLabels(){
   function formatExpenseDate(date){return date?date.replace(/-/g,'.'):'날짜 미지정';}
   function renderLedgerAmounts(base,quote,source=''){
     const automatic=' <small>자동 계산</small>';
-    return '<span class="ledger-amount-base">'+escapeHtml(base)+(source==='usd'?automatic:'')+'</span> <span class="ledger-amount-quote">('+escapeHtml(quote)+(source==='krw'?automatic:'')+')</span>';
+    const baseHtml='<span class="ledger-amount-base">'+escapeHtml(base)+(source==='usd'?automatic:'')+'</span>';
+    if(quote===null||quote===undefined||quote==='')return baseHtml;
+    return baseHtml+' <span class="ledger-amount-quote">('+escapeHtml(quote)+(source==='krw'?automatic:'')+')</span>';
   }
   function renderLedger() {
     configureCurrencyLabels();
@@ -74,10 +105,10 @@ function configureCurrencyLabels(){
     $('#exchangeRate').value=String(exchangeRate);$('#exchangeRateUpdated').textContent=exchangeRateUpdated?'수정 '+new Date(exchangeRateUpdated).toLocaleDateString('ko-KR'):'수동 환율';
     const select=$('#expenseCategory'),previous=select.value;setExpenseCategoryOptions(select,previous);
     const totalKrwSum=expenses.reduce((sum,item)=>sum+(Number(item.amountKrw)||0),0);
-    $('#categorySummary').innerHTML=categories.map(category=>{const items=expenses.filter(item=>item.categoryId===category.id);if(!items.length)return '';const catKrw=items.reduce((sum,item)=>sum+(Number(item.amountKrw)||0),0),pct=totalKrwSum>0?Math.max(0,Math.min(100,Math.round((catKrw/totalKrwSum)*100))):0;return '<div class="category-total"><div class="category-total-top"><span class="category-label">'+escapeHtml(category.icon+' '+category.name)+'</span><span class="category-share">'+items.length+'건 · '+pct+'%</span></div><b class="ledger-amount">'+renderLedgerAmounts(formatLedgerSum(items,'krw'),formatLedgerSum(items,'usd'))+'</b><div class="category-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>';}).join('')||'<div class="diff-empty">아직 카테고리별 내역이 없습니다.</div>';
+    $('#categorySummary').innerHTML=categories.map(category=>{const items=expenses.filter(item=>item.categoryId===category.id);if(!items.length)return '';const catKrw=items.reduce((sum,item)=>sum+(Number(item.amountKrw)||0),0),pct=totalKrwSum>0?Math.max(0,Math.min(100,Math.round((catKrw/totalKrwSum)*100))):0,hasQuote=items.some(item=>item.amountUsd!==null&&item.amountUsd!==undefined);return '<div class="category-total"><div class="category-total-top"><span class="category-label">'+escapeHtml(category.icon+' '+category.name)+'</span><span class="category-share">'+items.length+'건 · '+pct+'%</span></div><b class="ledger-amount">'+renderLedgerAmounts(formatLedgerSum(items,'krw'),hasQuote?formatLedgerSum(items,'usd'):null)+'</b><div class="category-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>';}).join('')||'<div class="diff-empty">아직 카테고리별 내역이 없습니다.</div>';
     if($('#settingsCategoryList'))$('#settingsCategoryList').innerHTML=categories.map(category=>'<span class="category-chip'+(category.system?' system':'')+'"><b>'+escapeHtml(category.icon)+'</b>'+escapeHtml(category.name)+(category.system?'':'<button data-category-edit="'+escapeHtml(category.id)+'" type="button">수정</button><button data-category-delete="'+escapeHtml(category.id)+'" type="button">삭제</button>')+'</span>').join('');
     if($('#ledgerSettingsDialog')&&!$('#ledgerSettingsDialog').hidden&&!settingsRateTouched){$('#settingsExchangeRate').value=String(exchangeRate);}
-    $('#expenses').innerHTML=expenses.length?expenses.map(item=>{const category=getCategory(item.categoryId),id=escapeHtml(item.id),name=escapeHtml(item.name),index=expenses.findIndex(entry=>entry.id===item.id);return '<div class="expense" data-expense-id="'+id+'"><div class="expense-copy"><div class="expense-primary"><b>'+name+'</b></div><div class="expense-meta"><time class="expense-date" datetime="'+escapeHtml(item.date||'')+'">'+escapeHtml(formatExpenseDate(item.date))+'</time><span class="expense-category-badge">'+escapeHtml(category.icon+' '+category.name)+'</span></div></div><div class="expense-side"><strong class="expense-amount ledger-amount">'+renderLedgerAmounts(formatKrw(item.amountKrw),formatUsd(item.amountUsd),item.amountSource)+'</strong><div class="expense-actions"><button class="expense-action" data-icon="up" data-move-expense="'+id+'" data-move-direction="-1" type="button" aria-label="'+name+' 위로 이동" title="위로 이동"'+(index===0?' disabled':'')+'></button><button class="expense-action" data-icon="down" data-move-expense="'+id+'" data-move-direction="1" type="button" aria-label="'+name+' 아래로 이동" title="아래로 이동"'+(index===expenses.length-1?' disabled':'')+'></button><button class="expense-action" data-edit-expense="'+id+'" data-icon="edit" type="button">수정</button><button class="expense-action delete" data-remove-expense="'+id+'" type="button">삭제</button></div></div></div>';}).join(''):'<div class="remark">'+'아직 기록된 경비가 없습니다.'+'</div>';
+    $('#expenses').innerHTML=expenses.length?expenses.map(item=>{const category=getCategory(item.categoryId),id=escapeHtml(item.id),name=escapeHtml(item.name),index=expenses.findIndex(entry=>entry.id===item.id);return '<div class="expense" data-expense-id="'+id+'"><div class="expense-copy"><div class="expense-primary"><b>'+name+'</b></div><div class="expense-meta"><time class="expense-date" datetime="'+escapeHtml(item.date||'')+'">'+escapeHtml(formatExpenseDate(item.date))+'</time><span class="expense-category-badge">'+escapeHtml(category.icon+' '+category.name)+'</span></div></div><div class="expense-side"><strong class="expense-amount ledger-amount">'+renderLedgerAmounts(formatKrw(item.amountKrw),item.amountUsd===null?null:formatUsd(item.amountUsd),item.amountSource)+'</strong><div class="expense-actions"><button class="expense-action" data-icon="up" data-move-expense="'+id+'" data-move-direction="-1" type="button" aria-label="'+name+' 위로 이동" title="위로 이동"'+(index===0?' disabled':'')+'></button><button class="expense-action" data-icon="down" data-move-expense="'+id+'" data-move-direction="1" type="button" aria-label="'+name+' 아래로 이동" title="아래로 이동"'+(index===expenses.length-1?' disabled':'')+'></button><button class="expense-action" data-edit-expense="'+id+'" data-icon="edit" type="button">수정</button><button class="expense-action delete" data-remove-expense="'+id+'" type="button">삭제</button></div></div></div>';}).join(''):'<div class="remark">'+'아직 기록된 경비가 없습니다.'+'</div>';
     if(documentAdapter.migrationNotice()){let notice=$('#ledgerMigrationNotice');if(!notice){notice=document.createElement('p');notice.id='ledgerMigrationNotice';notice.className='remark';$('.expense-entry').before(notice);}notice.textContent=documentAdapter.migrationNotice();}
     const moneyBadge=$('#tab-money .nav-badge');if(moneyBadge)moneyBadge.textContent=expenses.length?expenses.length+'건':'';
     drawExpenseInput();
@@ -101,7 +132,7 @@ function configureCurrencyLabels(){
   async function requestExpenseEdit(id){if(!expenses.some(item=>item.id===id))return;await requireEditor('ledger',()=>openExpenseDialog(id));}
   function openExpenseDialog(id){
     const item=expenses.find(entry=>entry.id===id);if(!item)return;editingExpenseId=id;expenseEditSnapshot=JSON.stringify(item);
-    expenseEditInput={krw:item.amountSource==='usd'?'':String(item.amountKrw),usd:item.amountSource==='krw'?'':String(item.amountUsd),original:clone(item),touched:false,composing:false};
+    expenseEditInput={krw:item.amountSource==='usd'?'':String(item.amountKrw),usd:item.amountSource==='krw'||item.amountUsd===null?'':String(item.amountUsd),krwAuto:item.amountSource==='usd',original:clone(item),touched:false,composing:false};
     $('#expenseEditDate').value=item.date;setExpenseCategoryOptions($('#expenseEditCategory'),item.categoryId,item.categoryId===DELETED_CATEGORY_ID);$('#expenseEditName').value=item.name;setFieldError('expenseEditName');drawExpenseInput(true);showDialog($('#expenseDialog'));$('#expenseEditName').focus();
   }
   async function saveExpenseChanges(){
@@ -160,12 +191,12 @@ function configureCurrencyLabels(){
     return true;
   }
   function csvCell(value){let text=String(value??'');if(/^[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
-  function exportExpensesCsv(){const rows=expenses,header=['날짜','내용','카테고리',currencyLabel('krw')+' 금액',currencyLabel('usd')+' 금액','자동 계산 통화','적용 환율'],lines=[header,...rows.map(item=>[item.date,item.name,getCategory(item.categoryId).name,item.amountKrw,item.amountUsd,item.amountSource==='both'?'':item.amountSource==='krw'?CURRENCY_CODES.quote:CURRENCY_CODES.base,item.appliedExchangeRate??''])].map(row=>row.map(csvCell).join(',')),blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),anchor=document.createElement('a');anchor.href=URL.createObjectURL(blob);anchor.download=EXPORT_BASE_NAME+'_EXPENSES_'+todayLocal()+'.csv';anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),2000);setStatus('가계부 '+rows.length+'개 항목을 CSV로 내보냈습니다.');}
+  function exportExpensesCsv(){const rows=expenses,header=['날짜','내용','카테고리',currencyLabel('krw')+' 금액',currencyLabel('usd')+' 금액','자동 계산 통화','적용 환율'],lines=[header,...rows.map(item=>[item.date,item.name,getCategory(item.categoryId).name,item.amountKrw,item.amountUsd??'',item.amountSource==='usd'?CURRENCY_CODES.base:(item.amountSource==='krw'&&item.amountUsd!==null?CURRENCY_CODES.quote:''),item.appliedExchangeRate??''])].map(row=>row.map(csvCell).join(',')),blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),anchor=document.createElement('a');anchor.href=URL.createObjectURL(blob);anchor.download=EXPORT_BASE_NAME+'_EXPENSES_'+todayLocal()+'.csv';anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),2000);setStatus('가계부 '+rows.length+'개 항목을 CSV로 내보냈습니다.');}
 
 function readLedgerState(){return clone({expenses,categories,exchangeRate,exchangeRateUpdated,budgetKrw});}
 function restoreLedgerState(state){expenses=clone(state.expenses);categories=clone(state.categories);exchangeRate=state.exchangeRate;exchangeRateUpdated=state.exchangeRateUpdated;budgetKrw=state.budgetKrw;}
 function captureExpenseBuffer(){return clone(expenseInput);}
-function restoreExpenseBuffer(value){expenseInput=clone(value);}
+function restoreExpenseBuffer(value){expenseInput={...emptyExpenseInput(),...clone(value||{})};}
 function expenseEntryPending(){return expenseAddPending;}
 function resetLedgerSelection(){editingCategoryId=null;editingExpenseId=null;}
 
@@ -184,6 +215,7 @@ $('#expenseDialog').addEventListener('keydown',event=>{if(event.key==='Enter'&&!
 document.addEventListener('keydown',event=>{if(isOperationBusy()||event.key!=='Enter'||event.isComposing)return;if(event.target.closest?.('.add-expense')&&event.target.matches('input')){event.preventDefault();addExpense();}});
 document.addEventListener('click',event=>{if(isOperationBusy())return;
 const entryToggle=event.target.closest('[data-toggle-expense-entry]');if(entryToggle){if(entryToggle.classList.contains('expense-entry-collapse'))setExpenseEntryOpen(false);else setExpenseEntryOpen(!expenseEntryExpanded,{focus:true});return;}
+const autoKrwBtn=event.target.closest('[data-auto-krw]');if(autoKrwBtn){enableAutoKrw(autoKrwBtn.dataset.autoKrw==='edit');return;}
 if(event.target.closest('[data-open-ledger-settings]')){requireEditor('ledger-settings');return;}
 if(event.target.closest('#addExpense')){addExpense();return;}
 if(event.target.closest('#expenseCsvExport')){exportExpensesCsv();return;}
