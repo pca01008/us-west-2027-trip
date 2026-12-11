@@ -34,14 +34,17 @@ test('ledger exact half-up conversions, zero calculated cents and rate errors', 
   assert.throws(() => api.convertLedgerAmount(Number.MAX_SAFE_INTEGER, 'usd', 1400));
 });
 
-test('input source is explicit, both amounts ignore global rate, original edit keeps its rate', () => {
-  const form = api.emptyExpenseInput(); form.krw = '14000';
-  assert.deepEqual(plain(api.calculateExpenseInput(form,1400).money), {amountKrw:14000,amountUsd:10,amountSource:'krw',appliedExchangeRate:1400});
+test('input source is explicit, base-only leaves quote blank, both ignore global rate, original edit keeps its rate', () => {
+  const form = api.emptyExpenseInput(); form.krw = '14000'; form.krwAuto = false;
+  assert.deepEqual(plain(api.calculateExpenseInput(form,NaN).money), {amountKrw:14000,amountUsd:null,amountSource:'krw',appliedExchangeRate:null});
   form.usd = '10';
   assert.deepEqual(plain(api.calculateExpenseInput(form,NaN).money), {amountKrw:14000,amountUsd:10,amountSource:'both',appliedExchangeRate:null});
-  form.krw = ''; assert.equal(api.calculateExpenseInput(form,1500).money.amountKrw,15000);
+  form.krw = '';
+  assert.deepEqual(plain(api.calculateExpenseInput(form,1500).money), {amountKrw:15000,amountUsd:10,amountSource:'usd',appliedExchangeRate:1500});
   form.usd = ''; assert.equal(api.calculateExpenseInput(form,1500).empty,true);
   form.original = {amountKrw:1.49,amountUsd:0,amountSource:'krw',appliedExchangeRate:1350};
+  assert.deepEqual(plain(api.calculateExpenseInput(form,1500).money),form.original);
+  form.original = {amountKrw:15000,amountUsd:null,amountSource:'krw',appliedExchangeRate:null};
   assert.deepEqual(plain(api.calculateExpenseInput(form,1500).money),form.original);
   form.touched=true; form.krw='1.49'; assert.equal(api.calculateExpenseInput(form,1500).money,undefined);
 });
@@ -53,9 +56,10 @@ test('legacy migration preserves original precision and is deterministic and ide
   assert.equal(converted[1].amountKrw,14);assert.equal(converted[1].amountUsd,.01);
   assert.deepEqual(plain(api.normalizeExpenses(old,[],1350,5)),converted);
   assert.deepEqual(plain(api.normalizeExpenses(converted,[],1500,6)),converted);
-  assert.equal(api.sumLedgerAmounts([{amountUsd:.1},{amountUsd:.2}],'amountUsd'),.3);
+  assert.equal(api.sumLedgerAmounts([{amountUsd:.1},{amountUsd:null},{amountUsd:.2}],'amountUsd'),.3);
   assert.equal(api.formatLedgerSum([{amountKrw:9007199254740991},{amountKrw:9007199254740991}],'krw'),'₩18,014,398,509,481,982');
-  assert.equal(api.formatLedgerSum([{amountUsd:.1},{amountUsd:.2}],'usd'),'$0.30');
+  assert.equal(api.formatLedgerSum([{amountUsd:.1},{amountUsd:null},{amountUsd:.2}],'usd'),'$0.30');
+  assert.equal(api.formatLedgerSum([{amountKrw:15000,amountUsd:null}],'usd'),'$0.00');
 });
 
 test('date normalization preserves blank and valid dates and clears invalid values',()=>{
@@ -71,10 +75,29 @@ test('expense ID repair reserves existing and future IDs and is idempotent',()=>
   assert.deepEqual(plain(api.normalizeExpenses(expenses,[],1600,6)),expenses);
 });
 
-test('schema 6 rejects missing, damaged and contradictory money instead of silently migrating', () => {
+test('schema 6 preserves base-only and legacy KRW auto entries while rejecting damaged money', () => {
   const valid={amountKrw:14000,amountUsd:10,amountSource:'usd',appliedExchangeRate:1400};
-  for(const patch of [{amountKrw:null},{amountUsd:0},{amountSource:'invalid'},{appliedExchangeRate:null},{amountKrw:1.5},{amountKrw:15000},{amountSource:'both'},{amountSource:'both',appliedExchangeRate:null,amountUsd:1.001}])
-    assert.throws(()=>api.normalizeExpenses([{...valid,...patch}],[],1400,6));
+  const krwOnly={amountKrw:15000,amountUsd:null,amountSource:'krw',appliedExchangeRate:null};
+  const legacyKrwAuto={amountKrw:14000,amountUsd:10,amountSource:'krw',appliedExchangeRate:1400};
+  assert.deepEqual(plain(api.normalizeExpenses([krwOnly,legacyKrwAuto],[],1500,6).map(api.expenseMoney)),[krwOnly,legacyKrwAuto]);
+  for(const patch of [
+    {amountKrw:null},
+    {amountUsd:null},
+    {amountUsd:0},
+    {amountSource:'invalid'},
+    {appliedExchangeRate:null},
+    {amountKrw:1.5},
+    {amountKrw:15000},
+    {amountSource:'both'},
+    {amountSource:'both',amountUsd:null,appliedExchangeRate:null},
+    {amountSource:'both',appliedExchangeRate:null,amountUsd:1.001},
+    {amountSource:'krw',amountUsd:null,appliedExchangeRate:1400},
+    {amountSource:'krw',amountUsd:undefined,appliedExchangeRate:null},
+    {amountSource:'krw',amountKrw:0,amountUsd:null,appliedExchangeRate:null},
+    {amountSource:'krw',amountUsd:11,appliedExchangeRate:1400},
+    {amountSource:'krw',amountUsd:10,appliedExchangeRate:null}
+  ])
+    assert.throws(()=>api.normalizeExpenses([{...valid,...patch}],[],1400,6),undefined,JSON.stringify(patch));
   assert.throws(()=>api.normalizeExpenses([{amount:10,currency:'USD'}],[],1400,6));
   assert.throws(()=>api.normalizeExpenses({},[],1400,6));
 });

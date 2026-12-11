@@ -47,6 +47,10 @@ try {
     await selectTripTab(page,'money');
     await ensureExpenseEntryOpen(page);
     assert.match(await page.locator('label[for="expenseUsd"]>span').innerText(),new RegExp(quote));
+    await page.locator('#expenseName').fill('기본 통화 단독');
+    await page.locator('#expenseKrw').fill(String(expected));
+    assert.equal(await page.locator('#expenseUsd').inputValue(),'');
+    await page.locator('#expenseKrw').fill('');
     await page.locator('#expenseName').fill('테스트 경비');
     await page.locator('#expenseUsd').fill(amount);
     assert.equal(await page.locator('#expenseKrw').inputValue(),String(expected));
