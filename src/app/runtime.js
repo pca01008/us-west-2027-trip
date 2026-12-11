@@ -35,7 +35,7 @@
   const DELETED_CATEGORY_ID = 'deleted';
   const REQUIRED_CATEGORY_IDS = new Set(['misc',DELETED_CATEGORY_ID]);
   const IMPORT_ALLOWED_MONEY_IDS = new Set(['expenseDate','expenseCategory','expenseName','expenseKrw','expenseUsd','expenseKrwHint','expenseUsdHint','addExpense','exchangeRate','exchangeRateUpdated','totalKrw','totalUsd','categorySummary','addCategoryBtn','categoryManagerList','expenseCsvExport','expenses']);
-  const TRANSIENT_MARKUP_SELECTOR = '.schedule-media-tools,.photo-actions,.row-actions,.photo-delete,.schedule-map-delete,.row-delete,.check-delete,.check-actions,.check-feedback,.warning-delete,.prep-progress,.check-group-label,.schedule-kind-badge,.day-add-row-btn';
+  const TRANSIENT_MARKUP_SELECTOR = '.schedule-media-tools,.photo-actions,.row-actions,.photo-delete,.schedule-map-delete,.row-delete,.check-delete,.check-actions,.check-feedback,.warning-delete,.note-delete,.tour-costs-actions,.reference-link-actions,.prep-progress,.check-group-label,.schedule-kind-badge,.day-add-row-btn';
   const ICON_CANDIDATES = ['✈️','🏨','🍽️','☕','🚗','🚕','⛽','🅿️','🎟️','🎭','🏞️','🛍️','💆','🍸','🎁','💊','📱','💵','📦','🗑️'];
   const DEFAULT_CATEGORIES = (CONFIG.ledger?.categories||[]).map(item=>({...item}));
   const ICONS = {
@@ -60,7 +60,9 @@
     up:'<path d="m6 15 6-6 6 6"/>', down:'<path d="m6 9 6 6 6-6"/>',
     close:'<path d="M18 6 6 18M6 6l12 12"/>',
     grip:'<circle cx="9" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.4" fill="currentColor" stroke="none"/>',
-    more:'<circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>'
+    more:'<circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+    note:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'
   };
   const client = OFFLINE_MODE||!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY||!window.supabase ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = selector => document.querySelector(selector);

@@ -73,3 +73,14 @@ test('checklist due-date additions, changes and clears appear in comparison diff
   assert.deepEqual(Array.from(api.compareSummaries(dated,added)[0].items),['항목 추가: ESTA 신청 (마감 2026-12-20)']);
   assert.equal(api.compareSummaries(dated,structuredClone(dated)).length,0);
 });
+
+test('detail notes, reference links and legacy tour costs appear in schedule comparison diffs',()=>{
+  const before=summary([{...event('tour'),note:'',references:'투어 상품 상세 보기 (https://example.test/old)',tourCosts:'현장 비용 $292'}]);
+  const converted=summary([{...event('tour'),note:'현장 비용\n- 입장료: $81',references:'새 투어 안내 (https://example.test/new)',tourCosts:''}]);
+  const items=api.compareSummaries(before,converted).flatMap(g=>g.items);
+  assert.equal(items.length,3);
+  assert.ok(items.some(text=>text.includes('상세 메모: 없음 → 현장 비용')));
+  assert.ok(items.some(text=>text.includes('참고 링크: 투어 상품 상세 보기 (https://example.test/old) → 새 투어 안내 (https://example.test/new)')));
+  assert.ok(items.some(text=>text.includes('현장 비용: 현장 비용 $292 → 없음')));
+  assert.equal(api.compareSummaries(converted,structuredClone(converted)).length,0);
+});

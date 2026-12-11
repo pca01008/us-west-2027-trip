@@ -33,16 +33,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .schedule-warning,.editing .schedule-warning[contenteditable="true"],.preview-banner{background:var(--warning-bg);color:var(--warning-ink);border-color:var(--warning-line)}
 .schedule-warning:before{background:var(--warning-ink);color:var(--warning-bg)}
 .warning-delete{background:var(--warning-line);color:var(--ink)}
-.tour-costs,.diff-group,.version-item,.export-option,.category-total,.category-manager,.ledger-settings-rate,.schedule-time-card .schedule-time-preview{background:var(--surface-alt);border-color:var(--line)}
+.tour-costs,.schedule-note,.diff-group,.version-item,.export-option,.category-total,.category-manager,.ledger-settings-rate,.schedule-time-card .schedule-time-preview{background:var(--surface-alt);border-color:var(--line)}
 .category-total>span{color:var(--muted)}
 .tour-costs .tour-total,.schedule-media-tools{border-color:var(--line)}
 .schedule-photo{background:var(--surface-alt);border-color:var(--line)}
 /* Keep photographs/maps untouched; controls and captions provide their own surfaces. */
-.schedule-media-tools button,.check-move,.row-action,.photo-action,.expense-action,.category-chip,.icon-picker button{background:var(--paper);color:var(--ink);border-color:var(--line)}
-.check-delete,.row-delete,.editing .row-delete,.schedule-map-delete,.row-action.delete,.photo-action.delete,.expense-action.delete,.expense [data-remove]{background:var(--danger-bg);color:var(--red);border-color:var(--danger-line)}
+.schedule-media-tools button,.tour-costs-convert,.reference-link-edit,.check-move,.row-action,.photo-action,.expense-action,.category-chip,.icon-picker button{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.check-delete,.row-delete,.editing .row-delete,.schedule-map-delete,.note-delete,.tour-costs-delete,.reference-link-delete,.row-action.delete,.photo-action.delete,.expense-action.delete,.expense [data-remove]{background:var(--danger-bg);color:var(--red);border-color:var(--danger-line)}
 .editing [contenteditable="true"],.editing .time[contenteditable="true"],.editing .checklist label span[contenteditable="true"]{background:var(--edit-bg)}
 .editing [contenteditable="true"]:focus{background:var(--paper)}
-.editing .schedule-warning-text[contenteditable="true"]{background:transparent}
+.editing .schedule-warning-text[contenteditable="true"],.editing .schedule-note-text[contenteditable="true"]{background:transparent}
+.editing .schedule-note{border-color:var(--line-strong)}
+.editing .schedule-note:focus-within{background:var(--paper);border-color:var(--accent)}
 .editing .checklist label span[data-placeholder]:empty:before{color:var(--placeholder)}
 .auth-dialog,.notice-dialog,.version-dialog{background:var(--overlay)}
 .auth-dialog{z-index:1450}
@@ -128,11 +130,11 @@ input:disabled,select:disabled{opacity:.7}
 .editing [contenteditable="true"][data-placeholder]{min-height:1.5em}
 .editing [contenteditable="true"][data-placeholder][data-empty="true"]::before{content:attr(data-placeholder);color:var(--placeholder);pointer-events:none}
 .card h3[data-empty="true"][contenteditable="false"]::before{content:"제목 없음"}
-.card .remark[data-empty="true"][contenteditable="false"],.schedule-warning:has(>.schedule-warning-text[data-empty="true"][contenteditable="false"]){display:none}
+.card .remark[data-empty="true"][contenteditable="false"],.schedule-warning:has(>.schedule-warning-text[data-empty="true"][contenteditable="false"]),.schedule-note:has(>.schedule-note-text[data-empty="true"][contenteditable="false"]){display:none}
 @media print{
   .editing [data-placeholder][data-empty="true"]::before{content:none}
   .card h3[data-empty="true"]::before{content:"제목 없음"!important}
-  .card .remark[data-empty="true"],.schedule-warning:has(>.schedule-warning-text[data-empty="true"]){display:none}
+  .card .remark[data-empty="true"],.schedule-warning:has(>.schedule-warning-text[data-empty="true"]),.schedule-note:has(>.schedule-note-text[data-empty="true"]){display:none}
 }
 /* PREP: completion is independent of list editing. */
 .prepday .checklist{display:flex;flex-direction:column;gap:8px}
