@@ -612,6 +612,15 @@ try {
     }
     // Legacy tour-costs boxes can be converted into editable multiline notes or deleted, and existing reference links can be edited/deleted.
     await selectTripTab(page, 'd2', mobile);
+    await page.evaluate(() => {
+      const api = window.__inputsTest, state = api.captureState(), template = document.createElement('template');
+      template.innerHTML = state.html;
+      const card = template.content.querySelectorAll('.day2 .timeline-row')[1].querySelector('.card');
+      card.insertAdjacentHTML('beforeend', '<a class="reference-link" href="https://example.test/tour" target="_blank" rel="noopener noreferrer">투어 상품 상세 보기</a><div class="tour-costs"><strong>현장 비용 · 1인 기준</strong><ul><li><span>입장료</span><b>$81</b></li><li><span>가이드 팁</span><b>$60</b></li></ul><div class="tour-total">합계 $141 / 1인</div><small>현장 지불 안내</small></div>');
+      state.html = template.innerHTML;
+      api.applyState(state);
+      api.recordHistory();
+    });
     const tourRow = page.locator('.day2 .timeline-row').nth(1);
     assert.equal(await tourRow.locator('.tour-costs').count(), 1);
     assert.equal(await tourRow.locator('[data-convert-tour-costs]').isVisible(), true);
@@ -620,8 +629,7 @@ try {
     const convertedNote = tourRow.locator('.schedule-note-text');
     await assertField(convertedNote, '상세 메모');
     const convertedText = await convertedNote.textContent();
-    assert.match(convertedText, /현장 비용 · 1인 기준\n- 앤텔로프 캐니언 입장료: \$81/);
-    assert.match(convertedText, /합계 \$292 \/ 1인 \+ 불포함 식사/);
+    assert.match(convertedText, /현장 비용 · 1인 기준\n- 입장료: \$81\n- 가이드 팁: \$60\n합계 \$141 \/ 1인\n현장 지불 안내/);
     await page.locator('#undoBtn').click();
     assert.equal(await tourRow.locator('.tour-costs').count(), 1);
     assert.equal(await tourRow.locator('.schedule-note').count(), 0);
